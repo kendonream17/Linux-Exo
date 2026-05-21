@@ -1,0 +1,12 @@
+{
+    "recommendations": [
+        "detachhead.basedpyright",
+        "ms-python.python",
+        "jnoortheen.nix-ide"
+    ],
+    "unwantedRecommendations": [
+        "ms-python.vscode-pylance",
+        "ms-python.pyright",
+        "ms-python.mypy-type-checker"
+    ]
+}

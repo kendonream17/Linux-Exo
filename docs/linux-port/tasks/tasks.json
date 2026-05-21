@@ -1,0 +1,1085 @@
+[
+  {
+    "id": "TASK_0001",
+    "title": "Remove macOS README legacy support section",
+    "goal": "Strip legacy macOS product language from README and make Ubuntu 22.04+ target explicit",
+    "severity": "HIGH",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "README.md"
+    ],
+    "files_to_modify": [
+      "README.md"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0002",
+    "title": "Update platform support document for Linux-only scope",
+    "goal": "Rewrite PLATFORMS.md to remove Apple legacy support and set Ubuntu 22.04+ policy",
+    "severity": "HIGH",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "PLATFORMS.md"
+    ],
+    "files_to_modify": [
+      "PLATFORMS.md"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0003",
+    "title": "Delete Xcode build task from justfile",
+    "goal": "Remove build-app target and add Linux source check/package placeholders",
+    "severity": "HIGH",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "justfile"
+    ],
+    "files_to_modify": [
+      "justfile"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0004",
+    "title": "Switch basedpyright default platform to Linux",
+    "goal": "Change pyproject basedpyright pythonPlatform from Darwin to Linux",
+    "severity": "BLOCKER",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "pyproject.toml"
+    ],
+    "files_to_modify": [
+      "pyproject.toml"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0005",
+    "title": "Remove Darwin uv environment marker",
+    "goal": "Remove Darwin from tool.uv environments and source markers where not needed",
+    "severity": "BLOCKER",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "pyproject.toml"
+    ],
+    "files_to_modify": [
+      "pyproject.toml"
+    ],
+    "depends_on": [
+      "TASK_0004"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0006",
+    "title": "Decide Python version policy",
+    "goal": "Document and optionally relax Python requirement for Ubuntu 22.04 or keep uv-managed 3.13",
+    "severity": "BLOCKER",
+    "difficulty": "hard",
+    "recommended_model": "large",
+    "files_to_read": [
+      "pyproject.toml",
+      "README.md"
+    ],
+    "files_to_modify": [
+      "pyproject.toml",
+      "README.md"
+    ],
+    "depends_on": [
+      "TASK_0005"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0007",
+    "title": "Delete macOS app directory",
+    "goal": "Remove app/EXO after confirming no reusable Linux logic",
+    "severity": "BLOCKER",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "app/EXO"
+    ],
+    "files_to_modify": [
+      "app/EXO"
+    ],
+    "depends_on": [
+      "TASK_0006"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0008",
+    "title": "Delete DMG packaging directory only",
+    "goal": "Delete `packaging/dmg` and do not touch CI or justfile in this task.",
+    "severity": "BLOCKER",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "packaging/dmg"
+    ],
+    "files_to_modify": [
+      "packaging/dmg"
+    ],
+    "depends_on": [
+      "TASK_0003"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0009",
+    "title": "Remove macOS app CI workflow",
+    "goal": "Delete `.github/workflows/build-app.yml` after DMG packaging is removed.",
+    "severity": "BLOCKER",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      ".github/workflows/build-app.yml"
+    ],
+    "files_to_modify": [
+      ".github/workflows/build-app.yml"
+    ],
+    "depends_on": [
+      "TASK_0008"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0010",
+    "title": "Make CI Linux-only",
+    "goal": "Remove macOS matrix and Metal package build from pipeline",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      ".github/workflows/pipeline.yml"
+    ],
+    "files_to_modify": [
+      ".github/workflows/pipeline.yml"
+    ],
+    "depends_on": [
+      "TASK_0009"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0011",
+    "title": "Remove Apple SDK Nix overlay",
+    "goal": "Delete apple SDK/Metal Nix imports and packages",
+    "severity": "HIGH",
+    "difficulty": "hard",
+    "recommended_model": "large",
+    "files_to_read": [
+      "flake.nix",
+      "python/parts.nix",
+      "nix/apple-sdk-overlay.nix",
+      "nix/metal-toolchain.nix"
+    ],
+    "files_to_modify": [
+      "flake.nix",
+      "python/parts.nix",
+      "nix/apple-sdk-overlay.nix",
+      "nix/metal-toolchain.nix"
+    ],
+    "depends_on": [
+      "TASK_0010"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0012",
+    "title": "Remove macmon telemetry",
+    "goal": "Delete macmon module and fallback branches",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "src/exo/utils/info_gatherer/macmon.py",
+      "src/exo/utils/info_gatherer/info_gatherer.py"
+    ],
+    "files_to_modify": [
+      "src/exo/utils/info_gatherer/macmon.py",
+      "src/exo/utils/info_gatherer/info_gatherer.py"
+    ],
+    "depends_on": [
+      "TASK_0011"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0013",
+    "title": "Remove Thunderbolt types",
+    "goal": "Delete Thunderbolt-specific shared type usage",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "src/exo/shared/types/thunderbolt.py",
+      "src/exo/utils/info_gatherer/info_gatherer.py"
+    ],
+    "files_to_modify": [
+      "src/exo/shared/types/thunderbolt.py",
+      "src/exo/utils/info_gatherer/info_gatherer.py"
+    ],
+    "depends_on": [
+      "TASK_0012"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0014",
+    "title": "Remove rdma_ctl macOS status",
+    "goal": "Strip RdmaCtlStatus gatherer and events until Linux RDMA exists",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "src/exo/utils/info_gatherer/info_gatherer.py",
+      "src/exo/shared/types/profiling.py"
+    ],
+    "files_to_modify": [
+      "src/exo/utils/info_gatherer/info_gatherer.py",
+      "src/exo/shared/types/profiling.py"
+    ],
+    "depends_on": [
+      "TASK_0013"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0015",
+    "title": "Remove macOS legacy platform module",
+    "goal": "Delete macos_legacy.py and platform enum value",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "src/exo/utils/platform/macos_legacy.py",
+      "src/exo/shared/types/profiling.py"
+    ],
+    "files_to_modify": [
+      "src/exo/utils/platform/macos_legacy.py",
+      "src/exo/shared/types/profiling.py"
+    ],
+    "depends_on": [
+      "TASK_0014"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0016",
+    "title": "Remove Darwin system info branches",
+    "goal": "Make system_info.py Linux-only using hostname/os-release/proc",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "src/exo/utils/info_gatherer/system_info.py"
+    ],
+    "files_to_modify": [
+      "src/exo/utils/info_gatherer/system_info.py"
+    ],
+    "depends_on": [
+      "TASK_0015"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0017",
+    "title": "Remove MLX_METAL_FAST_SYNCH branch",
+    "goal": "Delete Darwin Metal env handling in runner bootstrap",
+    "severity": "HIGH",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "src/exo/worker/runner/bootstrap.py"
+    ],
+    "files_to_modify": [
+      "src/exo/worker/runner/bootstrap.py"
+    ],
+    "depends_on": [
+      "TASK_0016"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0018",
+    "title": "Rename non-warning dashboard MLX/Mac labels",
+    "goal": "In `dashboard/src/routes/+page.svelte`, only rename obvious non-warning labels such as `Your Mac`, simulated `Mac Studio`, and user-facing `MLX Ring` wording to Linux/socket wording. Do not delete warning blocks in this task.",
+    "severity": "MEDIUM",
+    "difficulty": "hard",
+    "recommended_model": "large",
+    "files_to_read": [
+      "dashboard/src/routes/+page.svelte"
+    ],
+    "files_to_modify": [
+      "dashboard/src/routes/+page.svelte"
+    ],
+    "depends_on": [
+      "TASK_0017"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0019",
+    "title": "Remove Mac Studio dashboard warnings",
+    "goal": "Delete macOS mismatch, Thunderbolt Bridge, TB5 RDMA, and Mac Studio en2 warning logic/UI from `dashboard/src/routes/+page.svelte` after the simple label pass.",
+    "severity": "HIGH",
+    "difficulty": "hard",
+    "recommended_model": "large",
+    "files_to_read": [
+      "dashboard/src/routes/+page.svelte"
+    ],
+    "files_to_modify": [
+      "dashboard/src/routes/+page.svelte"
+    ],
+    "depends_on": [
+      "TASK_0018"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0020",
+    "title": "Add Linux CUDA capability reporting design and implementation",
+    "goal": "Implement conservative NVIDIA/NVML detection in Linux platform/info gatherer without changing backend selection or requiring CUDA on CPU-only installs.",
+    "severity": "HIGH",
+    "difficulty": "hard",
+    "recommended_model": "large",
+    "files_to_read": [
+      "src/exo/utils/platform/linux.py",
+      "src/exo/utils/info_gatherer/info_gatherer.py"
+    ],
+    "files_to_modify": [
+      "src/exo/utils/platform/linux.py",
+      "src/exo/utils/info_gatherer/info_gatherer.py"
+    ],
+    "depends_on": [
+      "TASK_0014",
+      "TASK_0016"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0021",
+    "title": "Audit MlxBuilder Linux import failure messages",
+    "goal": "Focused task for `src/exo/worker/engines/mlx/builder.py`",
+    "severity": "MEDIUM",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "src/exo/worker/engines/mlx/builder.py"
+    ],
+    "files_to_modify": [
+      "src/exo/worker/engines/mlx/builder.py"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0022",
+    "title": "Audit MLX distributed hostfile generation for Linux sockets",
+    "goal": "Audit and, only if necessary, patch MLX ring hostfile generation for Linux TCP sockets while preserving one-model-across-many-machines pipeline sharding.",
+    "severity": "HIGH",
+    "difficulty": "hard",
+    "recommended_model": "large",
+    "files_to_read": [
+      "src/exo/worker/engines/mlx/utils_mlx.py"
+    ],
+    "files_to_modify": [
+      "src/exo/worker/engines/mlx/utils_mlx.py"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0023",
+    "title": "Add Ubuntu test for placement rejecting JACCL",
+    "goal": "Add or update Ubuntu-focused tests proving Linux placement rejects MlxJaccl/RDMA when Linux CPU capability is present.",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "src/exo/master/tests/test_placement.py"
+    ],
+    "files_to_modify": [
+      "src/exo/master/tests/test_placement.py"
+    ],
+    "depends_on": [
+      "TASK_0014"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0024",
+    "title": "Add two-node MlxRing placement unit test",
+    "goal": "Add a focused two-node MlxRing Pipeline placement test that verifies shard assignments and host lists for Linux socket distribution.",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "src/exo/master/tests/test_placement_utils.py"
+    ],
+    "files_to_modify": [
+      "src/exo/master/tests/test_placement_utils.py"
+    ],
+    "depends_on": [
+      "TASK_0023"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0025",
+    "title": "Add Linux XDG constants tests",
+    "goal": "Focused task for `src/exo/shared/tests/test_xdg_paths.py`",
+    "severity": "MEDIUM",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "src/exo/shared/tests/test_xdg_paths.py"
+    ],
+    "files_to_modify": [
+      "src/exo/shared/tests/test_xdg_paths.py"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0026",
+    "title": "Add worker capability tests for Linux CPU",
+    "goal": "Focused task for `src/exo/shared/tests/test_platform_capabilities.py`",
+    "severity": "MEDIUM",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "src/exo/shared/tests/test_platform_capabilities.py"
+    ],
+    "files_to_modify": [
+      "src/exo/shared/tests/test_platform_capabilities.py"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0027",
+    "title": "Document Ollama API compatibility only",
+    "goal": "Focused task for `docs/api.md`",
+    "severity": "LOW",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "docs/api.md"
+    ],
+    "files_to_modify": [
+      "docs/api.md"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0028",
+    "title": "Remove macOS references from CONTRIBUTING",
+    "goal": "Focused task for `CONTRIBUTING.md`",
+    "severity": "LOW",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "CONTRIBUTING.md"
+    ],
+    "files_to_modify": [
+      "CONTRIBUTING.md"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0029",
+    "title": "Create Debian packaging skeleton for exo-common",
+    "goal": "Create the smallest Debian packaging skeleton for `exo-common`; include only metadata/control structure, no service units.",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "packaging/debian/exo-common"
+    ],
+    "files_to_modify": [
+      "packaging/debian/exo-common"
+    ],
+    "depends_on": [
+      "TASK_0006"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0030",
+    "title": "Create Debian packaging skeleton for exo-main",
+    "goal": "Create the smallest Debian packaging skeleton for `exo-main`, depending on the common package skeleton.",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "packaging/debian/exo-main"
+    ],
+    "files_to_modify": [
+      "packaging/debian/exo-main"
+    ],
+    "depends_on": [
+      "TASK_0029"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0031",
+    "title": "Create Debian packaging skeleton for exo-worker",
+    "goal": "Create the smallest Debian packaging skeleton for `exo-worker`, depending on the common package skeleton.",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "packaging/debian/exo-worker"
+    ],
+    "files_to_modify": [
+      "packaging/debian/exo-worker"
+    ],
+    "depends_on": [
+      "TASK_0029"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0032",
+    "title": "Add exo-main systemd unit",
+    "goal": "Add an `exo-main.service` systemd unit only after the exo-main packaging skeleton exists.",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "packaging/debian/exo-main/lib/systemd/system/exo-main.service"
+    ],
+    "files_to_modify": [
+      "packaging/debian/exo-main/lib/systemd/system/exo-main.service"
+    ],
+    "depends_on": [
+      "TASK_0030"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0033",
+    "title": "Add exo-worker systemd unit",
+    "goal": "Add an `exo-worker.service` systemd unit only after the exo-worker packaging skeleton exists.",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "packaging/debian/exo-worker/lib/systemd/system/exo-worker.service"
+    ],
+    "files_to_modify": [
+      "packaging/debian/exo-worker/lib/systemd/system/exo-worker.service"
+    ],
+    "depends_on": [
+      "TASK_0031"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0034",
+    "title": "Add /etc/default env files",
+    "goal": "Add `/etc/default/exo-main` and `/etc/default/exo-worker` packaging files after both package skeletons exist.",
+    "severity": "MEDIUM",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "packaging/debian"
+    ],
+    "files_to_modify": [
+      "packaging/debian"
+    ],
+    "depends_on": [
+      "TASK_0030",
+      "TASK_0031"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0035",
+    "title": "Add Linux firewall/port docs",
+    "goal": "Focused task for `README.md`",
+    "severity": "MEDIUM",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "README.md"
+    ],
+    "files_to_modify": [
+      "README.md"
+    ],
+    "depends_on": [
+      "TASK_0001"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0036",
+    "title": "Add CUDA install doc section",
+    "goal": "Focused task for `README.md`",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "README.md"
+    ],
+    "files_to_modify": [
+      "README.md"
+    ],
+    "depends_on": [
+      "TASK_0020"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0037",
+    "title": "Add CPU-only smoke test command",
+    "goal": "Focused task for `src/exo/tests/test_linux_smoke.py`",
+    "severity": "MEDIUM",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "src/exo/tests/test_linux_smoke.py"
+    ],
+    "files_to_modify": [
+      "src/exo/tests/test_linux_smoke.py"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0038",
+    "title": "Audit download GGUF handling and reject unsupported llama.cpp backend",
+    "goal": "Audit GGUF handling and document/reject unsupported llama.cpp execution without changing Exo backend selection.",
+    "severity": "MEDIUM",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "src/exo/download/download_utils.py"
+    ],
+    "files_to_modify": [
+      "src/exo/download/download_utils.py"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0039",
+    "title": "Add backend selection documentation",
+    "goal": "Focused task for `docs/architecture.md`",
+    "severity": "MEDIUM",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "docs/architecture.md"
+    ],
+    "files_to_modify": [
+      "docs/architecture.md"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0040",
+    "title": "Remove Darwin lockfile by regenerating uv.lock Linux-only",
+    "goal": "Focused task for `uv.lock`",
+    "severity": "HIGH",
+    "difficulty": "hard",
+    "recommended_model": "large",
+    "files_to_read": [
+      "uv.lock"
+    ],
+    "files_to_modify": [
+      "uv.lock"
+    ],
+    "depends_on": [
+      "TASK_0005"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0041",
+    "title": "Remove Swift formatter config",
+    "goal": "Focused task for `.swift-format`",
+    "severity": "LOW",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      ".swift-format"
+    ],
+    "files_to_modify": [
+      ".swift-format"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0042",
+    "title": "Remove .mlx_typings Metal stubs if unused",
+    "goal": "Focused task for `.mlx_typings/mlx/core/metal/__init__.pyi`",
+    "severity": "LOW",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      ".mlx_typings/mlx/core/metal/__init__.pyi"
+    ],
+    "files_to_modify": [
+      ".mlx_typings/mlx/core/metal/__init__.pyi"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0043",
+    "title": "Add NVML optional dependency tests after CUDA reporting",
+    "goal": "Add tests or metadata checks for optional NVML/CUDA dependency behavior after Linux CUDA capability reporting exists.",
+    "severity": "MEDIUM",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "pyproject.toml"
+    ],
+    "files_to_modify": [
+      "pyproject.toml"
+    ],
+    "depends_on": [
+      "TASK_0020"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0044",
+    "title": "Validate MLX-CUDA import command in docs",
+    "goal": "Focused task for `README.md`",
+    "severity": "HIGH",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "README.md"
+    ],
+    "files_to_modify": [
+      "README.md"
+    ],
+    "depends_on": [
+      "TASK_0020"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0045",
+    "title": "Add bootstrap peer systemd examples",
+    "goal": "Focused task for `docs/linux-port/06_MAIN_WORKER_PACKAGE_PLAN.md`",
+    "severity": "LOW",
+    "difficulty": "easy",
+    "recommended_model": "7B",
+    "files_to_read": [
+      "docs/linux-port/06_MAIN_WORKER_PACKAGE_PLAN.md"
+    ],
+    "files_to_modify": [
+      "docs/linux-port/06_MAIN_WORKER_PACKAGE_PLAN.md"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0046",
+    "title": "Audit routing ports for static service deployment",
+    "goal": "Focused task for `src/exo/routing/router.py`",
+    "severity": "MEDIUM",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "src/exo/routing/router.py"
+    ],
+    "files_to_modify": [
+      "src/exo/routing/router.py"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0047",
+    "title": "Audit Rust libp2p Linux build dependencies",
+    "goal": "Focused task for `rust/exo_pyo3_bindings/Cargo.toml`",
+    "severity": "MEDIUM",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "rust/exo_pyo3_bindings/Cargo.toml"
+    ],
+    "files_to_modify": [
+      "rust/exo_pyo3_bindings/Cargo.toml"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0048",
+    "title": "Audit Rust pidfile behavior for systemd",
+    "goal": "Focused task for `rust/exo_pyo3_bindings/src/pidfile.rs`",
+    "severity": "MEDIUM",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "rust/exo_pyo3_bindings/src/pidfile.rs"
+    ],
+    "files_to_modify": [
+      "rust/exo_pyo3_bindings/src/pidfile.rs"
+    ],
+    "depends_on": [],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": false
+  },
+  {
+    "id": "TASK_0049",
+    "title": "Replace macOS model names in dashboard hero/demo",
+    "goal": "Focused task for `dashboard/src/routes/+page.svelte`",
+    "severity": "MEDIUM",
+    "difficulty": "hard",
+    "recommended_model": "large",
+    "files_to_read": [
+      "dashboard/src/routes/+page.svelte"
+    ],
+    "files_to_modify": [
+      "dashboard/src/routes/+page.svelte"
+    ],
+    "depends_on": [
+      "TASK_0019"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  },
+  {
+    "id": "TASK_0050",
+    "title": "Add Linux node GPU display fields",
+    "goal": "Focused task for `dashboard/src/lib/stores/app.svelte.ts`",
+    "severity": "MEDIUM",
+    "difficulty": "medium",
+    "recommended_model": "14B",
+    "files_to_read": [
+      "dashboard/src/lib/stores/app.svelte.ts"
+    ],
+    "files_to_modify": [
+      "dashboard/src/lib/stores/app.svelte.ts"
+    ],
+    "depends_on": [
+      "TASK_0020",
+      "TASK_0019"
+    ],
+    "acceptance_tests": [
+      "rg targeted macOS strings in listed files",
+      "run focused lint/build/test listed in task"
+    ],
+    "human_review_required": true
+  }
+]

@@ -1,0 +1,9 @@
+Package: exo-common
+Version: 0.3.70
+Section: python
+Priority: optional
+Architecture: all
+Maintainer: Exo Linux Fork <maintainers@example.invalid>
+Depends: python3, ca-certificates
+Description: shared files for Exo Linux distributed inference
+ Shared configuration, data, cache, and log directory ownership for Exo.

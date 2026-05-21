@@ -1,0 +1,9 @@
+# Environment for exo-main.service.
+EXO_PORT=52415
+XDG_CONFIG_HOME=/etc
+XDG_DATA_HOME=/var/lib
+XDG_CACHE_HOME=/var/cache
+EXO_DEFAULT_MODELS_DIR=/var/lib/exo/models
+EXO_LIBP2P_PORT=0
+EXO_BOOTSTRAP_PEERS=
+EXO_EXTRA_ARGS=--force-master --no-worker
