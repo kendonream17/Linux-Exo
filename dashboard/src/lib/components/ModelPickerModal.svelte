@@ -875,7 +875,7 @@
                 <input
                   type="text"
                   class="flex-1 bg-exo-black/60 border border-exo-yellow/30 rounded px-3 py-1.5 text-xs font-mono text-white placeholder-white/30 focus:outline-none focus:border-exo-yellow/50"
-                  placeholder="Or paste model ID directly..."
+                  placeholder="Paste HuggingFace ID or local GGUF ID..."
                   bind:value={manualModelId}
                   onkeydown={(e) => {
                     if (e.key === "Enter") handleAddManualModel();

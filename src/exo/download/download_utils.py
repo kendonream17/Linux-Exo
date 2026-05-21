@@ -339,6 +339,14 @@ def is_model_directory_complete(model_dir: Path, card: ModelCard | None = None) 
     """Check if a model directory contains all required weight files.
     Also checks for sibling weights repo.
     """
+    gguf_files = [
+        path
+        for path in model_dir.rglob("*.gguf")
+        if path.is_file() and not path.name.endswith(".partial")
+    ]
+    if gguf_files and not list(model_dir.rglob("*.partial")):
+        return True
+
     file_list = _scan_model_directory(model_dir, recursive=True)
     if file_list is None or not all(f.size is not None for f in file_list):
         return False

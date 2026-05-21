@@ -45,10 +45,12 @@ from exo.shared.types.worker.instances import (
     Instance,
     InstanceId,
     InstanceMeta,
+    LlamaCppRpcInstance,
     MlxJacclInstance,
     MlxRingInstance,
 )
-from exo.shared.types.worker.shards import Sharding
+from exo.shared.types.worker.runners import RunnerId, ShardAssignments
+from exo.shared.types.worker.shards import PipelineShardMetadata, Sharding
 from exo.utils.ports import random_ephemeral_port
 
 
@@ -119,9 +121,43 @@ def place_instance(
         gpu_acceleration=False,
     )
 
-    def _cycle_has_backend(cycle: Cycle, backend: BackendName) -> bool:
-        if backend == BackendName.LlamaCpp and len(cycle.node_ids) != 1:
+    def _llama_cpp_coordinator(cycle: Cycle) -> NodeId | None:
+        if node_capabilities is None:
+            return cycle.node_ids[0] if len(cycle.node_ids) == 1 else None
+        candidates = [
+            node_id
+            for node_id in cycle.node_ids
+            if node_capabilities.get(node_id, unknown_caps).llama_server_available
+        ]
+        if not candidates:
+            return None
+        return max(
+            candidates,
+            key=lambda node_id: (
+                node_memory[node_id].ram_available,
+                str(node_id),
+            ),
+        )
+
+    def _cycle_has_llama_cpp(cycle: Cycle) -> bool:
+        coordinator = _llama_cpp_coordinator(cycle)
+        if coordinator is None:
             return False
+        if len(cycle.node_ids) == 1:
+            return True
+        if node_capabilities is None:
+            return False
+        for node_id in cycle.node_ids:
+            if node_id == coordinator:
+                continue
+            caps = node_capabilities.get(node_id, unknown_caps)
+            if not caps.llama_rpc_server_available or caps.llama_rpc_endpoint is None:
+                return False
+        return True
+
+    def _cycle_has_backend(cycle: Cycle, backend: BackendName) -> bool:
+        if backend == BackendName.LlamaCpp:
+            return _cycle_has_llama_cpp(cycle)
         if node_capabilities is None:
             return backend == BackendName.Mlx
         return all(
@@ -235,6 +271,21 @@ def place_instance(
         cycles_with_leaf_nodes if cycles_with_leaf_nodes != [] else smallest_cycles
     )
 
+    if command.backend_preference == BackendName.LlamaCpp:
+        llama_cycles = [
+            cycle
+            for cycle in candidate_cycles
+            if _cycle_has_backend(cycle, BackendName.LlamaCpp)
+        ]
+        if not llama_cycles:
+            raise ValueError(
+                "Requested llama_cpp backend, but no candidate placement has a "
+                "llama-server coordinator and usable rpc-server endpoints. Install "
+                "llama-server on at least one selected node and rpc-server on peers, "
+                "or use a single node that can run llama-server."
+            )
+        candidate_cycles = llama_cycles
+
     selected_cycle = max(
         candidate_cycles,
         key=lambda cycle: (
@@ -259,14 +310,53 @@ def place_instance(
             }
         )
 
-    shard_assignments = get_shard_assignments(
-        command.model_card, selected_cycle, command.sharding, node_memory
-    )
-
     cycle_digraph: Topology = topology.get_subgraph_from_nodes(selected_cycle.node_ids)
 
     instance_id = InstanceId()
     target_instances = dict(deepcopy(current_instances))
+    selected_backend = _choose_backend_for_cycle(selected_cycle)
+
+    if selected_backend == BackendName.LlamaCpp:
+        coordinator_node_id = _llama_cpp_coordinator(selected_cycle)
+        if coordinator_node_id is None:
+            raise ValueError("No llama.cpp coordinator node with llama-server found")
+        coordinator_runner_id = RunnerId()
+        coordinator_shard = PipelineShardMetadata(
+            model_card=command.model_card,
+            device_rank=0,
+            world_size=1,
+            start_layer=0,
+            end_layer=command.model_card.n_layers,
+            n_layers=command.model_card.n_layers,
+        )
+        coordinator_assignments = ShardAssignments(
+            model_id=command.model_card.model_id,
+            runner_to_shard={coordinator_runner_id: coordinator_shard},
+            node_to_runner={coordinator_node_id: coordinator_runner_id},
+        )
+        rpc_endpoints = {}
+        if node_capabilities is not None:
+            rpc_endpoints = {
+                node_id: caps.llama_rpc_endpoint
+                for node_id in selected_cycle.node_ids
+                if node_id != coordinator_node_id
+                for caps in [node_capabilities.get(node_id, unknown_caps)]
+                if caps.llama_rpc_endpoint is not None
+            }
+        target_instances[instance_id] = LlamaCppRpcInstance(
+            instance_id=instance_id,
+            shard_assignments=coordinator_assignments,
+            backend=BackendName.LlamaCpp,
+            placement_policy=command.placement_policy,
+            coordinator_node_id=coordinator_node_id,
+            rpc_endpoints=rpc_endpoints,
+            llama_server_port=random_ephemeral_port(),
+        )
+        return target_instances
+
+    shard_assignments = get_shard_assignments(
+        command.model_card, selected_cycle, command.sharding, node_memory
+    )
 
     match command.instance_meta:
         case InstanceMeta.MlxJaccl:
@@ -314,7 +404,7 @@ def place_instance(
                 shard_assignments=shard_assignments,
                 hosts_by_node=hosts_by_node,
                 ephemeral_port=ephemeral_port,
-                backend=_choose_backend_for_cycle(selected_cycle),
+                backend=selected_backend,
                 placement_policy=command.placement_policy,
             )
 

@@ -73,6 +73,7 @@ class _CardCache:
 
     async def _load_cards_from_dir(self, directory: Path, *, is_custom: bool) -> None:
         """Load all TOML model cards from a directory into the cache."""
+        directory = Path(str(directory))
         async for toml_file in directory.rglob("*.toml"):
             try:
                 card = await ModelCard.load_from_path(toml_file)
@@ -83,10 +84,38 @@ class _CardCache:
             except (ValidationError, TOMLKitError):
                 pass
 
+    async def _load_local_gguf_cards(self) -> None:
+        """Expose GGUF files already placed in Exo model directories as local models."""
+        for configured_root in EXO_MODELS_DIRS:
+            root = Path(str(configured_root))
+            if not await root.exists():
+                continue
+            async for gguf in root.rglob("*.gguf"):
+                if ".partial" in gguf.name:
+                    continue
+                try:
+                    relative_parent = gguf.parent.relative_to(root)
+                except ValueError:
+                    continue
+                if not relative_parent.parts:
+                    continue
+
+                model_id = ModelId(str(relative_parent).replace("/", "--").replace("--", "/"))
+                if self.get(model_id) is not None:
+                    continue
+
+                stat = await gguf.stat()
+                self.cc[model_id] = _local_gguf_model_card(
+                    model_id=model_id,
+                    gguf_path=gguf,
+                    size_bytes=stat.st_size,
+                )
+
     async def refresh(self) -> None:
         for path in _BUILTIN_CARD_DIRS:
             await self._load_cards_from_dir(path, is_custom=False)
         await self._load_cards_from_dir(_custom_cards_dir, is_custom=True)
+        await self._load_local_gguf_cards()
 
 
 card_cache = _CardCache()
@@ -107,6 +136,34 @@ def detect_vision_from_config(model_id: ModelId) -> "VisionCardConfig | None":
         except Exception:
             continue
     return None
+
+
+def _find_local_gguf(model_id: ModelId) -> Path | None:
+    normalized = model_id.normalize()
+    for model_dir in [d / normalized for d in EXO_MODELS_DIRS]:
+        if not model_dir.exists():
+            continue
+        if gguf := next(iter(sorted(model_dir.rglob("*.gguf"))), None):
+            return gguf
+    return None
+
+
+def _local_gguf_model_card(
+    *, model_id: ModelId, gguf_path: Path, size_bytes: int
+) -> "ModelCard":
+    return ModelCard(
+        model_id=ModelId(model_id),
+        storage_size=Memory.from_bytes(size_bytes),
+        n_layers=1,
+        hidden_size=1,
+        supports_tensor=False,
+        tasks=[ModelTask.TextGeneration],
+        family="gguf",
+        quantization=gguf_path.stem,
+        base_model=ModelId(model_id).short(),
+        trust_remote_code=False,
+        is_custom=True,
+    )
 
 
 def _is_image_card(card: "ModelCard") -> bool:
@@ -219,7 +276,17 @@ class ModelCard(FrozenModel):
         if (mc := card_cache.get(model_id)) is not None:
             return mc
 
-        mc = await ModelCard.fetch_from_hf(model_id)
+        try:
+            mc = await ModelCard.fetch_from_hf(model_id)
+        except Exception:
+            if gguf := _find_local_gguf(model_id):
+                mc = _local_gguf_model_card(
+                    model_id=ModelId(model_id),
+                    gguf_path=gguf,
+                    size_bytes=gguf.stat().st_size,
+                )
+            else:
+                raise
         await mc.save_to_custom_dir()
         return mc
 

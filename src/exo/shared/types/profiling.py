@@ -5,7 +5,7 @@ from typing import Literal, Self
 
 import psutil
 
-from exo.shared.types.common import BackendName
+from exo.shared.types.common import BackendName, Host
 from exo.shared.types.memory import Memory
 from exo.utils.pydantic_ext import FrozenModel
 
@@ -108,6 +108,11 @@ class NodeCapabilities(FrozenModel):
     rdma: bool
     gpu_acceleration: bool
     backend_availability: tuple[BackendName, ...] = (BackendName.Mlx,)
+    llama_cpp_available: bool = False
+    llama_server_available: bool = False
+    llama_rpc_server_available: bool = False
+    llama_rpc_endpoint: Host | None = None
+    llama_rpc_cache_enabled: bool = False
     compute_tier: int = 1
     interconnect_tier: int = 1
     expected_tps_class: int = 1

@@ -1,5 +1,4 @@
 import os
-import shutil
 import tomllib
 from collections.abc import Sequence
 from dataclasses import dataclass, field
@@ -11,8 +10,8 @@ from loguru import logger
 from pydantic import ValidationError
 
 from exo.shared.constants import EXO_CONFIG_FILE, EXO_DEFAULT_MODELS_DIR
-from exo.shared.types.memory import Memory
 from exo.shared.types.common import BackendName
+from exo.shared.types.memory import Memory
 from exo.shared.types.profiling import (
     DiskUsage,
     MemoryUsage,
@@ -20,6 +19,12 @@ from exo.shared.types.profiling import (
     NodeCapabilities,
 )
 from exo.utils.channels import Sender
+from exo.utils.llama_cpp import (
+    LlamaCppRpcServerManager,
+    llama_cpp_available,
+    llama_rpc_server_binary,
+    llama_server_binary,
+)
 from exo.utils.platform.linux import linux_nvidia_gpu_available
 from exo.utils.pydantic_ext import TaggedModel
 from exo.utils.task_group import TaskGroup
@@ -102,13 +107,18 @@ class PlatformCapabilities(TaggedModel):
     capabilities: NodeCapabilities
 
     @classmethod
-    async def gather(cls) -> Self:
+    async def gather(
+        cls,
+        *,
+        llama_rpc_endpoint=None,
+        llama_rpc_cache_enabled: bool = False,
+    ) -> Self:
         nvidia_gpu = await to_thread.run_sync(linux_nvidia_gpu_available)
-        has_llama_cpp = shutil.which("llama-server") is not None or shutil.which(
-            "llama-cli"
-        ) is not None
+        has_llama_server = llama_server_binary() is not None
+        has_llama_rpc_server = llama_rpc_server_binary() is not None
+        has_llama_cpp = llama_cpp_available()
         backends: list[BackendName] = [BackendName.Mlx]
-        if has_llama_cpp:
+        if has_llama_cpp or has_llama_rpc_server:
             backends.append(BackendName.LlamaCpp)
         if nvidia_gpu:
             backends.append(BackendName.GpuDistributed)
@@ -120,6 +130,11 @@ class PlatformCapabilities(TaggedModel):
                 rdma=False,
                 gpu_acceleration=nvidia_gpu,
                 backend_availability=tuple(backends),
+                llama_cpp_available=has_llama_cpp,
+                llama_server_available=has_llama_server,
+                llama_rpc_server_available=has_llama_rpc_server,
+                llama_rpc_endpoint=llama_rpc_endpoint,
+                llama_rpc_cache_enabled=llama_rpc_cache_enabled,
                 compute_tier=3 if nvidia_gpu else 1,
                 interconnect_tier=2 if nvidia_gpu else 1,
                 expected_tps_class=3 if nvidia_gpu else 1,
@@ -131,6 +146,9 @@ class PlatformCapabilities(TaggedModel):
                     "llama.cpp runtime detected."
                     if has_llama_cpp
                     else "llama.cpp runtime not detected.",
+                    "llama.cpp rpc-server endpoint active."
+                    if llama_rpc_endpoint is not None
+                    else "llama.cpp rpc-server endpoint not active.",
                     "Linux RDMA/JACCL placement is disabled until explicitly implemented.",
                 ),
             )
@@ -153,6 +171,9 @@ class InfoGatherer:
     info_sender: Sender[GatheredInfo]
     _tg: TaskGroup = field(init=False, default_factory=TaskGroup)
     _psutil_enabled: bool = field(init=False, default=False)
+    _llama_rpc: LlamaCppRpcServerManager = field(
+        init=False, default_factory=LlamaCppRpcServerManager
+    )
 
     async def run(self):
         async with self._tg as tg:
@@ -169,6 +190,7 @@ class InfoGatherer:
 
     def shutdown(self):
         self._tg.cancel_tasks()
+        self._llama_rpc.stop()
 
     async def _monitor_static_info(self, static_info_poll_interval: float):
         while True:
@@ -230,7 +252,13 @@ class InfoGatherer:
         while True:
             try:
                 with fail_after(5):
-                    await self.info_sender.send(await PlatformCapabilities.gather())
+                    endpoint = await to_thread.run_sync(self._llama_rpc.ensure_running)
+                    await self.info_sender.send(
+                        await PlatformCapabilities.gather(
+                            llama_rpc_endpoint=endpoint,
+                            llama_rpc_cache_enabled=self._llama_rpc.cache_enabled,
+                        )
+                    )
             except Exception as e:
                 logger.opt(exception=e).warning("Error gathering platform capabilities")
             await anyio.sleep(poll_interval)

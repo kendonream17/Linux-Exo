@@ -37,8 +37,14 @@ class MlxJacclInstance(BaseInstance):
     jaccl_coordinators: dict[NodeId, str]
 
 
+class LlamaCppRpcInstance(BaseInstance):
+    coordinator_node_id: NodeId
+    rpc_endpoints: dict[NodeId, Host]
+    llama_server_port: int
+
+
 # TODO: Single node instance
-Instance = MlxRingInstance | MlxJacclInstance
+Instance = MlxRingInstance | MlxJacclInstance | LlamaCppRpcInstance
 
 
 class BoundInstance(FrozenModel):

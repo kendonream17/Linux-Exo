@@ -185,6 +185,8 @@ export interface PlacementPreview {
   model_id: string;
   sharding: "Pipeline" | "Tensor";
   instance_meta: "MlxRing" | "MlxJaccl";
+  backend_preference?: "mlx" | "llama_cpp" | "gpu_distributed" | null;
+  placement_policy?: "compatibility" | "performance" | "balanced";
   instance: unknown | null;
   memory_delta_by_node: Record<string, number> | null;
   error: string | null;
@@ -553,6 +555,9 @@ class AppStore {
   >({});
   placementPreviews = $state<PlacementPreview[]>([]);
   selectedPreviewModelId = $state<string | null>(null);
+  selectedPreviewBackendPreference = $state<
+    "mlx" | "llama_cpp" | "gpu_distributed" | null
+  >(null);
   isLoadingPreviews = $state(false);
   previewNodeFilter = $state<Set<string>>(new Set());
   lastUpdate = $state<number | null>(null);
@@ -1337,7 +1342,11 @@ class AppStore {
     }
   }
 
-  async fetchPlacementPreviews(modelId: string, showLoading = true) {
+  async fetchPlacementPreviews(
+    modelId: string,
+    showLoading = true,
+    backendPreference = this.selectedPreviewBackendPreference,
+  ) {
     if (!modelId) return;
 
     if (showLoading) {
@@ -1347,6 +1356,12 @@ class AppStore {
 
     try {
       let url = `/instance/previews?model_id=${encodeURIComponent(modelId)}`;
+      if (backendPreference) {
+        url += `&backend_preference=${encodeURIComponent(backendPreference)}`;
+        if (backendPreference === "llama_cpp") {
+          url += "&placement_policy=performance";
+        }
+      }
       // Add node filter if active
       if (this.previewNodeFilter.size > 0) {
         for (const nodeId of this.previewNodeFilter) {
@@ -1371,17 +1386,25 @@ class AppStore {
     }
   }
 
-  startPreviewsPolling(modelId: string) {
+  startPreviewsPolling(
+    modelId: string,
+    backendPreference: "mlx" | "llama_cpp" | "gpu_distributed" | null = null,
+  ) {
     // Stop any existing preview polling
     this.stopPreviewsPolling();
+    this.selectedPreviewBackendPreference = backendPreference;
 
     // Fetch immediately
-    this.fetchPlacementPreviews(modelId);
+    this.fetchPlacementPreviews(modelId, true, backendPreference);
 
     // Then poll every 15 seconds (don't show loading spinner for subsequent fetches)
     this.previewsInterval = setInterval(() => {
       if (this.selectedPreviewModelId) {
-        this.fetchPlacementPreviews(this.selectedPreviewModelId, false);
+        this.fetchPlacementPreviews(
+          this.selectedPreviewModelId,
+          false,
+          this.selectedPreviewBackendPreference,
+        );
       }
     }, 15000);
   }
@@ -1393,12 +1416,16 @@ class AppStore {
     }
   }
 
-  selectPreviewModel(modelId: string | null) {
+  selectPreviewModel(
+    modelId: string | null,
+    backendPreference: "mlx" | "llama_cpp" | "gpu_distributed" | null = null,
+  ) {
     if (modelId) {
-      this.startPreviewsPolling(modelId);
+      this.startPreviewsPolling(modelId, backendPreference);
     } else {
       this.stopPreviewsPolling();
       this.selectedPreviewModelId = null;
+      this.selectedPreviewBackendPreference = null;
       this.placementPreviews = [];
     }
   }
@@ -1416,7 +1443,11 @@ class AppStore {
     this.previewNodeFilter = next;
     // Re-fetch with new filter if we have a selected model
     if (this.selectedPreviewModelId) {
-      this.fetchPlacementPreviews(this.selectedPreviewModelId, false);
+      this.fetchPlacementPreviews(
+        this.selectedPreviewModelId,
+        false,
+        this.selectedPreviewBackendPreference,
+      );
     }
   }
 
@@ -1427,7 +1458,11 @@ class AppStore {
     this.previewNodeFilter = new Set();
     // Re-fetch with no filter if we have a selected model
     if (this.selectedPreviewModelId) {
-      this.fetchPlacementPreviews(this.selectedPreviewModelId, false);
+      this.fetchPlacementPreviews(
+        this.selectedPreviewModelId,
+        false,
+        this.selectedPreviewBackendPreference,
+      );
     }
   }
 
@@ -1460,7 +1495,11 @@ class AppStore {
 
       // Re-fetch previews if we have a selected model (topology changed)
       if (this.selectedPreviewModelId) {
-        this.fetchPlacementPreviews(this.selectedPreviewModelId, false);
+        this.fetchPlacementPreviews(
+          this.selectedPreviewModelId,
+          false,
+          this.selectedPreviewBackendPreference,
+        );
       }
     }
 
@@ -3507,8 +3546,10 @@ export const clearEditingImage = () => appStore.clearEditingImage();
 export const clearChat = () => appStore.clearChat();
 export const setSelectedChatModel = (modelId: string) =>
   appStore.setSelectedModel(modelId);
-export const selectPreviewModel = (modelId: string | null) =>
-  appStore.selectPreviewModel(modelId);
+export const selectPreviewModel = (
+  modelId: string | null,
+  backendPreference: "mlx" | "llama_cpp" | "gpu_distributed" | null = null,
+) => appStore.selectPreviewModel(modelId, backendPreference);
 export const togglePreviewNodeFilter = (nodeId: string) =>
   appStore.togglePreviewNodeFilter(nodeId);
 export const clearPreviewNodeFilter = () => appStore.clearPreviewNodeFilter();

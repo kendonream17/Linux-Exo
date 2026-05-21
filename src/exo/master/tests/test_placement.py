@@ -12,7 +12,13 @@ from exo.master.tests.conftest import (
 from exo.shared.models.model_cards import ModelCard, ModelId, ModelTask
 from exo.shared.topology import Topology
 from exo.shared.types.commands import PlaceInstance
-from exo.shared.types.common import BackendName, CommandId, NodeId, PlacementPolicy
+from exo.shared.types.common import (
+    BackendName,
+    CommandId,
+    Host,
+    NodeId,
+    PlacementPolicy,
+)
 from exo.shared.types.events import (
     InstanceCreated,
     InstanceDeleted,
@@ -37,6 +43,7 @@ from exo.shared.types.worker.instances import (
     Instance,
     InstanceId,
     InstanceMeta,
+    LlamaCppRpcInstance,
     MlxRingInstance,
 )
 from exo.shared.types.worker.runners import ShardAssignments
@@ -78,6 +85,7 @@ def place_instance_command(model_card: ModelCard) -> PlaceInstance:
 
 
 def _node_caps(*backends: BackendName, gpu: bool = False) -> NodeCapabilities:
+    has_llama = BackendName.LlamaCpp in backends
     return NodeCapabilities(
         platform="linux",
         cpu_inference=True,
@@ -85,6 +93,10 @@ def _node_caps(*backends: BackendName, gpu: bool = False) -> NodeCapabilities:
         rdma=False,
         gpu_acceleration=gpu,
         backend_availability=backends or (BackendName.Mlx,),
+        llama_cpp_available=has_llama,
+        llama_server_available=has_llama,
+        llama_rpc_server_available=has_llama,
+        llama_rpc_endpoint=Host(ip="169.254.0.10", port=50052) if has_llama else None,
         compute_tier=3 if gpu else 1,
         interconnect_tier=2 if gpu else 1,
         expected_tps_class=3 if gpu else 1,
@@ -511,7 +523,7 @@ def test_requested_gpu_degrades_to_llama_cpp_on_single_node(
     assert instance.backend == BackendName.LlamaCpp
 
 
-def test_llama_cpp_preference_degrades_to_mlx_for_multi_node(
+def test_llama_cpp_preference_selects_rpc_multi_node_instance(
     model_card: ModelCard,
 ) -> None:
     model_card = model_card.model_copy(update={"storage_size": Memory.from_bytes(1000)})
@@ -543,7 +555,33 @@ def test_llama_cpp_preference_degrades_to_mlx_for_multi_node(
     )
 
     instance = next(iter(placements.values()))
-    assert instance.backend == BackendName.Mlx
+    assert isinstance(instance, LlamaCppRpcInstance)
+    assert instance.backend == BackendName.LlamaCpp
+    assert len(instance.shard_assignments.node_to_runner) == 1
+    assert instance.coordinator_node_id in {node_a, node_b}
+    assert len(instance.rpc_endpoints) == 1
+
+
+def test_explicit_llama_cpp_does_not_silently_downgrade_to_mlx(
+    model_card: ModelCard,
+) -> None:
+    model_card = model_card.model_copy(update={"storage_size": Memory.from_bytes(1000)})
+    topology = Topology()
+    node_id = NodeId("node-missing-llama")
+    topology.add_node(node_id)
+    command = place_instance_command(model_card).model_copy(
+        update={"backend_preference": BackendName.LlamaCpp}
+    )
+
+    with pytest.raises(ValueError, match="Requested llama_cpp backend"):
+        place_instance(
+            command,
+            topology,
+            {},
+            {node_id: create_node_memory(10_000)},
+            {node_id: create_node_network()},
+            node_capabilities={node_id: _node_caps(BackendName.Mlx)},
+        )
 
 
 def _make_task(

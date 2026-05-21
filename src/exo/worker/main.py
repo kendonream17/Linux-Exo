@@ -113,6 +113,7 @@ class Worker:
         finally:
             # Actual shutdown code - waits for all tasks to complete before executing.
             logger.info("Stopping Worker")
+            info_gatherer.shutdown()
             self.event_sender.close()
             self.command_sender.close()
             self.download_command_sender.close()

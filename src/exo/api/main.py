@@ -204,7 +204,12 @@ from exo.shared.types.text_generation import (
     TextGenerationTaskParams,
 )
 from exo.shared.types.worker.downloads import DownloadCompleted
-from exo.shared.types.worker.instances import Instance, InstanceId, InstanceMeta
+from exo.shared.types.worker.instances import (
+    Instance,
+    InstanceId,
+    InstanceMeta,
+    LlamaCppRpcInstance,
+)
 from exo.shared.types.worker.shards import Sharding
 from exo.utils.banner import print_startup_banner
 from exo.utils.channels import Receiver, Sender, channel
@@ -610,6 +615,11 @@ class API:
             instance = new_instances[0]
             shard_assignments = instance.shard_assignments
             placement_node_ids = list(shard_assignments.node_to_runner.keys())
+            if isinstance(instance, LlamaCppRpcInstance):
+                placement_node_ids = [
+                    instance.coordinator_node_id,
+                    *instance.rpc_endpoints.keys(),
+                ]
 
             memory_delta_by_node: dict[str, int] = {}
             if placement_node_ids:
@@ -1799,12 +1809,12 @@ class API:
         )
 
     async def add_custom_model(self, payload: AddCustomModelParams) -> ModelListModel:
-        """Fetch a model from HuggingFace and save as a custom model card, then sync across the cluster."""
+        """Load a HuggingFace or local GGUF model card, then sync across the cluster."""
         try:
-            card = await ModelCard.fetch_from_hf(payload.model_id)
+            card = await ModelCard.load(payload.model_id)
         except Exception as exc:
             raise HTTPException(
-                status_code=400, detail=f"Failed to fetch model: {exc}"
+                status_code=400, detail=f"Failed to load model: {exc}"
             ) from exc
 
         await self.command_sender.send(
@@ -1828,6 +1838,12 @@ class API:
             supports_tensor=card.supports_tensor,
             tasks=[task.value for task in card.tasks],
             is_custom=True,
+            family=card.family,
+            quantization=card.quantization,
+            base_model=card.base_model,
+            capabilities=card.capabilities,
+            reasoning_dialect=card.reasoning_dialect,
+            context_length=card.context_length,
         )
 
     async def delete_custom_model(self, model_id: ModelId) -> JSONResponse:

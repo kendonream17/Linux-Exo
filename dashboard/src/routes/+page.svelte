@@ -549,7 +549,7 @@
   async function onboardingLaunchModel(modelId: string) {
     onboardingModelId = modelId;
     onboardingError = null;
-    selectPreviewModel(modelId);
+    selectPreviewForModel(modelId);
     onboardingStep = 7;
     // Launch via standard placement API (same as main dashboard)
     // Single-node: force Pipeline/Ring regardless of persisted defaults
@@ -560,7 +560,7 @@
     const instanceType = "MlxRing";
     try {
       const placementResponse = await fetch(
-        `/instance/placement?model_id=${encodeURIComponent(modelId)}&sharding=${sharding}&instance_meta=${instanceType}&min_nodes=1`,
+        `${placementUrl(modelId, "/instance/placement")}&sharding=${sharding}&instance_meta=${instanceType}&min_nodes=1`,
       );
       if (!placementResponse.ok) {
         const errorText = await placementResponse.text();
@@ -640,6 +640,58 @@
       capabilities?: string[];
     }>
   >([]);
+  type BackendPreference = "llama_cpp" | "mlx" | "gpu_distributed";
+
+  function getModelInfo(modelId: string) {
+    return models.find(
+      (model) => model.id === modelId || model.hugging_face_id === modelId,
+    );
+  }
+
+  function prefersLlamaCpp(modelId: string): boolean {
+    const model = getModelInfo(modelId);
+    const id = modelId.toLowerCase();
+    const family = (model?.family ?? "").toLowerCase();
+    const quantization = (model?.quantization ?? "").toLowerCase();
+    return family === "gguf" || id.includes("gguf") || quantization.endsWith(".gguf");
+  }
+
+  function backendPreferenceForModel(modelId: string): BackendPreference | null {
+    return prefersLlamaCpp(modelId) ? "llama_cpp" : null;
+  }
+
+  function selectPreviewForModel(modelId: string) {
+    selectPreviewModel(modelId, backendPreferenceForModel(modelId));
+  }
+
+  function placementUrl(modelId: string, path = "/instance/previews"): string {
+    const params = new URLSearchParams({ model_id: modelId });
+    const backendPreference = backendPreferenceForModel(modelId);
+    if (backendPreference) {
+      params.set("backend_preference", backendPreference);
+      if (backendPreference === "llama_cpp") {
+        params.set("placement_policy", "performance");
+      }
+    }
+    return `${path}?${params.toString()}`;
+  }
+
+  function placementRequestBody(modelId: string) {
+    const backendPreference = backendPreferenceForModel(modelId);
+    return {
+      model_id: modelId,
+      sharding: selectedSharding,
+      instance_meta: selectedInstanceType,
+      min_nodes: 1,
+      ...(backendPreference
+        ? {
+            backend_preference: backendPreference,
+            placement_policy:
+              backendPreference === "llama_cpp" ? "performance" : "balanced",
+          }
+        : {}),
+    };
+  }
   type ModelMemoryFitStatus =
     | "fits_now"
     | "fits_cluster_capacity"
@@ -802,7 +854,7 @@
       defaults.modelId &&
       availableModels.some((m) => m.id === defaults.modelId)
     ) {
-      selectPreviewModel(defaults.modelId);
+      selectPreviewForModel(defaults.modelId);
       setSelectedChatModel(defaults.modelId);
     }
   }
@@ -1262,7 +1314,7 @@
   }
 
   function handleModelPickerSelect(modelId: string) {
-    selectPreviewModel(modelId);
+    selectPreviewForModel(modelId);
     setSelectedChatModel(modelId);
     saveLaunchDefaults();
     isModelPickerOpen = false;
@@ -1293,12 +1345,7 @@
         response = await fetch("/place_instance", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model_id: modelId,
-            sharding: selectedSharding,
-            instance_meta: selectedInstanceType,
-            min_nodes: 1,
-          }),
+          body: JSON.stringify(placementRequestBody(modelId)),
         });
       }
 
@@ -2551,8 +2598,15 @@
   // Rules: prefer the largest valid Linux socket-ring placement.
   function pickOptimalPlacement(
     previews: PlacementPreview[],
+    modelId?: string,
   ): PlacementPreview | null {
     const valid = previews.filter((p) => p.instance && !p.error);
+    if (modelId && prefersLlamaCpp(modelId)) {
+      const llama = valid
+        .filter((p) => isLlamaCppPreview(p))
+        .sort((a, b) => getPreviewNodeCount(b) - getPreviewNodeCount(a));
+      if (llama.length > 0) return llama[0];
+    }
 
     const hasMultiNode = valid.some((p) => getPreviewNodeCount(p) > 1);
 
@@ -2625,9 +2679,7 @@
 
     try {
       // Fetch placement previews
-      const res = await fetch(
-        `/instance/previews?model_id=${encodeURIComponent(modelId)}`,
-      );
+      const res = await fetch(placementUrl(modelId));
       if (!res.ok) {
         addToast({
           type: "error",
@@ -2637,7 +2689,7 @@
         return;
       }
       const data: { previews: PlacementPreview[] } = await res.json();
-      const placement = pickOptimalPlacement(data.previews);
+      const placement = pickOptimalPlacement(data.previews, modelId);
       if (!placement) {
         addToast({
           type: "error",
@@ -2765,9 +2817,7 @@
     chatLaunchState = "launching";
 
     try {
-      const res = await fetch(
-        `/instance/previews?model_id=${encodeURIComponent(autoModel.id)}`,
-      );
+      const res = await fetch(placementUrl(autoModel.id));
       if (!res.ok) {
         addToast({
           type: "error",
@@ -2777,7 +2827,7 @@
         return;
       }
       const data: { previews: PlacementPreview[] } = await res.json();
-      const placement = pickOptimalPlacement(data.previews);
+      const placement = pickOptimalPlacement(data.previews, autoModel.id);
       if (!placement) {
         addToast({ type: "error", message: "No valid placement found" });
         chatLaunchState = "idle";
@@ -2950,7 +3000,7 @@
   // Handle model selection from the picker when opened from chat context
   function handleChatPickerSelect(modelId: string) {
     setSelectedChatModel(modelId);
-    selectPreviewModel(modelId);
+    selectPreviewForModel(modelId);
     userForcedIdle = false;
     isModelPickerOpen = false;
   }
@@ -2988,7 +3038,40 @@
   }
 
   // Helper to get the number of nodes in a placement preview
+  function getLlamaCppInstance(preview: PlacementPreview) {
+    const instance = preview.instance as
+      | {
+          LlamaCppRpcInstance?: {
+            coordinatorNodeId?: string;
+            coordinator_node_id?: string;
+            rpcEndpoints?: Record<string, string>;
+            rpc_endpoints?: Record<string, string>;
+          };
+        }
+      | null
+      | undefined;
+    return instance?.LlamaCppRpcInstance ?? null;
+  }
+
+  function isLlamaCppPreview(preview: PlacementPreview): boolean {
+    return Boolean(getLlamaCppInstance(preview));
+  }
+
   function getPreviewNodeCount(preview: PlacementPreview): number {
+    const llamaInstance = getLlamaCppInstance(preview);
+    if (llamaInstance) {
+      const nodes = new Set<string>();
+      const coordinator =
+        llamaInstance.coordinatorNodeId ?? llamaInstance.coordinator_node_id;
+      if (coordinator) nodes.add(coordinator);
+      const endpoints =
+        llamaInstance.rpcEndpoints ?? llamaInstance.rpc_endpoints ?? {};
+      for (const nodeId of Object.keys(endpoints)) {
+        nodes.add(nodeId);
+      }
+      return Math.max(1, nodes.size);
+    }
+
     if (!preview.memory_delta_by_node) return 0;
     // Count nodes that have non-zero memory delta (i.e. nodes actually used)
     return Object.entries(preview.memory_delta_by_node).filter(

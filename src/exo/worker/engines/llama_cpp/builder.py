@@ -1,98 +1,201 @@
-import contextlib
+import json
 import os
-import shutil
 import subprocess
+import time
 from collections import deque
 from collections.abc import Generator, Iterable
 from dataclasses import dataclass, field
-from pathlib import Path
-from typing import BinaryIO
+from typing import Any, BinaryIO
 
-from exo.shared.constants import EXO_MODELS_DIRS, EXO_MODELS_READ_ONLY_DIRS
+import httpx
+
 from exo.shared.types.chunks import Chunk, ErrorChunk, TokenChunk
 from exo.shared.types.common import ModelId
 from exo.shared.types.tasks import GenerationTask, TaskId, TextGeneration
-from exo.shared.types.worker.instances import BoundInstance
+from exo.shared.types.text_generation import TextGenerationTaskParams
+from exo.shared.types.worker.instances import BoundInstance, LlamaCppRpcInstance
 from exo.shared.types.worker.runner_response import (
     CancelledResponse,
     FinishedResponse,
     ModelLoadingResponse,
 )
+from exo.utils.llama_cpp import (
+    find_gguf_model,
+    llama_server_binary,
+    split_extra_args,
+)
 from exo.worker.disaggregated.server import PrefillRequest
 from exo.worker.engines.base import Builder, Engine
+from exo.worker.runner.bootstrap import logger
 
 
-def _find_llama_cli() -> str | None:
-    return shutil.which("llama-cli")
-
-
-def _find_gguf_model(model_id: ModelId) -> Path | None:
-    normalized = model_id.normalize()
-    for models_dir in (*EXO_MODELS_DIRS, *EXO_MODELS_READ_ONLY_DIRS):
-        model_dir = models_dir / normalized
-        if not model_dir.exists():
-            continue
-        if gguf := next(iter(sorted(model_dir.rglob("*.gguf"))), None):
-            return gguf
-    return None
-
-
-def _prompt_from_task(task: TextGeneration) -> str:
-    params = task.task_params
-    parts: list[str] = []
+def _messages_from_params(params: TextGenerationTaskParams) -> list[dict[str, str]]:
+    messages: list[dict[str, str]] = []
     if params.instructions:
-        parts.append(f"system: {params.instructions}")
+        messages.append({"role": "system", "content": str(params.instructions)})
     for message in params.input:
-        parts.append(f"{message.role}: {message.content}")
-    parts.append("assistant:")
-    return "\n".join(parts)
+        role = message.role
+        if role not in ("system", "user", "assistant", "tool"):
+            role = "user"
+        messages.append({"role": role, "content": str(message.content)})
+    return messages
+
+
+def _request_from_task(task: TextGeneration) -> dict[str, Any]:
+    params = task.task_params
+    body: dict[str, Any] = {
+        "model": str(params.model),
+        "messages": _messages_from_params(params),
+        "stream": True,
+    }
+    if params.max_output_tokens is not None:
+        body["max_tokens"] = params.max_output_tokens
+    if params.temperature is not None:
+        body["temperature"] = params.temperature
+    if params.top_p is not None:
+        body["top_p"] = params.top_p
+    if params.stop is not None:
+        body["stop"] = params.stop
+    return body
+
+
+@dataclass
+class LlamaCppRpcRuntime:
+    model_id: ModelId
+    server_port: int
+    rpc_addresses: list[str]
+    server_binary: str | None = None
+    model_path: str | None = None
+    process: subprocess.Popen[str] | None = None
+    startup_error: str | None = None
+
+    @property
+    def base_url(self) -> str:
+        return f"http://127.0.0.1:{self.server_port}"
+
+    def prepare(self) -> None:
+        self.server_binary = llama_server_binary()
+        gguf = find_gguf_model(self.model_id)
+        self.model_path = str(gguf) if gguf is not None else None
+        if self.server_binary is None:
+            self.startup_error = "llama_cpp backend requires llama-server in PATH"
+        elif self.model_path is None:
+            self.startup_error = (
+                "llama_cpp backend requires a local .gguf model file under "
+                "EXO_MODELS_DIRS or EXO_MODELS_READ_ONLY_DIRS"
+            )
+
+    def command(self) -> list[str]:
+        if self.server_binary is None or self.model_path is None:
+            return []
+        cmd = [
+            self.server_binary,
+            "-m",
+            self.model_path,
+            "--host",
+            "127.0.0.1",
+            "--port",
+            str(self.server_port),
+        ]
+        if self.rpc_addresses:
+            cmd.extend(["--rpc", ",".join(self.rpc_addresses)])
+        cmd.extend(split_extra_args("EXO_LLAMA_CPP_SERVER_EXTRA_ARGS"))
+        return cmd
+
+    def start(self) -> None:
+        self.prepare()
+        if self.startup_error is not None:
+            return
+        cmd = self.command()
+        logger.info(f"Starting llama-server: {' '.join(cmd)}")
+        try:
+            self.process = subprocess.Popen(
+                cmd,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                text=True,
+            )
+        except Exception as exc:
+            self.startup_error = f"Failed to start llama-server: {exc}"
+            return
+
+        timeout = float(os.getenv("EXO_LLAMA_CPP_SERVER_START_TIMEOUT_S", "60"))
+        deadline = time.monotonic() + timeout
+        with httpx.Client(timeout=1.0) as client:
+            while time.monotonic() < deadline:
+                if self.process.poll() is not None:
+                    self.startup_error = (
+                        f"llama-server exited during startup with code "
+                        f"{self.process.returncode}"
+                    )
+                    return
+                try:
+                    response = client.get(f"{self.base_url}/health")
+                    if response.status_code < 500:
+                        return
+                except httpx.HTTPError:
+                    pass
+                time.sleep(0.25)
+        self.startup_error = f"llama-server did not become ready within {timeout}s"
+
+    def stop(self) -> None:
+        process = self.process
+        self.process = None
+        if process is None or process.poll() is not None:
+            return
+        process.terminate()
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=5)
 
 
 @dataclass
 class LlamaCppBuilder(Builder):
     model_id: ModelId
-    llama_cli: str | None = None
-    gguf_model: Path | None = None
-    unsupported_reason: str | None = None
+    runtime: LlamaCppRpcRuntime | None = None
 
     def connect(self, bound_instance: BoundInstance) -> None:
-        shard = bound_instance.bound_shard
-        if shard.world_size != 1:
-            self.unsupported_reason = (
-                "llama_cpp backend currently supports only single-node instances; "
-                f"got world_size={shard.world_size}"
-            )
+        pass
 
     def load(self, bound_instance: BoundInstance) -> Generator[ModelLoadingResponse]:
-        self.llama_cli = _find_llama_cli()
-        self.gguf_model = _find_gguf_model(self.model_id)
-        if self.llama_cli is None:
-            self.unsupported_reason = "llama_cpp backend requires llama-cli in PATH"
-        elif self.gguf_model is None:
-            self.unsupported_reason = (
-                "llama_cpp backend requires a local .gguf model file under "
-                "EXO_MODELS_DIRS or EXO_MODELS_READ_ONLY_DIRS"
+        instance = bound_instance.instance
+        if not isinstance(instance, LlamaCppRpcInstance):
+            self.runtime = LlamaCppRpcRuntime(
+                model_id=self.model_id,
+                server_port=0,
+                rpc_addresses=[],
             )
+            self.runtime.startup_error = (
+                "llama_cpp backend requires LlamaCppRpcInstance placement metadata"
+            )
+            yield ModelLoadingResponse(layers_loaded=1, total=1)
+            return
+
+        rpc_addresses = [
+            f"{host.ip}:{host.port}" for host in instance.rpc_endpoints.values()
+        ]
+        self.runtime = LlamaCppRpcRuntime(
+            model_id=self.model_id,
+            server_port=instance.llama_server_port,
+            rpc_addresses=rpc_addresses,
+        )
+        self.runtime.start()
         yield ModelLoadingResponse(layers_loaded=1, total=1)
 
     def build(self) -> Engine:
-        return LlamaCppEngine(
-            model_id=self.model_id,
-            llama_cli=self.llama_cli,
-            gguf_model=self.gguf_model,
-            unsupported_reason=self.unsupported_reason,
-        )
+        assert self.runtime is not None
+        return LlamaCppEngine(runtime=self.runtime)
 
     def close(self) -> None:
-        pass
+        if self.runtime is not None:
+            self.runtime.stop()
 
 
 @dataclass
 class LlamaCppEngine(Engine):
-    model_id: ModelId
-    llama_cli: str | None
-    gguf_model: Path | None
-    unsupported_reason: str | None
+    runtime: LlamaCppRpcRuntime
     queue: deque[TextGeneration] = field(default_factory=deque, init=False)
     _cancelled_tasks: set[TaskId] = field(default_factory=set, init=False)
 
@@ -108,93 +211,73 @@ class LlamaCppEngine(Engine):
     ) -> Iterable[tuple[TaskId, Chunk | CancelledResponse | FinishedResponse]]:
         if not self.queue:
             return ()
-
         task = self.queue.popleft()
         if self.should_cancel(task.task_id):
             return ((task.task_id, CancelledResponse()),)
-
-        if self.unsupported_reason is not None:
+        if self.runtime.startup_error is not None:
             return (
                 (
                     task.task_id,
                     ErrorChunk(
-                        model=self.model_id,
-                        error_message=self.unsupported_reason,
+                        model=self.runtime.model_id,
+                        error_message=self.runtime.startup_error,
                     ),
                 ),
                 (task.task_id, FinishedResponse()),
             )
+        return tuple(self._run_chat(task))
 
-        assert self.llama_cli is not None
-        assert self.gguf_model is not None
-        timeout = int(os.getenv("EXO_LLAMA_CPP_TIMEOUT_S", "300"))
-        max_tokens = task.task_params.max_output_tokens or 128
-        cmd = [
-            self.llama_cli,
-            "-m",
-            str(self.gguf_model),
-            "-p",
-            _prompt_from_task(task),
-            "-n",
-            str(max_tokens),
-        ]
-        if task.task_params.temperature is not None:
-            cmd.extend(["--temp", str(task.task_params.temperature)])
-        if task.task_params.top_p is not None:
-            cmd.extend(["--top-p", str(task.task_params.top_p)])
-
+    def _run_chat(
+        self, task: TextGeneration
+    ) -> Generator[tuple[TaskId, Chunk | FinishedResponse], None, None]:
         try:
-            result = subprocess.run(
-                cmd,
-                check=False,
-                capture_output=True,
-                text=True,
-                timeout=timeout,
-            )
+            with httpx.Client(timeout=None) as client, client.stream(
+                "POST",
+                f"{self.runtime.base_url}/v1/chat/completions",
+                json=_request_from_task(task),
+            ) as response:
+                response.raise_for_status()
+                token_id = 0
+                for line in response.iter_lines():
+                    if self.should_cancel(task.task_id):
+                        break
+                    if not line.startswith("data: "):
+                        continue
+                    data = line.removeprefix("data: ").strip()
+                    if data == "[DONE]":
+                        break
+                    payload = json.loads(data)
+                    choice = payload.get("choices", [{}])[0]
+                    delta = choice.get("delta", {})
+                    text = delta.get("content") or ""
+                    finish_reason = choice.get("finish_reason")
+                    if text:
+                        yield (
+                            task.task_id,
+                            TokenChunk(
+                                model=self.runtime.model_id,
+                                text=text,
+                                token_id=token_id,
+                                usage=None,
+                                finish_reason=None,
+                            ),
+                        )
+                        token_id += 1
+                    if finish_reason:
+                        break
         except Exception as exc:
-            return (
-                (
-                    task.task_id,
-                    ErrorChunk(
-                        model=self.model_id,
-                        error_message=f"llama_cpp execution failed: {exc}",
-                    ),
-                ),
-                (task.task_id, FinishedResponse()),
-            )
-
-        if result.returncode != 0:
-            stderr = result.stderr.strip() or result.stdout.strip()
-            return (
-                (
-                    task.task_id,
-                    ErrorChunk(
-                        model=self.model_id,
-                        error_message=(
-                            f"llama_cpp exited with code {result.returncode}: {stderr}"
-                        ),
-                    ),
-                ),
-                (task.task_id, FinishedResponse()),
-            )
-
-        return (
-            (
+            yield (
                 task.task_id,
-                TokenChunk(
-                    model=self.model_id,
-                    text=result.stdout,
-                    token_id=0,
-                    usage=None,
-                    finish_reason="stop",
+                ErrorChunk(
+                    model=self.runtime.model_id,
+                    error_message=f"llama-server request failed: {exc}",
                 ),
-            ),
-            (task.task_id, FinishedResponse()),
-        )
+            )
+        yield (task.task_id, FinishedResponse())
 
     def close(self) -> None:
-        with contextlib.suppress(AttributeError):
-            self.queue.clear()
+        self.runtime.stop()
+        self.queue.clear()
 
     def serve_prefill(self, request: PrefillRequest, wfile: BinaryIO) -> None:
         raise NotImplementedError("llama_cpp backend does not support remote prefill")
