@@ -88,6 +88,7 @@ def test_llama_engine_maps_streaming_chunks(monkeypatch) -> None:
         def iter_lines(self):
             yield 'data: {"choices":[{"delta":{"content":"hel"},"finish_reason":null}]}'
             yield 'data: {"choices":[{"delta":{"content":"lo"},"finish_reason":null}]}'
+            yield 'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}'
             yield "data: [DONE]"
 
     class FakeClient:
@@ -117,5 +118,9 @@ def test_llama_engine_maps_streaming_chunks(monkeypatch) -> None:
     assert [chunk.text for chunk in chunks if isinstance(chunk, TokenChunk)] == [
         "hel",
         "lo",
+        "",
     ]
+    assert [chunk.finish_reason for chunk in chunks if isinstance(chunk, TokenChunk)][
+        -1
+    ] == "stop"
     assert isinstance(chunks[-1], FinishedResponse)

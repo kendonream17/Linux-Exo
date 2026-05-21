@@ -59,6 +59,10 @@ def _request_from_task(task: TextGeneration) -> dict[str, Any]:
     return body
 
 
+def _finish_reason(reason: str | None) -> str:
+    return "length" if reason == "length" else "stop"
+
+
 @dataclass
 class LlamaCppRpcRuntime:
     model_id: ModelId
@@ -264,6 +268,16 @@ class LlamaCppEngine(Engine):
                         )
                         token_id += 1
                     if finish_reason:
+                        yield (
+                            task.task_id,
+                            TokenChunk(
+                                model=self.runtime.model_id,
+                                text="",
+                                token_id=token_id,
+                                usage=None,
+                                finish_reason=_finish_reason(finish_reason),
+                            ),
+                        )
                         break
         except Exception as exc:
             yield (

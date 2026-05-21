@@ -2643,6 +2643,24 @@
     );
   }
 
+  function placementErrorMessage(
+    previews: PlacementPreview[],
+    modelId: string,
+  ): string {
+    const errors = previews
+      .map((preview) => preview.error)
+      .filter((error): error is string => Boolean(error));
+    if (errors.length > 0) {
+      return errors[0];
+    }
+
+    if (prefersLlamaCpp(modelId)) {
+      return "No llama.cpp placement found. Make sure llama-server is installed and on PATH, then restart Exo.";
+    }
+
+    return "No valid placement found for this model";
+  }
+
   // Launch a model for seamless chat
   async function launchModelForChat(
     modelId: string,
@@ -2693,7 +2711,7 @@
       if (!placement) {
         addToast({
           type: "error",
-          message: "No valid placement found for this model",
+          message: placementErrorMessage(data.previews, modelId),
         });
         chatLaunchState = "idle";
         return;
@@ -2829,7 +2847,10 @@
       const data: { previews: PlacementPreview[] } = await res.json();
       const placement = pickOptimalPlacement(data.previews, autoModel.id);
       if (!placement) {
-        addToast({ type: "error", message: "No valid placement found" });
+        addToast({
+          type: "error",
+          message: placementErrorMessage(data.previews, autoModel.id),
+        });
         chatLaunchState = "idle";
         return;
       }

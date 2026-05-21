@@ -1,6 +1,6 @@
 from enum import Enum
 
-from pydantic import model_validator
+from pydantic import field_validator, model_validator
 
 from exo.shared.models.model_cards import ModelTask
 from exo.shared.types.common import BackendName, Host, Id, NodeId, PlacementPolicy
@@ -22,6 +22,18 @@ class BaseInstance(TaggedModel):
     shard_assignments: ShardAssignments
     backend: BackendName = BackendName.Mlx
     placement_policy: PlacementPolicy = PlacementPolicy.Balanced
+
+    @field_validator("backend", mode="before")
+    @classmethod
+    def _validate_backend(cls, v: BackendName | str) -> BackendName:
+        return v if isinstance(v, BackendName) else BackendName(v)
+
+    @field_validator("placement_policy", mode="before")
+    @classmethod
+    def _validate_placement_policy(
+        cls, v: PlacementPolicy | str
+    ) -> PlacementPolicy:
+        return v if isinstance(v, PlacementPolicy) else PlacementPolicy(v)
 
     def shard(self, runner_id: RunnerId) -> ShardMetadata | None:
         return self.shard_assignments.runner_to_shard.get(runner_id, None)
