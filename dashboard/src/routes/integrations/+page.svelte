@@ -3,14 +3,18 @@
   import { fade } from "svelte/transition";
   import HeaderNav from "$lib/components/HeaderNav.svelte";
   import IntegrationCard from "$lib/components/IntegrationCard.svelte";
-  import { instances, refreshState } from "$lib/stores/app.svelte";
+  import { addToast } from "$lib/stores/toast.svelte";
+  import { instances, refreshState, runners } from "$lib/stores/app.svelte";
   import { onMount } from "svelte";
 
-  const apiUrl = browser
+  const browserApiUrl = browser
     ? window.location.origin.replace("localhost", "127.0.0.1")
     : "http://127.0.0.1:52415";
 
+  let networkOrigins = $state<string[]>([]);
+  const apiUrl = $derived(networkOrigins[0] || browserApiUrl);
   const instancesData = $derived(instances());
+  const runnersData = $derived(runners());
 
   let modelCapabilities = $state<Record<string, string[]>>({});
   let modelContextLengths = $state<Record<string, number>>({});
@@ -37,6 +41,66 @@
     }
     return models;
   });
+
+  const backendStatuses = $derived.by(() => {
+    const statuses: {
+      modelId: string;
+      backend: string;
+      mode: string;
+      coordinator: string;
+      rpcWorkers: number;
+      llamaServerPort?: number;
+      ready: boolean;
+    }[] = [];
+    const runnerReady = Object.values(runnersData).some(
+      (runner) =>
+        runner &&
+        typeof runner === "object" &&
+        Object.prototype.hasOwnProperty.call(runner, "RunnerReady"),
+    );
+    for (const [, wrapper] of Object.entries(instancesData)) {
+      if (!wrapper || typeof wrapper !== "object") continue;
+      const entries = Object.entries(wrapper as Record<string, unknown>);
+      if (entries.length === 0) continue;
+      const [kind, raw] = entries[0];
+      if (!raw || typeof raw !== "object") continue;
+      const inst = raw as {
+        shardAssignments?: { modelId?: string };
+        backend?: string;
+        coordinatorNodeId?: string;
+        rpcEndpoints?: Record<string, unknown>;
+        llamaServerPort?: number;
+      };
+      const rpcWorkers = Object.keys(inst.rpcEndpoints || {}).length;
+      statuses.push({
+        modelId: inst.shardAssignments?.modelId || "unknown",
+        backend: inst.backend || (kind.includes("LlamaCpp") ? "llama_cpp" : "mlx"),
+        mode: rpcWorkers > 0 ? "RPC distributed" : "Single device",
+        coordinator: inst.coordinatorNodeId || "local",
+        rpcWorkers,
+        llamaServerPort: inst.llamaServerPort,
+        ready: runnerReady,
+      });
+    }
+    return statuses;
+  });
+
+  const openAiBaseUrl = $derived(`${apiUrl}/v1`);
+  const chatCompletionsUrl = $derived(`${apiUrl}/v1/chat/completions`);
+  const modelsUrl = $derived(`${apiUrl}/v1/models`);
+  const selectedExternalModel = $derived(runningModels[0] || "your-model-id");
+  const exampleCurl = $derived(
+    [
+      `curl ${chatCompletionsUrl} \\`,
+      `  -H "Content-Type: application/json" \\`,
+      `  -d '{"model":"${selectedExternalModel}","messages":[{"role":"user","content":"Say OK"}],"stream":false}'`,
+    ].join("\n"),
+  );
+
+  async function copyValue(value: string, label: string) {
+    await navigator.clipboard.writeText(value);
+    addToast({ type: "success", message: `Copied ${label}` });
+  }
 
   function estimateParamSize(modelId: string): number {
     const match = modelId.match(/(\d+(?:\.\d+)?)[Bb]/);
@@ -371,6 +435,15 @@
   onMount(async () => {
     refreshState();
     try {
+      const net = await fetch("/network/addresses");
+      if (net.ok) {
+        const data = (await net.json()) as { origins?: string[] };
+        networkOrigins = data.origins || [];
+      }
+    } catch {
+      /* ignore */
+    }
+    try {
       const resp = await fetch("/v1/models");
       const data = (await resp.json()) as {
         data: {
@@ -417,11 +490,13 @@
     </div>
 
     <!-- Status -->
-    <div class="mb-8">
-      <span class="text-exo-light-gray/70 text-xs uppercase tracking-wider"
-        >API Endpoint</span
-      >
-      <span class="text-white font-mono text-sm ml-2">{apiUrl}</span>
+    <div class="mb-8 space-y-4">
+      <div>
+        <span class="text-exo-light-gray/70 text-xs uppercase tracking-wider"
+          >API Endpoint</span
+        >
+        <span class="text-white font-mono text-sm ml-2">{apiUrl}</span>
+      </div>
       {#if runningModels.length > 0}
         <div class="text-exo-light-gray/50 text-xs mt-2">
           Running model{runningModels.length > 1 ? "s" : ""}:
@@ -436,36 +511,71 @@
           No models currently running
         </p>
       {/if}
+      {#if backendStatuses.length > 0}
+        <div class="grid gap-2">
+          {#each backendStatuses as status}
+            <div class="border border-exo-light-gray/10 bg-black/20 rounded px-3 py-2 text-xs font-mono">
+              <div class="flex flex-wrap items-center gap-2 text-white/75">
+                <span class="text-exo-yellow">{status.modelId}</span>
+                <span>{status.backend}</span>
+                <span>{status.mode}</span>
+                <span class={status.ready ? "text-green-400" : "text-white/35"}>
+                  {status.ready ? "ready" : "loading"}
+                </span>
+              </div>
+              <div class="text-white/40 mt-1">
+                coordinator {status.coordinator} · rpc workers {status.rpcWorkers}
+                {#if status.llamaServerPort}
+                  · llama-server :{status.llamaServerPort}
+                {/if}
+              </div>
+            </div>
+          {/each}
+        </div>
+      {/if}
     </div>
 
     <!-- API Endpoints -->
     <div class="mb-8">
-      <div
-        class="flex flex-col sm:flex-row gap-3 text-xs font-mono text-exo-light-gray/70"
-      >
-        <div
-          class="flex-1 bg-black/20 border border-exo-light-gray/10 rounded px-3 py-2"
-        >
-          <span class="text-exo-light-gray/40 text-[10px] uppercase block mb-1"
-            >OpenAI-compatible</span
+      <div class="grid gap-2 text-xs font-mono text-exo-light-gray/70">
+        {#each [
+          ["OpenAI Base URL", openAiBaseUrl],
+          ["Chat Completions", chatCompletionsUrl],
+          ["Models", modelsUrl],
+          ["Model", selectedExternalModel],
+        ] as item}
+          <div
+            class="flex items-center gap-3 bg-black/20 border border-exo-light-gray/10 rounded px-3 py-2"
           >
-          <span class="text-white/80">{apiUrl}/v1</span>
-        </div>
+            <span class="text-exo-light-gray/40 text-[10px] uppercase w-32"
+              >{item[0]}</span
+            >
+            <span class="text-white/80 flex-1 truncate">{item[1]}</span>
+            <button
+              type="button"
+              onclick={() => copyValue(item[1], item[0])}
+              class="px-2 py-1 rounded border border-white/10 text-white/50 hover:text-exo-yellow hover:border-exo-yellow/30"
+            >
+              Copy
+            </button>
+          </div>
+        {/each}
         <div
-          class="flex-1 bg-black/20 border border-exo-light-gray/10 rounded px-3 py-2"
+          class="bg-black/20 border border-exo-light-gray/10 rounded px-3 py-2"
         >
-          <span class="text-exo-light-gray/40 text-[10px] uppercase block mb-1"
-            >Claude-compatible</span
-          >
-          <span class="text-white/80">{apiUrl}</span>
-        </div>
-        <div
-          class="flex-1 bg-black/20 border border-exo-light-gray/10 rounded px-3 py-2"
-        >
-          <span class="text-exo-light-gray/40 text-[10px] uppercase block mb-1"
-            >Ollama-compatible</span
-          >
-          <span class="text-white/80">{apiUrl}/ollama</span>
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <span class="text-exo-light-gray/40 text-[10px] uppercase"
+              >Example curl</span
+            >
+            <button
+              type="button"
+              onclick={() => copyValue(exampleCurl, "curl command")}
+              class="px-2 py-1 rounded border border-white/10 text-white/50 hover:text-exo-yellow hover:border-exo-yellow/30"
+            >
+              Copy
+            </button>
+          </div>
+          <pre class="text-white/75 whitespace-pre-wrap break-words">{exampleCurl}</pre>
         </div>
       </div>
     </div>

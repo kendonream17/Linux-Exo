@@ -313,6 +313,18 @@ export interface Conversation {
 
 const STORAGE_KEY = "exo-conversations";
 const IMAGE_PARAMS_STORAGE_KEY = "exo-image-generation-params";
+const GENERATION_SETTINGS_STORAGE_KEY = "exo-generation-settings";
+
+export interface GenerationSettings {
+  maxTokens: number;
+  temperature: number;
+  topP: number;
+  topK: number | null;
+  minP: number | null;
+  repetitionPenalty: number | null;
+  presencePenalty: number | null;
+  frequencyPenalty: number | null;
+}
 
 // Image generation params interface matching backend API
 export interface ImageGenerationParams {
@@ -361,6 +373,17 @@ const DEFAULT_IMAGE_PARAMS: ImageGenerationParams = {
   negativePrompt: null,
   numSyncSteps: null,
   inputFidelity: "low",
+};
+
+const DEFAULT_GENERATION_SETTINGS: GenerationSettings = {
+  maxTokens: 1024,
+  temperature: 0.7,
+  topP: 1.0,
+  topK: null,
+  minP: null,
+  repetitionPenalty: null,
+  presencePenalty: null,
+  frequencyPenalty: null,
 };
 
 interface GranularNodeState {
@@ -577,6 +600,9 @@ class AppStore {
   imageGenerationParams = $state<ImageGenerationParams>({
     ...DEFAULT_IMAGE_PARAMS,
   });
+  generationSettings = $state<GenerationSettings>({
+    ...DEFAULT_GENERATION_SETTINGS,
+  });
 
   // Image editing state
   editingImage = $state<EditingImage | null>(null);
@@ -600,6 +626,7 @@ class AppStore {
       this.loadTopologyOnlyModeFromStorage();
       this.loadChatSidebarVisibleFromStorage();
       this.loadImageGenerationParamsFromStorage();
+      this.loadGenerationSettingsFromStorage();
     }
   }
 
@@ -754,6 +781,49 @@ class AppStore {
   resetImageGenerationParams() {
     this.imageGenerationParams = { ...DEFAULT_IMAGE_PARAMS };
     this.saveImageGenerationParamsToStorage();
+  }
+
+  private loadGenerationSettingsFromStorage() {
+    try {
+      const stored = localStorage.getItem(GENERATION_SETTINGS_STORAGE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored) as Partial<GenerationSettings>;
+        this.generationSettings = {
+          ...DEFAULT_GENERATION_SETTINGS,
+          ...parsed,
+        };
+      }
+    } catch (error) {
+      console.error("Failed to load generation settings:", error);
+    }
+  }
+
+  private saveGenerationSettingsToStorage() {
+    try {
+      localStorage.setItem(
+        GENERATION_SETTINGS_STORAGE_KEY,
+        JSON.stringify(this.generationSettings),
+      );
+    } catch (error) {
+      console.error("Failed to save generation settings:", error);
+    }
+  }
+
+  getGenerationSettings(): GenerationSettings {
+    return this.generationSettings;
+  }
+
+  setGenerationSettings(params: Partial<GenerationSettings>) {
+    this.generationSettings = {
+      ...this.generationSettings,
+      ...params,
+    };
+    this.saveGenerationSettingsToStorage();
+  }
+
+  resetGenerationSettings() {
+    this.generationSettings = { ...DEFAULT_GENERATION_SETTINGS };
+    this.saveGenerationSettingsToStorage();
   }
 
   setEditingImage(imageDataUrl: string, sourceMessage: Message) {
@@ -2512,6 +2582,7 @@ class AppStore {
 
       const abortController = new AbortController();
       this.currentAbortController = abortController;
+      const generationSettings = this.generationSettings;
 
       const response = await fetch("/v1/chat/completions", {
         method: "POST",
@@ -2521,7 +2592,24 @@ class AppStore {
         body: JSON.stringify({
           model: modelToUse,
           messages: apiMessages,
-          temperature: 0.7,
+          max_tokens: generationSettings.maxTokens,
+          temperature: generationSettings.temperature,
+          top_p: generationSettings.topP,
+          ...(generationSettings.topK !== null && {
+            top_k: generationSettings.topK,
+          }),
+          ...(generationSettings.minP !== null && {
+            min_p: generationSettings.minP,
+          }),
+          ...(generationSettings.repetitionPenalty !== null && {
+            repetition_penalty: generationSettings.repetitionPenalty,
+          }),
+          ...(generationSettings.presencePenalty !== null && {
+            presence_penalty: generationSettings.presencePenalty,
+          }),
+          ...(generationSettings.frequencyPenalty !== null && {
+            frequency_penalty: generationSettings.frequencyPenalty,
+          }),
           stream: true,
           logprobs: true,
           top_logprobs: 5,
@@ -3620,6 +3708,12 @@ export const setImageGenerationParams = (
 ) => appStore.setImageGenerationParams(params);
 export const resetImageGenerationParams = () =>
   appStore.resetImageGenerationParams();
+export const generationSettings = () => appStore.getGenerationSettings();
+export const setGenerationSettings = (
+  params: Partial<GenerationSettings>,
+) => appStore.setGenerationSettings(params);
+export const resetGenerationSettings = () =>
+  appStore.resetGenerationSettings();
 
 // Download actions
 export const startDownload = (nodeId: string, shardMetadata: object) =>

@@ -224,9 +224,9 @@
       </button>
     {/if}
     <a
-      href="/#/downloads"
+      href="/#/models"
       class="text-xs md:text-sm text-white/70 hover:text-exo-yellow transition-colors tracking-wider uppercase flex items-center gap-1.5 md:gap-2 cursor-pointer"
-      title="View downloads overview"
+      title="View local models"
     >
       {#if downloadProgress}
         <!-- Compact download progress indicator -->
@@ -277,7 +277,7 @@
           <path d="M5 21h14" />
         </svg>
       {/if}
-      <span class="hidden sm:inline">Downloads</span>
+      <span class="hidden sm:inline">Models</span>
     </a>
     <a
       href="/#/integrations"

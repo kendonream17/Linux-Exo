@@ -3,15 +3,20 @@ import contextlib
 import hashlib
 import json
 import random
+import re
+import shutil
+import socket
 import time
 from collections.abc import AsyncGenerator, Awaitable, Callable, Iterable
 from datetime import datetime, timezone
 from http import HTTPStatus
 from pathlib import Path
 from typing import Annotated, Any, Literal, cast
+from urllib.parse import urlparse
 from uuid import uuid4
 
 import anyio
+import psutil
 from anyio import BrokenResourceError, ClosedResourceError
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -67,10 +72,15 @@ from exo.api.types import (
     DeleteInstanceResponse,
     DeleteTracesRequest,
     DeleteTracesResponse,
+    DownloadGgufModelParams,
+    DownloadGgufModelResponse,
     ErrorInfo,
     ErrorResponse,
     FinishReason,
     GenerationStats,
+    GgufDownloadJobResponse,
+    GgufFileInfo,
+    GgufFilesResponse,
     HuggingFaceSearchResult,
     ImageData,
     ImageEditsTaskParams,
@@ -84,6 +94,7 @@ from exo.api.types import (
     InstanceLinkResponse,
     ModelList,
     ModelListModel,
+    NetworkAddressesResponse,
     PlaceInstanceParams,
     PlacementPreview,
     PlacementPreviewResponse,
@@ -121,6 +132,7 @@ from exo.api.types.openai_responses import (
     ResponsesRequest,
     ResponsesResponse,
 )
+from exo.download.huggingface_utils import get_hf_token
 from exo.master.image_store import ImageStore
 from exo.master.placement import place_instance as get_instance_placements
 from exo.shared.apply import apply
@@ -128,6 +140,7 @@ from exo.shared.constants import (
     DASHBOARD_DIR,
     ENABLE_DISAGGREGATION,
     EXO_CACHE_HOME,
+    EXO_DEFAULT_MODELS_DIR,
     EXO_EVENT_LOG_DIR,
     EXO_IMAGE_CACHE_DIR,
     EXO_MAX_CHUNK_SIZE,
@@ -221,6 +234,58 @@ _API_EVENT_LOG_DIR = EXO_EVENT_LOG_DIR / "api"
 ONBOARDING_COMPLETE_FILE = EXO_CACHE_HOME / "onboarding_complete"
 
 
+def _normalize_hf_repo_id(value: str) -> str:
+    raw = value.strip()
+    if not raw:
+        raise ValueError("Enter a Hugging Face repo id or URL")
+
+    parsed = urlparse(raw)
+    if parsed.netloc:
+        parts = [p for p in parsed.path.split("/") if p]
+        if len(parts) < 2:
+            raise ValueError("Hugging Face URL must include owner and repo")
+        return f"{parts[0]}/{parts[1]}"
+
+    cleaned = raw.removeprefix("hf://").strip("/")
+    parts = [p for p in cleaned.split("/") if p]
+    if len(parts) < 2:
+        raise ValueError("Hugging Face repo id must look like owner/repo")
+    return f"{parts[0]}/{parts[1]}"
+
+
+def _safe_gguf_model_id(repo_id: str, filename: str) -> ModelId:
+    stem = Path(filename).stem
+    safe_stem = re.sub(r"[^A-Za-z0-9_.-]+", "-", stem).strip("-")
+    if not safe_stem:
+        safe_stem = "model"
+    return ModelId(f"{repo_id}/{safe_stem}")
+
+
+def _model_list_model_from_card(card: ModelCard) -> ModelListModel:
+    path = None
+    if card.family == "gguf":
+        gguf = model_cards._find_local_gguf(card.model_id)
+        path = str(gguf) if gguf is not None else None
+    return ModelListModel(
+        id=card.model_id,
+        hugging_face_id=card.model_id,
+        name=card.model_id.short(),
+        description="",
+        tags=[],
+        storage_size_megabytes=int(card.storage_size.in_mb),
+        supports_tensor=card.supports_tensor,
+        tasks=[task.value for task in card.tasks],
+        is_custom=card.is_custom,
+        family=card.family,
+        quantization=card.quantization,
+        base_model=card.base_model,
+        capabilities=card.capabilities,
+        reasoning_dialect=card.reasoning_dialect,
+        context_length=card.context_length,
+        path=path,
+    )
+
+
 def _format_to_content_type(image_format: Literal["png", "jpeg", "webp"] | None) -> str:
     return f"image/{image_format or 'png'}"
 
@@ -307,6 +372,7 @@ class API:
         ] = {}
         self._image_store = ImageStore(EXO_IMAGE_CACHE_DIR)
         self._tg: TaskGroup = TaskGroup()
+        self._gguf_download_jobs: dict[str, GgufDownloadJobResponse] = {}
 
     def reset(self, result_clock: int, event_receiver: Receiver[IndexedEvent]):
         logger.info("Resetting API State")
@@ -369,6 +435,10 @@ class API:
         self.app.get("/models")(self.get_models)
         self.app.get("/v1/models")(self.get_models)
         self.app.post("/models/add")(self.add_custom_model)
+        self.app.get("/models/gguf-files")(self.get_gguf_files)
+        self.app.post("/models/download-gguf")(self.download_gguf_model)
+        self.app.get("/models/gguf-downloads/{job_id}")(self.get_gguf_download_job)
+        self.app.get("/network/addresses")(self.get_network_addresses)
         self.app.delete("/models/custom/{model_id:path}")(self.delete_custom_model)
         self.app.get("/models/search")(self.search_models)
         self.app.post("/v1/chat/completions", response_model=None)(
@@ -1785,28 +1855,7 @@ class API:
                         downloaded_model_ids.add(dl.shard_metadata.model_card.model_id)
             cards = [c for c in cards if c.model_id in downloaded_model_ids]
 
-        return ModelList(
-            data=[
-                ModelListModel(
-                    id=card.model_id,
-                    hugging_face_id=card.model_id,
-                    name=card.model_id.short(),
-                    description="",
-                    tags=[],
-                    storage_size_megabytes=card.storage_size.in_mb,
-                    supports_tensor=card.supports_tensor,
-                    tasks=[task.value for task in card.tasks],
-                    is_custom=card.is_custom,
-                    family=card.family,
-                    quantization=card.quantization,
-                    base_model=card.base_model,
-                    capabilities=card.capabilities,
-                    reasoning_dialect=card.reasoning_dialect,
-                    context_length=card.context_length,
-                )
-                for card in cards
-            ]
-        )
+        return ModelList(data=[_model_list_model_from_card(card) for card in cards])
 
     async def add_custom_model(self, payload: AddCustomModelParams) -> ModelListModel:
         """Load a HuggingFace or local GGUF model card, then sync across the cluster."""
@@ -1828,23 +1877,222 @@ class API:
         # returns the new model without waiting for the event round-trip.
         model_cards.card_cache.cc[card.model_id] = card
 
-        return ModelListModel(
-            id=card.model_id,
-            hugging_face_id=card.model_id,
-            name=card.model_id.short(),
-            description="",
-            tags=[],
-            storage_size_megabytes=int(card.storage_size.in_mb),
-            supports_tensor=card.supports_tensor,
-            tasks=[task.value for task in card.tasks],
-            is_custom=True,
-            family=card.family,
-            quantization=card.quantization,
-            base_model=card.base_model,
-            capabilities=card.capabilities,
-            reasoning_dialect=card.reasoning_dialect,
-            context_length=card.context_length,
+        return _model_list_model_from_card(card.model_copy(update={"is_custom": True}))
+
+    async def get_gguf_files(self, repo_id: str = Query(...)) -> GgufFilesResponse:
+        """List GGUF files in a Hugging Face repo for the simple local download flow."""
+        try:
+            resolved_repo = _normalize_hf_repo_id(repo_id)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        def _list_files() -> list[GgufFileInfo]:
+            from huggingface_hub import model_info
+
+            info = model_info(resolved_repo, files_metadata=True)
+            siblings = sorted(
+                (
+                    sibling
+                    for sibling in info.siblings
+                    if sibling.rfilename.lower().endswith(".gguf")
+                ),
+                key=lambda sibling: sibling.rfilename.lower(),
+            )
+            return [
+                GgufFileInfo(
+                    filename=sibling.rfilename,
+                    size_bytes=getattr(sibling, "size", None),
+                )
+                for sibling in siblings
+            ]
+
+        try:
+            files = await anyio.to_thread.run_sync(_list_files)
+        except Exception as exc:
+            raise HTTPException(
+                status_code=400, detail=f"Failed to list GGUF files: {exc}"
+            ) from exc
+
+        if not files:
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    f"No .gguf files found in {resolved_repo}. Use a GGUF repo, "
+                    "for example one ending in -GGUF."
+                ),
+            )
+        return GgufFilesResponse(repo_id=resolved_repo, files=files)
+
+    async def download_gguf_model(
+        self, payload: DownloadGgufModelParams
+    ) -> DownloadGgufModelResponse:
+        """Start downloading one GGUF file into Exo's writable model directory."""
+        try:
+            repo_id = _normalize_hf_repo_id(payload.repo_id)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        selected_filename = payload.filename
+        if selected_filename is not None and not selected_filename.lower().endswith(
+            ".gguf"
+        ):
+            raise HTTPException(status_code=400, detail="Selected file must be .gguf")
+
+        job_id = str(uuid4())
+        filename = selected_filename
+        initial_path = ""
+        if filename is not None:
+            model_id = payload.model_id or _safe_gguf_model_id(repo_id, filename)
+            initial_path = str(EXO_DEFAULT_MODELS_DIR / model_id.normalize() / filename)
+        job = GgufDownloadJobResponse(
+            job_id=job_id,
+            status="pending",
+            repo_id=repo_id,
+            filename=filename,
+            path=initial_path,
         )
+        self._gguf_download_jobs[job_id] = job
+        self._tg.start_soon(self._run_gguf_download_job, job_id, payload)
+        return DownloadGgufModelResponse(
+            job_id=job_id,
+            repo_id=repo_id,
+            filename=filename or "",
+            status="pending",
+        )
+
+    async def get_gguf_download_job(self, job_id: str) -> GgufDownloadJobResponse:
+        job = self._gguf_download_jobs.get(job_id)
+        if job is None:
+            raise HTTPException(status_code=404, detail="GGUF download job not found")
+        return job
+
+    async def get_network_addresses(self) -> NetworkAddressesResponse:
+        origins = {f"http://127.0.0.1:{self.port}", f"http://localhost:{self.port}"}
+        for _iface, services in psutil.net_if_addrs().items():
+            for service in services:
+                if service.family != socket.AF_INET:
+                    continue
+                ip = service.address
+                if ip.startswith("127."):
+                    continue
+                origins.add(f"http://{ip}:{self.port}")
+
+        try:
+            hostname = socket.gethostname()
+            for info in socket.getaddrinfo(hostname, self.port, type=socket.SOCK_STREAM):
+                ip = info[4][0]
+                if ":" in ip or ip.startswith("127."):
+                    continue
+                origins.add(f"http://{ip}:{self.port}")
+        except OSError:
+            pass
+
+        return NetworkAddressesResponse(port=self.port, origins=sorted(origins))
+
+    async def _run_gguf_download_job(
+        self, job_id: str, payload: DownloadGgufModelParams
+    ) -> None:
+        import httpx
+        from huggingface_hub import hf_hub_url, model_info
+
+        def update(**values: Any) -> None:
+            self._gguf_download_jobs[job_id] = self._gguf_download_jobs[
+                job_id
+            ].model_copy(update=values)
+
+        try:
+            repo_id = _normalize_hf_repo_id(payload.repo_id)
+            filename = payload.filename
+            total_bytes: int | None = None
+            if filename is None or total_bytes is None:
+                info = await anyio.to_thread.run_sync(
+                    lambda: model_info(repo_id, files_metadata=True)
+                )
+                gguf_siblings = sorted(
+                    [
+                        sibling
+                        for sibling in info.siblings
+                        if sibling.rfilename.lower().endswith(".gguf")
+                    ],
+                    key=lambda sibling: sibling.rfilename.lower(),
+                )
+                if not gguf_siblings:
+                    raise ValueError(f"No .gguf files found in {repo_id}")
+                if filename is None:
+                    if len(gguf_siblings) > 1:
+                        raise ValueError(
+                            "This repo has multiple .gguf files. Pick one from the list."
+                        )
+                    filename = gguf_siblings[0].rfilename
+                for sibling in gguf_siblings:
+                    if sibling.rfilename == filename:
+                        total_bytes = getattr(sibling, "size", None)
+                        break
+
+            if filename is None:
+                raise ValueError("No .gguf file selected")
+            if not filename.lower().endswith(".gguf"):
+                raise ValueError("Selected file must be .gguf")
+
+            model_id = payload.model_id or _safe_gguf_model_id(repo_id, filename)
+            model_dir = EXO_DEFAULT_MODELS_DIR / model_id.normalize()
+            model_dir.mkdir(parents=True, exist_ok=True)
+            final_path = model_dir / Path(filename).name
+            partial_path = final_path.with_suffix(final_path.suffix + ".partial")
+            update(
+                status="running",
+                filename=filename,
+                total_bytes=total_bytes,
+                path=str(final_path),
+                model_id=model_id,
+            )
+
+            token = await get_hf_token()
+            headers = {"Authorization": f"Bearer {token}"} if token else None
+            url = hf_hub_url(repo_id=repo_id, filename=filename)
+            downloaded = 0
+            async with httpx.AsyncClient(
+                follow_redirects=True, timeout=None, headers=headers
+            ) as client, client.stream("GET", url) as response:
+                response.raise_for_status()
+                if total_bytes is None:
+                    content_length = response.headers.get("content-length")
+                    total_bytes = int(content_length) if content_length else None
+                    update(total_bytes=total_bytes)
+                with partial_path.open("wb") as file:
+                    async for chunk in response.aiter_bytes(
+                        chunk_size=1024 * 1024
+                    ):
+                        if not chunk:
+                            continue
+                        file.write(chunk)
+                        downloaded += len(chunk)
+                        update(downloaded_bytes=downloaded)
+
+            shutil.move(str(partial_path), str(final_path))
+            size_bytes = final_path.stat().st_size
+            card = model_cards._local_gguf_model_card(
+                model_id=model_id,
+                gguf_path=final_path,
+                size_bytes=size_bytes,
+            )
+            model_cards.card_cache.cc[card.model_id] = card
+            await self.command_sender.send(
+                ForwarderCommand(
+                    origin=self._system_id,
+                    command=AddCustomModelCard(model_card=card),
+                )
+            )
+            update(
+                status="completed",
+                downloaded_bytes=size_bytes,
+                total_bytes=size_bytes,
+                model_id=card.model_id,
+                model=_model_list_model_from_card(card),
+                path=str(final_path),
+            )
+        except Exception as exc:
+            update(status="failed", error=str(exc))
 
     async def delete_custom_model(self, model_id: ModelId) -> JSONResponse:
         """Delete a user-added custom model card and sync deletion across the cluster."""

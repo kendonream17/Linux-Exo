@@ -49,6 +49,7 @@ class ModelListModel(BaseModel):
     base_model: str = Field(default="")
     capabilities: list[str] = Field(default_factory=list)
     reasoning_dialect: ReasoningDialect = "none"
+    path: str | None = None
 
 
 class ModelList(BaseModel):
@@ -239,6 +240,47 @@ class BenchChatCompletionRequest(ChatCompletionRequest):
 
 class AddCustomModelParams(BaseModel):
     model_id: ModelId
+
+
+class GgufFileInfo(BaseModel):
+    filename: str
+    size_bytes: int | None = None
+
+
+class GgufFilesResponse(BaseModel):
+    repo_id: str
+    files: list[GgufFileInfo]
+
+
+class DownloadGgufModelParams(BaseModel):
+    repo_id: str
+    filename: str | None = None
+    model_id: ModelId | None = None
+
+
+class DownloadGgufModelResponse(BaseModel):
+    job_id: str
+    repo_id: str
+    filename: str
+    status: Literal["pending", "running", "completed", "failed"]
+
+
+class GgufDownloadJobResponse(BaseModel):
+    job_id: str
+    status: Literal["pending", "running", "completed", "failed"]
+    repo_id: str
+    filename: str | None = None
+    downloaded_bytes: int = 0
+    total_bytes: int | None = None
+    path: str
+    error: str | None = None
+    model_id: ModelId | None = None
+    model: ModelListModel | None = None
+
+
+class NetworkAddressesResponse(BaseModel):
+    port: int
+    origins: list[str]
 
 
 class HuggingFaceSearchResult(BaseModel):

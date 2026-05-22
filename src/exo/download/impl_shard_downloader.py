@@ -259,6 +259,7 @@ class ResumableShardDownloader(ShardDownloader):
         tasks = [
             create_task(download_with_semaphore(model_card))
             for model_card in await model_cards.card_cache.list_all()
+            if model_card.family != "gguf"
         ]
 
         for task in asyncio.as_completed(tasks):

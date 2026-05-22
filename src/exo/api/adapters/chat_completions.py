@@ -1,6 +1,7 @@
 """OpenAI Chat Completions API adapter for converting requests/responses."""
 
 import base64
+import os
 import re
 import sys
 import time
@@ -39,7 +40,18 @@ from exo.shared.types.text_generation import (
     resolve_reasoning_params,
 )
 
-LINUX_CPU_DEFAULT_MAX_OUTPUT_TOKENS = 16
+LINUX_DEFAULT_MAX_OUTPUT_TOKENS = 1024
+
+
+def default_linux_max_output_tokens() -> int:
+    raw = os.getenv("EXO_DEFAULT_MAX_OUTPUT_TOKENS")
+    if raw is None:
+        return LINUX_DEFAULT_MAX_OUTPUT_TOKENS
+    try:
+        value = int(raw)
+    except ValueError:
+        return LINUX_DEFAULT_MAX_OUTPUT_TOKENS
+    return max(value, 1)
 
 
 def extract_base64_from_data_url(data_url: str) -> Base64Image:
@@ -163,7 +175,7 @@ async def chat_request_to_text_generation(
         instructions=InputMessageContent(instructions) if instructions else None,
         max_output_tokens=request.max_tokens
         if request.max_tokens is not None
-        else (LINUX_CPU_DEFAULT_MAX_OUTPUT_TOKENS if sys.platform == "linux" else None),
+        else (default_linux_max_output_tokens() if sys.platform == "linux" else None),
         temperature=request.temperature,
         top_p=request.top_p,
         top_k=request.top_k,

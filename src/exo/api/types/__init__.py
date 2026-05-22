@@ -21,10 +21,15 @@ from .api import DeleteDownloadResponse as DeleteDownloadResponse
 from .api import DeleteInstanceResponse as DeleteInstanceResponse
 from .api import DeleteTracesRequest as DeleteTracesRequest
 from .api import DeleteTracesResponse as DeleteTracesResponse
+from .api import DownloadGgufModelParams as DownloadGgufModelParams
+from .api import DownloadGgufModelResponse as DownloadGgufModelResponse
 from .api import ErrorInfo as ErrorInfo
 from .api import ErrorResponse as ErrorResponse
 from .api import FinishReason as FinishReason
 from .api import GenerationStats as GenerationStats
+from .api import GgufDownloadJobResponse as GgufDownloadJobResponse
+from .api import GgufFileInfo as GgufFileInfo
+from .api import GgufFilesResponse as GgufFilesResponse
 from .api import HuggingFaceSearchResult as HuggingFaceSearchResult
 from .api import ImageData as ImageData
 from .api import ImageEditsTaskParams as ImageEditsTaskParams
@@ -40,6 +45,7 @@ from .api import Logprobs as Logprobs
 from .api import LogprobsContentItem as LogprobsContentItem
 from .api import ModelList as ModelList
 from .api import ModelListModel as ModelListModel
+from .api import NetworkAddressesResponse as NetworkAddressesResponse
 from .api import NodePowerStats as NodePowerStats
 from .api import PlaceInstanceParams as PlaceInstanceParams
 from .api import PlacementPreview as PlacementPreview

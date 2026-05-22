@@ -7,6 +7,7 @@ from itertools import count
 from typing import Any
 
 from exo.api.adapters.chat_completions import (
+    default_linux_max_output_tokens,
     extract_base64_from_data_url,
     fetch_image_url,
 )
@@ -83,8 +84,6 @@ from exo.shared.types.text_generation import (
     TextGenerationTaskParams,
     resolve_reasoning_params,
 )
-
-LINUX_CPU_DEFAULT_MAX_OUTPUT_TOKENS = 16
 
 
 def _build_response_usage(usage: Usage) -> ResponseUsage:
@@ -386,7 +385,7 @@ async def responses_request_to_text_generation(
         else None,
         max_output_tokens=request.max_output_tokens
         if request.max_output_tokens is not None
-        else (LINUX_CPU_DEFAULT_MAX_OUTPUT_TOKENS if sys.platform == "linux" else None),
+        else (default_linux_max_output_tokens() if sys.platform == "linux" else None),
         temperature=request.temperature,
         top_p=request.top_p,
         stream=request.stream,

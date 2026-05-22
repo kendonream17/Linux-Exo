@@ -7,6 +7,9 @@
     ttftMs,
     tps,
     totalTokens,
+    generationSettings,
+    setGenerationSettings,
+    resetGenerationSettings,
     thinkingEnabled as thinkingEnabledStore,
     setConversationThinking,
     stopGeneration,
@@ -64,8 +67,10 @@
   const currentTtft = $derived(ttftMs());
   const currentTps = $derived(tps());
   const currentTokens = $derived(totalTokens());
+  const currentGenerationSettings = $derived(generationSettings());
   const currentEditingImage = $derived(editingImage());
   const isEditMode = $derived(currentEditingImage !== null);
+  let showGenerationSettings = $state(false);
 
   // Accept all supported file types
   const acceptString = getAcceptString(["image", "text", "pdf"]);
@@ -169,6 +174,21 @@
       });
       handleFiles([textFile]);
     }
+  }
+
+  function setOptionalNumber(
+    key:
+      | "topK"
+      | "minP"
+      | "repetitionPenalty"
+      | "presencePenalty"
+      | "frequencyPenalty",
+    value: string,
+  ) {
+    const trimmed = value.trim();
+    setGenerationSettings({
+      [key]: trimmed === "" ? null : Number(trimmed),
+    });
   }
 
   function handleDragOver(event: DragEvent) {
@@ -430,6 +450,138 @@
     {#if uploadedFiles.length > 0}
       <div class="px-3 pt-3">
         <ChatAttachments files={uploadedFiles} onRemove={handleFileRemove} />
+      </div>
+    {/if}
+
+    {#if !isImageModel()}
+      <div class="px-3 pt-3">
+        <div
+          class="border border-exo-yellow/10 bg-exo-black/20 rounded-md overflow-hidden"
+        >
+          <button
+            type="button"
+            class="w-full flex items-center justify-between px-3 py-2 text-xs font-mono text-white/60 hover:text-exo-yellow transition-colors"
+            onclick={() => (showGenerationSettings = !showGenerationSettings)}
+          >
+            <span>Generation</span>
+            <span class="text-white/35">
+              {currentGenerationSettings.maxTokens} tok · temp {currentGenerationSettings.temperature}
+            </span>
+          </button>
+          {#if showGenerationSettings}
+            <div
+              class="grid grid-cols-2 sm:grid-cols-4 gap-2 px-3 pb-3 text-xs font-mono"
+            >
+              <label class="space-y-1">
+                <span class="text-white/40">Max tokens</span>
+                <input
+                  type="number"
+                  min="1"
+                  max="32768"
+                  value={currentGenerationSettings.maxTokens}
+                  oninput={(e) =>
+                    setGenerationSettings({
+                      maxTokens: Number(e.currentTarget.value || 1024),
+                    })}
+                  class="w-full bg-exo-black/60 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-exo-yellow/50"
+                />
+              </label>
+              <label class="space-y-1">
+                <span class="text-white/40">Temperature</span>
+                <input
+                  type="number"
+                  min="0"
+                  max="2"
+                  step="0.05"
+                  value={currentGenerationSettings.temperature}
+                  oninput={(e) =>
+                    setGenerationSettings({
+                      temperature: Number(e.currentTarget.value || 0),
+                    })}
+                  class="w-full bg-exo-black/60 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-exo-yellow/50"
+                />
+              </label>
+              <label class="space-y-1">
+                <span class="text-white/40">Top-p</span>
+                <input
+                  type="number"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value={currentGenerationSettings.topP}
+                  oninput={(e) =>
+                    setGenerationSettings({
+                      topP: Number(e.currentTarget.value || 1),
+                    })}
+                  class="w-full bg-exo-black/60 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-exo-yellow/50"
+                />
+              </label>
+              <label class="space-y-1">
+                <span class="text-white/40">Top-k</span>
+                <input
+                  type="number"
+                  min="1"
+                  value={currentGenerationSettings.topK ?? ""}
+                  oninput={(e) => setOptionalNumber("topK", e.currentTarget.value)}
+                  class="w-full bg-exo-black/60 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-exo-yellow/50"
+                />
+              </label>
+              <label class="space-y-1">
+                <span class="text-white/40">Min-p</span>
+                <input
+                  type="number"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value={currentGenerationSettings.minP ?? ""}
+                  oninput={(e) => setOptionalNumber("minP", e.currentTarget.value)}
+                  class="w-full bg-exo-black/60 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-exo-yellow/50"
+                />
+              </label>
+              <label class="space-y-1">
+                <span class="text-white/40">Repeat</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.05"
+                  value={currentGenerationSettings.repetitionPenalty ?? ""}
+                  oninput={(e) =>
+                    setOptionalNumber("repetitionPenalty", e.currentTarget.value)}
+                  class="w-full bg-exo-black/60 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-exo-yellow/50"
+                />
+              </label>
+              <label class="space-y-1">
+                <span class="text-white/40">Presence</span>
+                <input
+                  type="number"
+                  step="0.05"
+                  value={currentGenerationSettings.presencePenalty ?? ""}
+                  oninput={(e) =>
+                    setOptionalNumber("presencePenalty", e.currentTarget.value)}
+                  class="w-full bg-exo-black/60 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-exo-yellow/50"
+                />
+              </label>
+              <label class="space-y-1">
+                <span class="text-white/40">Frequency</span>
+                <input
+                  type="number"
+                  step="0.05"
+                  value={currentGenerationSettings.frequencyPenalty ?? ""}
+                  oninput={(e) =>
+                    setOptionalNumber("frequencyPenalty", e.currentTarget.value)}
+                  class="w-full bg-exo-black/60 border border-white/10 rounded px-2 py-1 text-white focus:outline-none focus:border-exo-yellow/50"
+                />
+              </label>
+              <button
+                type="button"
+                onclick={resetGenerationSettings}
+                class="col-span-2 sm:col-span-4 justify-self-end px-2 py-1 text-[11px] uppercase tracking-wider text-white/45 hover:text-exo-yellow border border-white/10 hover:border-exo-yellow/30 rounded"
+              >
+                Reset
+              </button>
+            </div>
+          {/if}
+        </div>
       </div>
     {/if}
 
