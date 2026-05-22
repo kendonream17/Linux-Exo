@@ -4,9 +4,9 @@ from datetime import datetime
 
 from loguru import logger
 
-from exo.shared.models.model_cards import ModelCard
-from exo.shared.types.common import ModelId, NodeId
-from exo.shared.types.events import (
+from nexus.shared.models.model_cards import ModelCard
+from nexus.shared.types.common import ModelId, NodeId
+from nexus.shared.types.events import (
     ChunkGenerated,
     CustomModelCardAdded,
     CustomModelCardDeleted,
@@ -32,22 +32,22 @@ from exo.shared.types.events import (
     TracesCollected,
     TracesMerged,
 )
-from exo.shared.types.instance_link import InstanceLink, InstanceLinkId
-from exo.shared.types.profiling import (
+from nexus.shared.types.instance_link import InstanceLink, InstanceLinkId
+from nexus.shared.types.profiling import (
     NodeIdentity,
     NodeNetworkInfo,
 )
-from exo.shared.types.state import State
-from exo.shared.types.tasks import Task, TaskId, TaskStatus
-from exo.shared.types.worker.downloads import DownloadProgress
-from exo.shared.types.worker.instances import Instance, InstanceId
-from exo.shared.types.worker.runners import (
+from nexus.shared.types.state import State
+from nexus.shared.types.tasks import Task, TaskId, TaskStatus
+from nexus.shared.types.worker.downloads import DownloadProgress
+from nexus.shared.types.worker.instances import Instance, InstanceId
+from nexus.shared.types.worker.runners import (
     RunnerId,
     RunnerReady,
     RunnerShutdown,
     RunnerStatus,
 )
-from exo.utils.info_gatherer.info_gatherer import (
+from nexus.utils.info_gatherer.info_gatherer import (
     MemoryUsage,
     MiscData,
     NodeConfig,

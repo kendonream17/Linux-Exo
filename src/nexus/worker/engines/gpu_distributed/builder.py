@@ -3,17 +3,17 @@ from collections.abc import Generator, Iterable
 from dataclasses import dataclass, field
 from typing import BinaryIO
 
-from exo.shared.types.chunks import Chunk, ErrorChunk
-from exo.shared.types.common import ModelId
-from exo.shared.types.tasks import GenerationTask, TaskId
-from exo.shared.types.worker.instances import BoundInstance
-from exo.shared.types.worker.runner_response import (
+from nexus.shared.types.chunks import Chunk, ErrorChunk
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.tasks import GenerationTask, TaskId
+from nexus.shared.types.worker.instances import BoundInstance
+from nexus.shared.types.worker.runner_response import (
     CancelledResponse,
     FinishedResponse,
     ModelLoadingResponse,
 )
-from exo.worker.disaggregated.server import PrefillRequest
-from exo.worker.engines.base import Builder, Engine
+from nexus.worker.disaggregated.server import PrefillRequest
+from nexus.worker.engines.base import Builder, Engine
 
 _UNSUPPORTED_MESSAGE = (
     "gpu_distributed backend placement is available only as a capability-guarded "

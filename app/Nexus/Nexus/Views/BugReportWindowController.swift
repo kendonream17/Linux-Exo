@@ -25,7 +25,7 @@ final class BugReportWindowController: ObservableObject {
         newWindow.styleMask = [.titled, .closable, .resizable]
         newWindow.title = "Send a Bug Report"
         newWindow.center()
-        newWindow.setFrameAutosaveName("ExoBugReportWindow")
+        newWindow.setFrameAutosaveName("NexusBugReportWindow")
         newWindow.isReleasedWhenClosed = false
         newWindow.makeKeyAndOrderFront(nil)
         NSApp.activate()
@@ -211,7 +211,7 @@ private struct BugReportView: View {
         bodyParts.append("## Environment")
         bodyParts.append("")
         bodyParts.append("- macOS Version: \(ProcessInfo.processInfo.operatingSystemVersionString)")
-        bodyParts.append("- EXO Version: \(buildTag) (\(buildCommit))")
+        bodyParts.append("- Nexus Version: \(buildTag) (\(buildCommit))")
         bodyParts.append("")
         bodyParts.append("## Additional context")
         bodyParts.append("")
@@ -219,7 +219,7 @@ private struct BugReportView: View {
 
         let body = bodyParts.joined(separator: "\n")
 
-        var components = URLComponents(string: "https://github.com/exo-explore/exo/issues/new")!
+        var components = URLComponents(string: "https://www.zaydeindustries.com/issues/new")!
         components.queryItems = [
             URLQueryItem(name: "template", value: "bug_report.md"),
             URLQueryItem(name: "title", value: "[BUG] "),
@@ -233,10 +233,10 @@ private struct BugReportView: View {
     }
 
     private var buildTag: String {
-        Bundle.main.infoDictionary?["EXOBuildTag"] as? String ?? "unknown"
+        Bundle.main.infoDictionary?["NEXUSBuildTag"] as? String ?? "unknown"
     }
 
     private var buildCommit: String {
-        Bundle.main.infoDictionary?["EXOBuildCommit"] as? String ?? "unknown"
+        Bundle.main.infoDictionary?["NEXUSBuildCommit"] as? String ?? "unknown"
     }
 }

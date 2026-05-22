@@ -4,8 +4,8 @@ from typing import Generic, Self, TypeVar
 
 import mlx.core as mx
 
-from exo.worker.engines.image.models.base import RotaryEmbeddings
-from exo.worker.engines.image.pipeline.kv_cache import ImagePatchKVCache
+from nexus.worker.engines.image.models.base import RotaryEmbeddings
+from nexus.worker.engines.image.pipeline.kv_cache import ImagePatchKVCache
 
 BlockT = TypeVar("BlockT")
 

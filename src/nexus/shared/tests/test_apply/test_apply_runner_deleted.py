@@ -1,7 +1,7 @@
-from exo.shared.apply import apply_runner_status_updated
-from exo.shared.types.events import RunnerStatusUpdated
-from exo.shared.types.state import State
-from exo.shared.types.worker.runners import RunnerId, RunnerIdle, RunnerShutdown
+from nexus.shared.apply import apply_runner_status_updated
+from nexus.shared.types.events import RunnerStatusUpdated
+from nexus.shared.types.state import State
+from nexus.shared.types.worker.runners import RunnerId, RunnerIdle, RunnerShutdown
 
 
 def test_apply_runner_shutdown_removes_runner():

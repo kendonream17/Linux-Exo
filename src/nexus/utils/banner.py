@@ -3,11 +3,11 @@ import os
 import sys
 import webbrowser
 
-from exo.shared.constants import EXO_CONFIG_HOME
+from nexus.shared.constants import NEXUS_CONFIG_HOME
 
 logger = logging.getLogger(__name__)
 
-_FIRST_RUN_MARKER = EXO_CONFIG_HOME / ".dashboard_opened"
+_FIRST_RUN_MARKER = NEXUS_CONFIG_HOME / ".dashboard_opened"
 
 
 def _is_first_run() -> bool:
@@ -51,7 +51,7 @@ def print_startup_banner(port: int) -> None:
     print(banner, file=sys.stderr)
 
     if first_run:
-        if not os.environ.get("EXO_RUNTIME_DIR"):
+        if not os.environ.get("NEXUS_RUNTIME_DIR"):
             try:
                 webbrowser.open(dashboard_url)
                 logger.info("First run detected — opening dashboard in browser")

@@ -1,5 +1,5 @@
 {
-  description = "The development environment for Exo";
+  description = "The development environment for Nexus";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
@@ -53,8 +53,8 @@
   };
 
   nixConfig = {
-    extra-trusted-public-keys = "exo.cachix.org-1:okq7hl624TBeAR3kV+g39dUFSiaZgLRkLsFBCuJ2NZI= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=";
-    extra-substituters = "https://exo.cachix.org https://cache.nixos-cuda.org";
+    extra-trusted-public-keys = "nexus.cachix.org-1:okq7hl624TBeAR3kV+g39dUFSiaZgLRkLsFBCuJ2NZI= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=";
+    extra-substituters = "https://nexus.cachix.org https://cache.nixos-cuda.org";
   };
 
   outputs = inputs:
@@ -93,7 +93,7 @@
               nixpkgs-fmt.enable = true;
               ruff-format = {
                 enable = true;
-                excludes = [ "rust/exo_pyo3_bindings/exo_pyo3_bindings.pyi" ];
+                excludes = [ "rust/nexus_pyo3_bindings/nexus_pyo3_bindings.pyi" ];
               };
               rustfmt = {
                 enable = true;
@@ -110,7 +110,7 @@
           };
 
           packages = {
-            default = self'.packages.exo;
+            default = self'.packages.nexus;
           };
 
           devShells.default = with pkgs; pkgs.mkShell {
@@ -122,7 +122,7 @@
                 config.treefmt.build.wrapper
 
                 # PYTHON
-                self'.packages.exo.passthru.evenv
+                self'.packages.nexus.passthru.evenv
                 uv
 
                 # RUST

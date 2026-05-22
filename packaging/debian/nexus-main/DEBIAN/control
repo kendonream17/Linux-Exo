@@ -1,9 +1,9 @@
-Package: exo-main
+Package: nexus-main
 Version: 0.3.70
 Section: python
 Priority: optional
 Architecture: amd64
-Maintainer: Exo Linux Fork <maintainers@example.invalid>
-Depends: exo-common (= 0.3.70), python3, systemd
-Description: Exo Linux coordinator and API service
- Coordinator, dashboard/API, scheduler, and model placement service for Exo.
+Maintainer: Kendon Ream <kendonream@gmail.com>
+Depends: nexus-common (= 0.3.70), python3, systemd
+Description: Nexus Linux coordinator and API service
+ Coordinator, dashboard/API, scheduler, and model placement service for Nexus.

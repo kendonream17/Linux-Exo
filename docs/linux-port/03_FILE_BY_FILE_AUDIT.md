@@ -11552,7 +11552,7 @@ No direct distributed sharding impact.
 ### Local LLM Task Candidates
 - Audit `TODO.md` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO.xcodeproj/project.pbxproj
+## File: app/Nexus/Nexus.xcodeproj/project.pbxproj
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11582,12 +11582,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO.xcodeproj/project.pbxproj`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus.xcodeproj/project.pbxproj`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO.xcodeproj/project.pbxproj` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus.xcodeproj/project.pbxproj` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+## File: app/Nexus/Nexus.xcodeproj/project.xcworkspace/contents.xcworkspacedata
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11617,12 +11617,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO.xcodeproj/project.xcworkspace/contents.xcworkspacedata`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus.xcodeproj/project.xcworkspace/contents.xcworkspacedata`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO.xcodeproj/project.xcworkspace/contents.xcworkspacedata` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus.xcodeproj/project.xcworkspace/contents.xcworkspacedata` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+## File: app/Nexus/Nexus.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11652,12 +11652,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO.xcodeproj/xcshareddata/xcschemes/EXO.xcscheme
+## File: app/Nexus/Nexus.xcodeproj/xcshareddata/xcschemes/Nexus.xcscheme
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11687,12 +11687,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO.xcodeproj/xcshareddata/xcschemes/EXO.xcscheme`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus.xcodeproj/xcshareddata/xcschemes/Nexus.xcscheme`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO.xcodeproj/xcshareddata/xcschemes/EXO.xcscheme` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus.xcodeproj/xcshareddata/xcschemes/Nexus.xcscheme` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO.xcodeproj/xcuserdata/samikhan.xcuserdatad/xcschemes/xcschememanagement.plist
+## File: app/Nexus/Nexus.xcodeproj/xcuserdata/samikhan.xcuserdatad/xcschemes/xcschememanagement.plist
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11722,12 +11722,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO.xcodeproj/xcuserdata/samikhan.xcuserdatad/xcschemes/xcschememanagement.plist`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus.xcodeproj/xcuserdata/samikhan.xcuserdatad/xcschemes/xcschememanagement.plist`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO.xcodeproj/xcuserdata/samikhan.xcuserdatad/xcschemes/xcschememanagement.plist` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus.xcodeproj/xcuserdata/samikhan.xcuserdatad/xcschemes/xcschememanagement.plist` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AccentColor.colorset/Contents.json
+## File: app/Nexus/Nexus/Assets.xcassets/AccentColor.colorset/Contents.json
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11757,12 +11757,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AccentColor.colorset/Contents.json`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AccentColor.colorset/Contents.json`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AccentColor.colorset/Contents.json` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AccentColor.colorset/Contents.json` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/1024-mac.png
+## File: app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/1024-mac.png
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11792,12 +11792,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/1024-mac.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/1024-mac.png`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/1024-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/1024-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/128-mac.png
+## File: app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/128-mac.png
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11827,12 +11827,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/128-mac.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/128-mac.png`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/128-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/128-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/16-mac.png
+## File: app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/16-mac.png
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11862,12 +11862,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/16-mac.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/16-mac.png`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/16-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/16-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/256-mac 1.png
+## File: app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/256-mac 1.png
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11897,12 +11897,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/256-mac 1.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/256-mac 1.png`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/256-mac 1.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/256-mac 1.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/256-mac.png
+## File: app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/256-mac.png
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11932,12 +11932,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/256-mac.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/256-mac.png`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/256-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/256-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/32-mac 1.png
+## File: app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/32-mac 1.png
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -11967,12 +11967,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/32-mac 1.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/32-mac 1.png`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/32-mac 1.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/32-mac 1.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/32-mac.png
+## File: app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/32-mac.png
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12002,12 +12002,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/32-mac.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/32-mac.png`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/32-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/32-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/512-mac 1.png
+## File: app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/512-mac 1.png
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12037,12 +12037,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/512-mac 1.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/512-mac 1.png`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/512-mac 1.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/512-mac 1.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/512-mac.png
+## File: app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/512-mac.png
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12072,12 +12072,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/512-mac.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/512-mac.png`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/512-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/512-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/64-mac.png
+## File: app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/64-mac.png
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12107,12 +12107,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/64-mac.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/64-mac.png`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/64-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/64-mac.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/Contents.json
+## File: app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/Contents.json
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12142,12 +12142,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/Contents.json`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/Contents.json`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/Contents.json` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/Contents.json` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/Contents.json
+## File: app/Nexus/Nexus/Assets.xcassets/Contents.json
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12177,12 +12177,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/Contents.json`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/Contents.json`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/Contents.json` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/Contents.json` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/menubar-icon.imageset/Contents.json
+## File: app/Nexus/Nexus/Assets.xcassets/menubar-icon.imageset/Contents.json
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12212,12 +12212,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/menubar-icon.imageset/Contents.json`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/menubar-icon.imageset/Contents.json`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/menubar-icon.imageset/Contents.json` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/menubar-icon.imageset/Contents.json` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Assets.xcassets/menubar-icon.imageset/exo-logo-hq-square-transparent-bg.png
+## File: app/Nexus/Nexus/Assets.xcassets/menubar-icon.imageset/nexus-logo-hq-square-transparent-bg.png
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12247,12 +12247,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Assets.xcassets/menubar-icon.imageset/exo-logo-hq-square-transparent-bg.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Assets.xcassets/menubar-icon.imageset/nexus-logo-hq-square-transparent-bg.png`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Assets.xcassets/menubar-icon.imageset/exo-logo-hq-square-transparent-bg.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Assets.xcassets/menubar-icon.imageset/nexus-logo-hq-square-transparent-bg.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/ContentView.swift
+## File: app/Nexus/Nexus/ContentView.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12283,12 +12283,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/ContentView.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/ContentView.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/ContentView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/ContentView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/EXO.entitlements
+## File: app/Nexus/Nexus/Nexus.entitlements
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12318,12 +12318,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/EXO.entitlements`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Nexus.entitlements`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/EXO.entitlements` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Nexus.entitlements` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/EXOApp.swift
+## File: app/Nexus/Nexus/NexusApp.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12354,12 +12354,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/EXOApp.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/NexusApp.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/EXOApp.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/NexusApp.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/ExoProcessController.swift
+## File: app/Nexus/Nexus/NexusProcessController.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12389,12 +12389,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/ExoProcessController.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/NexusProcessController.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/ExoProcessController.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/NexusProcessController.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Info.plist
+## File: app/Nexus/Nexus/Info.plist
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12424,12 +12424,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Info.plist`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Info.plist`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Info.plist` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Info.plist` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Models/ClusterState.swift
+## File: app/Nexus/Nexus/Models/ClusterState.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12460,12 +12460,12 @@ Affects distributed single-model behavior.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Models/ClusterState.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Models/ClusterState.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Models/ClusterState.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Models/ClusterState.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Preview Content/Preview Assets.xcassets/Contents.json
+## File: app/Nexus/Nexus/Preview Content/Preview Assets.xcassets/Contents.json
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12495,12 +12495,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Preview Content/Preview Assets.xcassets/Contents.json`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Preview Content/Preview Assets.xcassets/Contents.json`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Preview Content/Preview Assets.xcassets/Contents.json` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Preview Content/Preview Assets.xcassets/Contents.json` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Services/BugReportService.swift
+## File: app/Nexus/Nexus/Services/BugReportService.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12531,12 +12531,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Services/BugReportService.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Services/BugReportService.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Services/BugReportService.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Services/BugReportService.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Services/ClusterStateService.swift
+## File: app/Nexus/Nexus/Services/ClusterStateService.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12566,12 +12566,12 @@ Affects distributed single-model behavior.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Services/ClusterStateService.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Services/ClusterStateService.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Services/ClusterStateService.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Services/ClusterStateService.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Services/LocalNetworkChecker.swift
+## File: app/Nexus/Nexus/Services/LocalNetworkChecker.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12601,12 +12601,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Services/LocalNetworkChecker.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Services/LocalNetworkChecker.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Services/LocalNetworkChecker.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Services/LocalNetworkChecker.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Services/NetworkSetupHelper.swift
+## File: app/Nexus/Nexus/Services/NetworkSetupHelper.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12637,12 +12637,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Services/NetworkSetupHelper.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Services/NetworkSetupHelper.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Services/NetworkSetupHelper.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Services/NetworkSetupHelper.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Services/NetworkStatusService.swift
+## File: app/Nexus/Nexus/Services/NetworkStatusService.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12673,12 +12673,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Services/NetworkStatusService.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Services/NetworkStatusService.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Services/NetworkStatusService.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Services/NetworkStatusService.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Services/ThunderboltBridgeDetector.swift
+## File: app/Nexus/Nexus/Services/ThunderboltBridgeDetector.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12709,12 +12709,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Services/ThunderboltBridgeDetector.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Services/ThunderboltBridgeDetector.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Services/ThunderboltBridgeDetector.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Services/ThunderboltBridgeDetector.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Services/ThunderboltBridgeService.swift
+## File: app/Nexus/Nexus/Services/ThunderboltBridgeService.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12745,12 +12745,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Services/ThunderboltBridgeService.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Services/ThunderboltBridgeService.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Services/ThunderboltBridgeService.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Services/ThunderboltBridgeService.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/ViewModels/InstanceViewModel.swift
+## File: app/Nexus/Nexus/ViewModels/InstanceViewModel.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12780,12 +12780,12 @@ Affects distributed single-model behavior.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/ViewModels/InstanceViewModel.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/ViewModels/InstanceViewModel.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/ViewModels/InstanceViewModel.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/ViewModels/InstanceViewModel.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/ViewModels/NodeViewModel.swift
+## File: app/Nexus/Nexus/ViewModels/NodeViewModel.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12815,12 +12815,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/ViewModels/NodeViewModel.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/ViewModels/NodeViewModel.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/ViewModels/NodeViewModel.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/ViewModels/NodeViewModel.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Views/BugReportWindowController.swift
+## File: app/Nexus/Nexus/Views/BugReportWindowController.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12850,12 +12850,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Views/BugReportWindowController.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Views/BugReportWindowController.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Views/BugReportWindowController.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Views/BugReportWindowController.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Views/FirstLaunchPopout.swift
+## File: app/Nexus/Nexus/Views/FirstLaunchPopout.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12885,12 +12885,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Views/FirstLaunchPopout.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Views/FirstLaunchPopout.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Views/FirstLaunchPopout.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Views/FirstLaunchPopout.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Views/InstanceRowView.swift
+## File: app/Nexus/Nexus/Views/InstanceRowView.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12920,12 +12920,12 @@ Affects distributed single-model behavior.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Views/InstanceRowView.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Views/InstanceRowView.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Views/InstanceRowView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Views/InstanceRowView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Views/NodeDetailView.swift
+## File: app/Nexus/Nexus/Views/NodeDetailView.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12955,12 +12955,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Views/NodeDetailView.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Views/NodeDetailView.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Views/NodeDetailView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Views/NodeDetailView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Views/NodeRowView.swift
+## File: app/Nexus/Nexus/Views/NodeRowView.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -12990,12 +12990,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Views/NodeRowView.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Views/NodeRowView.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Views/NodeRowView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Views/NodeRowView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Views/SettingsView.swift
+## File: app/Nexus/Nexus/Views/SettingsView.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -13026,12 +13026,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Views/SettingsView.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Views/SettingsView.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Views/SettingsView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Views/SettingsView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Views/SettingsWindowController.swift
+## File: app/Nexus/Nexus/Views/SettingsWindowController.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -13062,12 +13062,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Views/SettingsWindowController.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Views/SettingsWindowController.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Views/SettingsWindowController.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Views/SettingsWindowController.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/Views/TopologyMiniView.swift
+## File: app/Nexus/Nexus/Views/TopologyMiniView.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -13097,12 +13097,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/Views/TopologyMiniView.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/Views/TopologyMiniView.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/Views/TopologyMiniView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/Views/TopologyMiniView.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXO/main.swift
+## File: app/Nexus/Nexus/main.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -13132,12 +13132,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXO/main.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/Nexus/main.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXO/main.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/Nexus/main.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXOTests/EXOTests.swift
+## File: app/Nexus/NexusTests/NexusTests.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -13167,12 +13167,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXOTests/EXOTests.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/NexusTests/NexusTests.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXOTests/EXOTests.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/NexusTests/NexusTests.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXOUITests/EXOUITests.swift
+## File: app/Nexus/NexusUITests/NexusUITests.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -13202,12 +13202,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXOUITests/EXOUITests.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/NexusUITests/NexusUITests.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXOUITests/EXOUITests.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/NexusUITests/NexusUITests.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/EXOUITests/EXOUITestsLaunchTests.swift
+## File: app/Nexus/NexusUITests/NexusUITestsLaunchTests.swift
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -13237,12 +13237,12 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/EXOUITests/EXOUITestsLaunchTests.swift`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/NexusUITests/NexusUITestsLaunchTests.swift`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/EXOUITests/EXOUITestsLaunchTests.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/NexusUITests/NexusUITestsLaunchTests.swift` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: app/EXO/uninstall-exo.sh
+## File: app/Nexus/uninstall-nexus.sh
 
 ### Purpose
 Native Swift macOS menu bar application and services.
@@ -13273,10 +13273,10 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/EXO/uninstall-exo.sh`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" app/Nexus/uninstall-nexus.sh`
 
 ### Local LLM Task Candidates
-- Audit `app/EXO/uninstall-exo.sh` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `app/Nexus/uninstall-nexus.sh` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
 ## File: bench/METHODOLOGY.md
 
@@ -13419,7 +13419,7 @@ Affects distributed single-model behavior.
 ### Local LLM Task Candidates
 - Audit `bench/eval_tool_calls.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: bench/exo_bench.py
+## File: bench/nexus_bench.py
 
 ### Purpose
 benchmarks file, inferred from path and extension.
@@ -13449,13 +13449,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" bench/exo_bench.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" bench/nexus_bench.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `bench/exo_bench.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `bench/nexus_bench.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: bench/exo_eval.py
+## File: bench/nexus_eval.py
 
 ### Purpose
 benchmarks file, inferred from path and extension.
@@ -13485,11 +13485,11 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" bench/exo_eval.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" bench/nexus_eval.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `bench/exo_eval.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `bench/nexus_eval.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
 ## File: bench/parallel_requests.py
 
@@ -13810,7 +13810,7 @@ No direct distributed sharding impact.
 ### Local LLM Task Candidates
 - Audit `dashboard/dashboard.nix` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: dashboard/exo-logo-hq-square-black-bg.jpg
+## File: dashboard/nexus-logo-hq-square-black-bg.jpg
 
 ### Purpose
 dashboard/frontend file, inferred from path and extension.
@@ -13840,12 +13840,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" dashboard/exo-logo-hq-square-black-bg.jpg`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" dashboard/nexus-logo-hq-square-black-bg.jpg`
 
 ### Local LLM Task Candidates
-- Audit `dashboard/exo-logo-hq-square-black-bg.jpg` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `dashboard/nexus-logo-hq-square-black-bg.jpg` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: dashboard/exo-logo-hq-square-black-bg.png
+## File: dashboard/nexus-logo-hq-square-black-bg.png
 
 ### Purpose
 dashboard/frontend file, inferred from path and extension.
@@ -13875,12 +13875,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" dashboard/exo-logo-hq-square-black-bg.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" dashboard/nexus-logo-hq-square-black-bg.png`
 
 ### Local LLM Task Candidates
-- Audit `dashboard/exo-logo-hq-square-black-bg.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `dashboard/nexus-logo-hq-square-black-bg.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: dashboard/exo-logo-hq-square-black-bg.webp
+## File: dashboard/nexus-logo-hq-square-black-bg.webp
 
 ### Purpose
 dashboard/frontend file, inferred from path and extension.
@@ -13910,12 +13910,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" dashboard/exo-logo-hq-square-black-bg.webp`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" dashboard/nexus-logo-hq-square-black-bg.webp`
 
 ### Local LLM Task Candidates
-- Audit `dashboard/exo-logo-hq-square-black-bg.webp` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `dashboard/nexus-logo-hq-square-black-bg.webp` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: dashboard/exo-logo.png
+## File: dashboard/nexus-logo.png
 
 ### Purpose
 dashboard/frontend file, inferred from path and extension.
@@ -13945,10 +13945,10 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" dashboard/exo-logo.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" dashboard/nexus-logo.png`
 
 ### Local LLM Task Candidates
-- Audit `dashboard/exo-logo.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `dashboard/nexus-logo.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
 ## File: dashboard/favicon.ico
 
@@ -15637,7 +15637,7 @@ No direct distributed sharding impact.
 ### Local LLM Task Candidates
 - Audit `dashboard/src/routes/traces/[taskId]/+page.svelte` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: dashboard/static/exo-logo.png
+## File: dashboard/static/nexus-logo.png
 
 ### Purpose
 dashboard/frontend file, inferred from path and extension.
@@ -15667,10 +15667,10 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" dashboard/static/exo-logo.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" dashboard/static/nexus-logo.png`
 
 ### Local LLM Task Candidates
-- Audit `dashboard/static/exo-logo.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `dashboard/static/nexus-logo.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
 ## File: dashboard/static/favicon.ico
 
@@ -16023,7 +16023,7 @@ No direct distributed sharding impact.
 ### Local LLM Task Candidates
 - Audit `docs/imgs/dashboard-cluster-view.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: docs/imgs/exo-logo-black-bg.jpg
+## File: docs/imgs/nexus-logo-black-bg.jpg
 
 ### Purpose
 docs file, inferred from path and extension.
@@ -16053,12 +16053,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" docs/imgs/exo-logo-black-bg.jpg`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" docs/imgs/nexus-logo-black-bg.jpg`
 
 ### Local LLM Task Candidates
-- Audit `docs/imgs/exo-logo-black-bg.jpg` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `docs/imgs/nexus-logo-black-bg.jpg` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: docs/imgs/exo-logo-transparent-black-text.png
+## File: docs/imgs/nexus-logo-transparent-black-text.png
 
 ### Purpose
 docs file, inferred from path and extension.
@@ -16088,12 +16088,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" docs/imgs/exo-logo-transparent-black-text.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" docs/imgs/nexus-logo-transparent-black-text.png`
 
 ### Local LLM Task Candidates
-- Audit `docs/imgs/exo-logo-transparent-black-text.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `docs/imgs/nexus-logo-transparent-black-text.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: docs/imgs/exo-logo-transparent.png
+## File: docs/imgs/nexus-logo-transparent.png
 
 ### Purpose
 docs file, inferred from path and extension.
@@ -16123,12 +16123,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" docs/imgs/exo-logo-transparent.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" docs/imgs/nexus-logo-transparent.png`
 
 ### Local LLM Task Candidates
-- Audit `docs/imgs/exo-logo-transparent.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `docs/imgs/nexus-logo-transparent.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: docs/imgs/exo-rounded.png
+## File: docs/imgs/nexus-rounded.png
 
 ### Purpose
 docs file, inferred from path and extension.
@@ -16158,12 +16158,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" docs/imgs/exo-rounded.png`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" docs/imgs/nexus-rounded.png`
 
 ### Local LLM Task Candidates
-- Audit `docs/imgs/exo-rounded.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `docs/imgs/nexus-rounded.png` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: docs/imgs/exo-screenshot.jpg
+## File: docs/imgs/nexus-screenshot.jpg
 
 ### Purpose
 docs file, inferred from path and extension.
@@ -16193,10 +16193,10 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" docs/imgs/exo-screenshot.jpg`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" docs/imgs/nexus-screenshot.jpg`
 
 ### Local LLM Task Candidates
-- Audit `docs/imgs/exo-screenshot.jpg` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `docs/imgs/nexus-screenshot.jpg` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
 ## File: docs/imgs/four-mac-studio-topology.png
 
@@ -16655,7 +16655,7 @@ No direct distributed sharding impact.
 ### Local LLM Task Candidates
 - Audit `packaging/dmg/generate-background.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: packaging/pyinstaller/exo.spec
+## File: packaging/pyinstaller/nexus.spec
 
 ### Purpose
 packaging file, inferred from path and extension.
@@ -16685,10 +16685,10 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" packaging/pyinstaller/exo.spec`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" packaging/pyinstaller/nexus.spec`
 
 ### Local LLM Task Candidates
-- Audit `packaging/pyinstaller/exo.spec` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `packaging/pyinstaller/nexus.spec` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
 ## File: pyproject.toml
 
@@ -21663,7 +21663,7 @@ No direct distributed sharding impact.
 ### Local LLM Task Candidates
 - Audit `resources/inference_model_cards/moonshotai--Kimi-K2.6.toml` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/Cargo.toml
+## File: rust/nexus_pyo3_bindings/Cargo.toml
 
 ### Purpose
 Rust bindings/utilities file, inferred from path and extension.
@@ -21693,13 +21693,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/Cargo.toml`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/Cargo.toml`
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/Cargo.toml` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/Cargo.toml` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/README.md
+## File: rust/nexus_pyo3_bindings/README.md
 
 ### Purpose
 Rust bindings/utilities file, inferred from path and extension.
@@ -21729,13 +21729,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/README.md`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/README.md`
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/README.md` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/README.md` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/exo_pyo3_bindings.pyi
+## File: rust/nexus_pyo3_bindings/nexus_pyo3_bindings.pyi
 
 ### Purpose
 Rust bindings/utilities file, inferred from path and extension.
@@ -21765,13 +21765,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/exo_pyo3_bindings.pyi`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/nexus_pyo3_bindings.pyi`
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/exo_pyo3_bindings.pyi` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/nexus_pyo3_bindings.pyi` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/pyproject.toml
+## File: rust/nexus_pyo3_bindings/pyproject.toml
 
 ### Purpose
 Rust bindings/utilities file, inferred from path and extension.
@@ -21801,13 +21801,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/pyproject.toml`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/pyproject.toml`
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/pyproject.toml` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/pyproject.toml` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/src/allow_threading.rs
+## File: rust/nexus_pyo3_bindings/src/allow_threading.rs
 
 ### Purpose
 Rust bindings/utilities file, inferred from path and extension.
@@ -21837,13 +21837,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/src/allow_threading.rs`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/src/allow_threading.rs`
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/src/allow_threading.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/src/allow_threading.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/src/bin/stub_gen.rs
+## File: rust/nexus_pyo3_bindings/src/bin/stub_gen.rs
 
 ### Purpose
 Rust bindings/utilities file, inferred from path and extension.
@@ -21873,13 +21873,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/src/bin/stub_gen.rs`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/src/bin/stub_gen.rs`
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/src/bin/stub_gen.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/src/bin/stub_gen.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/src/ident.rs
+## File: rust/nexus_pyo3_bindings/src/ident.rs
 
 ### Purpose
 Rust bindings/utilities file, inferred from path and extension.
@@ -21909,13 +21909,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/src/ident.rs`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/src/ident.rs`
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/src/ident.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/src/ident.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/src/lib.rs
+## File: rust/nexus_pyo3_bindings/src/lib.rs
 
 ### Purpose
 Rust bindings/utilities file, inferred from path and extension.
@@ -21945,13 +21945,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/src/lib.rs`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/src/lib.rs`
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/src/lib.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/src/lib.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/src/networking.rs
+## File: rust/nexus_pyo3_bindings/src/networking.rs
 
 ### Purpose
 Rust bindings/utilities file, inferred from path and extension.
@@ -21981,13 +21981,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/src/networking.rs`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/src/networking.rs`
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/src/networking.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/src/networking.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/src/pidfile.rs
+## File: rust/nexus_pyo3_bindings/src/pidfile.rs
 
 ### Purpose
 Rust bindings/utilities file, inferred from path and extension.
@@ -22017,13 +22017,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/src/pidfile.rs`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/src/pidfile.rs`
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/src/pidfile.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/src/pidfile.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/tests/dummy.rs
+## File: rust/nexus_pyo3_bindings/tests/dummy.rs
 
 ### Purpose
 tests file, inferred from path and extension.
@@ -22053,13 +22053,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/tests/dummy.rs`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/tests/dummy.rs`
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/tests/dummy.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/tests/dummy.rs` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: rust/exo_pyo3_bindings/tests/test_python.py
+## File: rust/nexus_pyo3_bindings/tests/test_python.py
 
 ### Purpose
 tests file, inferred from path and extension.
@@ -22089,12 +22089,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/exo_pyo3_bindings/tests/test_python.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" rust/nexus_pyo3_bindings/tests/test_python.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 - `cargo test`
 
 ### Local LLM Task Candidates
-- Audit `rust/exo_pyo3_bindings/tests/test_python.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `rust/nexus_pyo3_bindings/tests/test_python.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
 ## File: rust/networking/Cargo.toml
 
@@ -22600,7 +22600,7 @@ No direct distributed sharding impact.
 ### Local LLM Task Candidates
 - Audit `scripts/fetch_kv_heads.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/__init__.py
+## File: src/nexus/__init__.py
 
 ### Purpose
 config/misc file, inferred from path and extension.
@@ -22630,13 +22630,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/__main__.py
+## File: src/nexus/__main__.py
 
 ### Purpose
 config/misc file, inferred from path and extension.
@@ -22666,13 +22666,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/__main__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/__main__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/__main__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/__main__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/__pycache__/__init__.cpython-313.pyc
+## File: src/nexus/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 config/misc file, inferred from path and extension.
@@ -22702,12 +22702,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/__pycache__/__init__.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/__pycache__/main.cpython-313.pyc
+## File: src/nexus/__pycache__/main.cpython-313.pyc
 
 ### Purpose
 config/misc file, inferred from path and extension.
@@ -22737,12 +22737,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/__pycache__/main.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/__pycache__/main.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/__pycache__/main.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/__pycache__/main.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/__init__.py
+## File: src/nexus/api/__init__.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -22772,13 +22772,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/__pycache__/__init__.cpython-313.pyc
+## File: src/nexus/api/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -22808,12 +22808,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/__pycache__/__init__.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/__pycache__/keepalive.cpython-313.pyc
+## File: src/nexus/api/__pycache__/keepalive.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -22843,12 +22843,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/__pycache__/keepalive.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/__pycache__/keepalive.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/__pycache__/keepalive.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/__pycache__/keepalive.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/__pycache__/main.cpython-313.pyc
+## File: src/nexus/api/__pycache__/main.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -22878,12 +22878,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/__pycache__/main.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/__pycache__/main.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/__pycache__/main.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/__pycache__/main.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/adapters/__init__.py
+## File: src/nexus/api/adapters/__init__.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -22913,13 +22913,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/adapters/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/adapters/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/adapters/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/adapters/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/adapters/__pycache__/__init__.cpython-313.pyc
+## File: src/nexus/api/adapters/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -22949,12 +22949,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/adapters/__pycache__/__init__.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/adapters/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/adapters/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/adapters/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/adapters/__pycache__/chat_completions.cpython-313.pyc
+## File: src/nexus/api/adapters/__pycache__/chat_completions.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -22984,12 +22984,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/adapters/__pycache__/chat_completions.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/adapters/__pycache__/chat_completions.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/adapters/__pycache__/chat_completions.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/adapters/__pycache__/chat_completions.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/adapters/__pycache__/claude.cpython-313.pyc
+## File: src/nexus/api/adapters/__pycache__/claude.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23019,12 +23019,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/adapters/__pycache__/claude.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/adapters/__pycache__/claude.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/adapters/__pycache__/claude.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/adapters/__pycache__/claude.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/adapters/__pycache__/ollama.cpython-313.pyc
+## File: src/nexus/api/adapters/__pycache__/ollama.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23054,12 +23054,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/adapters/__pycache__/ollama.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/adapters/__pycache__/ollama.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/adapters/__pycache__/ollama.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/adapters/__pycache__/ollama.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/adapters/__pycache__/responses.cpython-313.pyc
+## File: src/nexus/api/adapters/__pycache__/responses.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23089,12 +23089,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/adapters/__pycache__/responses.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/adapters/__pycache__/responses.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/adapters/__pycache__/responses.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/adapters/__pycache__/responses.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/adapters/chat_completions.py
+## File: src/nexus/api/adapters/chat_completions.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23124,13 +23124,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/adapters/chat_completions.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/adapters/chat_completions.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/adapters/chat_completions.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/adapters/chat_completions.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/adapters/claude.py
+## File: src/nexus/api/adapters/claude.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23160,13 +23160,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/adapters/claude.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/adapters/claude.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/adapters/claude.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/adapters/claude.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/adapters/ollama.py
+## File: src/nexus/api/adapters/ollama.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23196,13 +23196,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/adapters/ollama.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/adapters/ollama.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/adapters/ollama.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/adapters/ollama.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/adapters/responses.py
+## File: src/nexus/api/adapters/responses.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23232,13 +23232,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/adapters/responses.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/adapters/responses.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/adapters/responses.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/adapters/responses.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/keepalive.py
+## File: src/nexus/api/keepalive.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23268,13 +23268,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/keepalive.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/keepalive.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/keepalive.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/keepalive.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/main.py
+## File: src/nexus/api/main.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23304,13 +23304,13 @@ Affects distributed single-model behavior.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/main.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/main.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/main.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/main.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/tests/test_api_error_handling.py
+## File: src/nexus/api/tests/test_api_error_handling.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23340,13 +23340,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/tests/test_api_error_handling.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/tests/test_api_error_handling.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/tests/test_api_error_handling.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/tests/test_api_error_handling.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/tests/test_cancel_command.py
+## File: src/nexus/api/tests/test_cancel_command.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23376,13 +23376,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/tests/test_cancel_command.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/tests/test_cancel_command.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/tests/test_cancel_command.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/tests/test_cancel_command.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/tests/test_chat_completions_stream.py
+## File: src/nexus/api/tests/test_chat_completions_stream.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23412,13 +23412,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/tests/test_chat_completions_stream.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/tests/test_chat_completions_stream.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/tests/test_chat_completions_stream.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/tests/test_chat_completions_stream.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/tests/test_claude_api.py
+## File: src/nexus/api/tests/test_claude_api.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23448,13 +23448,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/tests/test_claude_api.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/tests/test_claude_api.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/tests/test_claude_api.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/tests/test_claude_api.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/tests/test_claude_tool_use.py
+## File: src/nexus/api/tests/test_claude_tool_use.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23484,13 +23484,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/tests/test_claude_tool_use.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/tests/test_claude_tool_use.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/tests/test_claude_tool_use.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/tests/test_claude_tool_use.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/tests/test_instance_deleted_stream_cleanup.py
+## File: src/nexus/api/tests/test_instance_deleted_stream_cleanup.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23520,13 +23520,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/tests/test_instance_deleted_stream_cleanup.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/tests/test_instance_deleted_stream_cleanup.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/tests/test_instance_deleted_stream_cleanup.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/tests/test_instance_deleted_stream_cleanup.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/tests/test_openai_responses_api.py
+## File: src/nexus/api/tests/test_openai_responses_api.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23556,13 +23556,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/tests/test_openai_responses_api.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/tests/test_openai_responses_api.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/tests/test_openai_responses_api.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/tests/test_openai_responses_api.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/types/__init__.py
+## File: src/nexus/api/types/__init__.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23592,48 +23592,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/types/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/types/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/types/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/types/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/types/__pycache__/__init__.cpython-313.pyc
-
-### Purpose
-API/runtime code file, inferred from path and extension.
-
-### Linux-Only Port Status
-Keep unchanged
-
-### Platform-Specific Code Found
-None found by scan.
-
-### macOS Removal Decision
-No macOS content found
-
-### Ubuntu 22.04+ Issues
-- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
-
-### CPU Backend Impact
-No direct CPU backend impact.
-
-### NVIDIA CUDA Backend Impact
-No direct CUDA backend impact.
-
-### Distributed Single-Model Impact
-No direct distributed sharding impact.
-
-### Required Changes
-- No required Linux-port change identified beyond normal test coverage.
-
-### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/types/__pycache__/__init__.cpython-313.pyc`
-
-### Local LLM Task Candidates
-- Audit `src/exo/api/types/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
-
-## File: src/exo/api/types/__pycache__/api.cpython-313.pyc
+## File: src/nexus/api/types/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23663,12 +23628,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/types/__pycache__/api.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/types/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/types/__pycache__/api.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/types/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/types/__pycache__/claude_api.cpython-313.pyc
+## File: src/nexus/api/types/__pycache__/api.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23698,12 +23663,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/types/__pycache__/claude_api.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/types/__pycache__/api.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/types/__pycache__/claude_api.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/types/__pycache__/api.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/types/__pycache__/ollama_api.cpython-313.pyc
+## File: src/nexus/api/types/__pycache__/claude_api.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23733,12 +23698,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/types/__pycache__/ollama_api.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/types/__pycache__/claude_api.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/types/__pycache__/ollama_api.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/types/__pycache__/claude_api.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/types/__pycache__/openai_responses.cpython-313.pyc
+## File: src/nexus/api/types/__pycache__/ollama_api.cpython-313.pyc
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23768,12 +23733,47 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/types/__pycache__/openai_responses.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/types/__pycache__/ollama_api.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/types/__pycache__/openai_responses.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/types/__pycache__/ollama_api.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/types/api.py
+## File: src/nexus/api/types/__pycache__/openai_responses.cpython-313.pyc
+
+### Purpose
+API/runtime code file, inferred from path and extension.
+
+### Linux-Only Port Status
+Keep unchanged
+
+### Platform-Specific Code Found
+None found by scan.
+
+### macOS Removal Decision
+No macOS content found
+
+### Ubuntu 22.04+ Issues
+- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
+
+### CPU Backend Impact
+No direct CPU backend impact.
+
+### NVIDIA CUDA Backend Impact
+No direct CUDA backend impact.
+
+### Distributed Single-Model Impact
+No direct distributed sharding impact.
+
+### Required Changes
+- No required Linux-port change identified beyond normal test coverage.
+
+### Acceptance Tests
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/types/__pycache__/openai_responses.cpython-313.pyc`
+
+### Local LLM Task Candidates
+- Audit `src/nexus/api/types/__pycache__/openai_responses.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+
+## File: src/nexus/api/types/api.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23803,13 +23803,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/types/api.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/types/api.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/types/api.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/types/api.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/types/claude_api.py
+## File: src/nexus/api/types/claude_api.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23839,13 +23839,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/types/claude_api.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/types/claude_api.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/types/claude_api.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/types/claude_api.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/types/ollama_api.py
+## File: src/nexus/api/types/ollama_api.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23875,13 +23875,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/types/ollama_api.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/types/ollama_api.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/types/ollama_api.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/types/ollama_api.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/api/types/openai_responses.py
+## File: src/nexus/api/types/openai_responses.py
 
 ### Purpose
 API/runtime code file, inferred from path and extension.
@@ -23911,48 +23911,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/api/types/openai_responses.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/api/types/openai_responses.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/api/types/openai_responses.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/api/types/openai_responses.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/__pycache__/coordinator.cpython-313.pyc
-
-### Purpose
-download/runtime code file, inferred from path and extension.
-
-### Linux-Only Port Status
-Keep unchanged
-
-### Platform-Specific Code Found
-None found by scan.
-
-### macOS Removal Decision
-No macOS content found
-
-### Ubuntu 22.04+ Issues
-- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
-
-### CPU Backend Impact
-Affects CPU inference.
-
-### NVIDIA CUDA Backend Impact
-No direct CUDA backend impact.
-
-### Distributed Single-Model Impact
-No direct distributed sharding impact.
-
-### Required Changes
-- No required Linux-port change identified beyond normal test coverage.
-
-### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/__pycache__/coordinator.cpython-313.pyc`
-
-### Local LLM Task Candidates
-- Audit `src/exo/download/__pycache__/coordinator.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
-
-## File: src/exo/download/__pycache__/download_utils.cpython-313.pyc
+## File: src/nexus/download/__pycache__/coordinator.cpython-313.pyc
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -23982,12 +23947,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/__pycache__/download_utils.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/__pycache__/coordinator.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/__pycache__/download_utils.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/__pycache__/coordinator.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/__pycache__/huggingface_utils.cpython-313.pyc
+## File: src/nexus/download/__pycache__/download_utils.cpython-313.pyc
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24017,12 +23982,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/__pycache__/huggingface_utils.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/__pycache__/download_utils.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/__pycache__/huggingface_utils.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/__pycache__/download_utils.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/__pycache__/impl_shard_downloader.cpython-313.pyc
+## File: src/nexus/download/__pycache__/huggingface_utils.cpython-313.pyc
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24052,12 +24017,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/__pycache__/impl_shard_downloader.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/__pycache__/huggingface_utils.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/__pycache__/impl_shard_downloader.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/__pycache__/huggingface_utils.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/__pycache__/shard_downloader.cpython-313.pyc
+## File: src/nexus/download/__pycache__/impl_shard_downloader.cpython-313.pyc
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24087,12 +24052,47 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/__pycache__/shard_downloader.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/__pycache__/impl_shard_downloader.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/__pycache__/shard_downloader.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/__pycache__/impl_shard_downloader.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/coordinator.py
+## File: src/nexus/download/__pycache__/shard_downloader.cpython-313.pyc
+
+### Purpose
+download/runtime code file, inferred from path and extension.
+
+### Linux-Only Port Status
+Keep unchanged
+
+### Platform-Specific Code Found
+None found by scan.
+
+### macOS Removal Decision
+No macOS content found
+
+### Ubuntu 22.04+ Issues
+- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
+
+### CPU Backend Impact
+Affects CPU inference.
+
+### NVIDIA CUDA Backend Impact
+No direct CUDA backend impact.
+
+### Distributed Single-Model Impact
+No direct distributed sharding impact.
+
+### Required Changes
+- No required Linux-port change identified beyond normal test coverage.
+
+### Acceptance Tests
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/__pycache__/shard_downloader.cpython-313.pyc`
+
+### Local LLM Task Candidates
+- Audit `src/nexus/download/__pycache__/shard_downloader.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+
+## File: src/nexus/download/coordinator.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24122,13 +24122,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/coordinator.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/coordinator.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/coordinator.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/coordinator.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/download_utils.py
+## File: src/nexus/download/download_utils.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24158,13 +24158,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/download_utils.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/download_utils.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/download_utils.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/download_utils.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/huggingface_utils.py
+## File: src/nexus/download/huggingface_utils.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24194,13 +24194,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/huggingface_utils.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/huggingface_utils.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/huggingface_utils.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/huggingface_utils.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/impl_shard_downloader.py
+## File: src/nexus/download/impl_shard_downloader.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24230,13 +24230,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/impl_shard_downloader.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/impl_shard_downloader.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/impl_shard_downloader.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/impl_shard_downloader.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/shard_downloader.py
+## File: src/nexus/download/shard_downloader.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24266,13 +24266,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/shard_downloader.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/shard_downloader.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/shard_downloader.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/shard_downloader.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/tests/__init__.py
+## File: src/nexus/download/tests/__init__.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24302,13 +24302,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/tests/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/tests/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/tests/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/tests/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/tests/test_cancel_download.py
+## File: src/nexus/download/tests/test_cancel_download.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24338,13 +24338,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/tests/test_cancel_download.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/tests/test_cancel_download.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/tests/test_cancel_download.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/tests/test_cancel_download.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/tests/test_download_status_not_lost.py
+## File: src/nexus/download/tests/test_download_status_not_lost.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24374,13 +24374,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/tests/test_download_status_not_lost.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/tests/test_download_status_not_lost.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/tests/test_download_status_not_lost.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/tests/test_download_status_not_lost.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/tests/test_download_verification.py
+## File: src/nexus/download/tests/test_download_verification.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24410,13 +24410,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/tests/test_download_verification.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/tests/test_download_verification.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/tests/test_download_verification.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/tests/test_download_verification.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/tests/test_model_dirs.py
+## File: src/nexus/download/tests/test_model_dirs.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24446,13 +24446,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/tests/test_model_dirs.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/tests/test_model_dirs.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/tests/test_model_dirs.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/tests/test_model_dirs.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/tests/test_offline_mode.py
+## File: src/nexus/download/tests/test_offline_mode.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24482,13 +24482,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/tests/test_offline_mode.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/tests/test_offline_mode.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/tests/test_offline_mode.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/tests/test_offline_mode.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/tests/test_rate_limit_handling.py
+## File: src/nexus/download/tests/test_rate_limit_handling.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24518,13 +24518,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/tests/test_rate_limit_handling.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/tests/test_rate_limit_handling.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/tests/test_rate_limit_handling.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/tests/test_rate_limit_handling.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/tests/test_re_download.py
+## File: src/nexus/download/tests/test_re_download.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24554,13 +24554,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/tests/test_re_download.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/tests/test_re_download.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/tests/test_re_download.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/tests/test_re_download.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/download/tests/test_safetensors_index.py
+## File: src/nexus/download/tests/test_safetensors_index.py
 
 ### Purpose
 download/runtime code file, inferred from path and extension.
@@ -24590,13 +24590,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/download/tests/test_safetensors_index.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/download/tests/test_safetensors_index.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/download/tests/test_safetensors_index.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/download/tests/test_safetensors_index.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/main.py
+## File: src/nexus/main.py
 
 ### Purpose
 config/misc file, inferred from path and extension.
@@ -24626,13 +24626,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/main.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/main.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/main.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/main.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/__init__.py
+## File: src/nexus/master/__init__.py
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -24662,48 +24662,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/__pycache__/__init__.cpython-313.pyc
-
-### Purpose
-runtime coordinator/placement code file, inferred from path and extension.
-
-### Linux-Only Port Status
-Keep unchanged
-
-### Platform-Specific Code Found
-None found by scan.
-
-### macOS Removal Decision
-No macOS content found
-
-### Ubuntu 22.04+ Issues
-- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
-
-### CPU Backend Impact
-No direct CPU backend impact.
-
-### NVIDIA CUDA Backend Impact
-No direct CUDA backend impact.
-
-### Distributed Single-Model Impact
-No direct distributed sharding impact.
-
-### Required Changes
-- No required Linux-port change identified beyond normal test coverage.
-
-### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/__pycache__/__init__.cpython-313.pyc`
-
-### Local LLM Task Candidates
-- Audit `src/exo/master/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
-
-## File: src/exo/master/__pycache__/image_store.cpython-313.pyc
+## File: src/nexus/master/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -24733,12 +24698,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/__pycache__/image_store.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/__pycache__/image_store.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/__pycache__/main.cpython-313.pyc
+## File: src/nexus/master/__pycache__/image_store.cpython-313.pyc
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -24768,12 +24733,47 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/__pycache__/main.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/__pycache__/image_store.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/__pycache__/main.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/__pycache__/image_store.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/__pycache__/placement.cpython-313.pyc
+## File: src/nexus/master/__pycache__/main.cpython-313.pyc
+
+### Purpose
+runtime coordinator/placement code file, inferred from path and extension.
+
+### Linux-Only Port Status
+Keep unchanged
+
+### Platform-Specific Code Found
+None found by scan.
+
+### macOS Removal Decision
+No macOS content found
+
+### Ubuntu 22.04+ Issues
+- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
+
+### CPU Backend Impact
+No direct CPU backend impact.
+
+### NVIDIA CUDA Backend Impact
+No direct CUDA backend impact.
+
+### Distributed Single-Model Impact
+No direct distributed sharding impact.
+
+### Required Changes
+- No required Linux-port change identified beyond normal test coverage.
+
+### Acceptance Tests
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/__pycache__/main.cpython-313.pyc`
+
+### Local LLM Task Candidates
+- Audit `src/nexus/master/__pycache__/main.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+
+## File: src/nexus/master/__pycache__/placement.cpython-313.pyc
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -24803,12 +24803,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/__pycache__/placement.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/__pycache__/placement.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/__pycache__/placement.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/__pycache__/placement.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/__pycache__/placement_utils.cpython-313.pyc
+## File: src/nexus/master/__pycache__/placement_utils.cpython-313.pyc
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -24838,12 +24838,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/__pycache__/placement_utils.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/__pycache__/placement_utils.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/__pycache__/placement_utils.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/__pycache__/placement_utils.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/image_store.py
+## File: src/nexus/master/image_store.py
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -24873,13 +24873,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/image_store.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/image_store.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/image_store.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/image_store.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/main.py
+## File: src/nexus/master/main.py
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -24909,13 +24909,13 @@ Affects distributed single-model behavior.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/main.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/main.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/main.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/main.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/placement.py
+## File: src/nexus/master/placement.py
 
 ### Purpose
 Model placement and shard assignment logic.
@@ -24945,13 +24945,13 @@ Affects distributed single-model behavior.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/placement.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/placement.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/placement.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/placement.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/placement_utils.py
+## File: src/nexus/master/placement_utils.py
 
 ### Purpose
 Model placement and shard assignment logic.
@@ -24981,13 +24981,13 @@ Affects distributed single-model behavior.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/placement_utils.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/placement_utils.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/placement_utils.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/placement_utils.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/tests/conftest.py
+## File: src/nexus/master/tests/conftest.py
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -25017,13 +25017,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/tests/conftest.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/tests/conftest.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/tests/conftest.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/tests/conftest.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/tests/test_master.py
+## File: src/nexus/master/tests/test_master.py
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -25053,13 +25053,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/tests/test_master.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/tests/test_master.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/tests/test_master.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/tests/test_master.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/tests/test_placement.py
+## File: src/nexus/master/tests/test_placement.py
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -25089,13 +25089,13 @@ Affects distributed single-model behavior.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/tests/test_placement.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/tests/test_placement.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/tests/test_placement.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/tests/test_placement.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/tests/test_placement_utils.py
+## File: src/nexus/master/tests/test_placement_utils.py
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -25125,13 +25125,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/tests/test_placement_utils.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/tests/test_placement_utils.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/tests/test_placement_utils.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/tests/test_placement_utils.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/master/tests/test_topology.py
+## File: src/nexus/master/tests/test_topology.py
 
 ### Purpose
 runtime coordinator/placement code file, inferred from path and extension.
@@ -25161,13 +25161,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/master/tests/test_topology.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/master/tests/test_topology.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/master/tests/test_topology.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/master/tests/test_topology.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/routing/__init__.py
+## File: src/nexus/routing/__init__.py
 
 ### Purpose
 networking code file, inferred from path and extension.
@@ -25197,13 +25197,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/routing/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/routing/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/routing/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/routing/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/routing/__pycache__/__init__.cpython-313.pyc
+## File: src/nexus/routing/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 networking code file, inferred from path and extension.
@@ -25233,12 +25233,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/routing/__pycache__/__init__.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/routing/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/routing/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/routing/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/routing/__pycache__/connection_message.cpython-313.pyc
+## File: src/nexus/routing/__pycache__/connection_message.cpython-313.pyc
 
 ### Purpose
 networking code file, inferred from path and extension.
@@ -25268,12 +25268,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/routing/__pycache__/connection_message.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/routing/__pycache__/connection_message.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/routing/__pycache__/connection_message.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/routing/__pycache__/connection_message.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/routing/__pycache__/event_router.cpython-313.pyc
+## File: src/nexus/routing/__pycache__/event_router.cpython-313.pyc
 
 ### Purpose
 networking code file, inferred from path and extension.
@@ -25303,12 +25303,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/routing/__pycache__/event_router.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/routing/__pycache__/event_router.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/routing/__pycache__/event_router.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/routing/__pycache__/event_router.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/routing/__pycache__/router.cpython-313.pyc
+## File: src/nexus/routing/__pycache__/router.cpython-313.pyc
 
 ### Purpose
 networking code file, inferred from path and extension.
@@ -25338,12 +25338,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/routing/__pycache__/router.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/routing/__pycache__/router.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/routing/__pycache__/router.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/routing/__pycache__/router.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/routing/__pycache__/topics.cpython-313.pyc
+## File: src/nexus/routing/__pycache__/topics.cpython-313.pyc
 
 ### Purpose
 networking code file, inferred from path and extension.
@@ -25373,12 +25373,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/routing/__pycache__/topics.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/routing/__pycache__/topics.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/routing/__pycache__/topics.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/routing/__pycache__/topics.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/routing/connection_message.py
+## File: src/nexus/routing/connection_message.py
 
 ### Purpose
 networking code file, inferred from path and extension.
@@ -25408,49 +25408,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/routing/connection_message.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/routing/connection_message.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/routing/connection_message.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/routing/connection_message.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/routing/event_router.py
-
-### Purpose
-networking code file, inferred from path and extension.
-
-### Linux-Only Port Status
-Keep unchanged
-
-### Platform-Specific Code Found
-None found by scan.
-
-### macOS Removal Decision
-No macOS content found
-
-### Ubuntu 22.04+ Issues
-- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
-
-### CPU Backend Impact
-No direct CPU backend impact.
-
-### NVIDIA CUDA Backend Impact
-No direct CUDA backend impact.
-
-### Distributed Single-Model Impact
-Affects distributed single-model behavior.
-
-### Required Changes
-- No required Linux-port change identified beyond normal test coverage.
-
-### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/routing/event_router.py`
-- `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
-
-### Local LLM Task Candidates
-- Audit `src/exo/routing/event_router.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
-
-## File: src/exo/routing/router.py
+## File: src/nexus/routing/event_router.py
 
 ### Purpose
 networking code file, inferred from path and extension.
@@ -25480,13 +25444,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/routing/router.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/routing/event_router.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/routing/router.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/routing/event_router.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/routing/tests/test_event_buffer.py
+## File: src/nexus/routing/router.py
 
 ### Purpose
 networking code file, inferred from path and extension.
@@ -25516,13 +25480,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/routing/tests/test_event_buffer.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/routing/router.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/routing/tests/test_event_buffer.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/routing/router.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/routing/topics.py
+## File: src/nexus/routing/tests/test_event_buffer.py
 
 ### Purpose
 networking code file, inferred from path and extension.
@@ -25552,13 +25516,49 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/routing/topics.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/routing/tests/test_event_buffer.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/routing/topics.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/routing/tests/test_event_buffer.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/__init__.py
+## File: src/nexus/routing/topics.py
+
+### Purpose
+networking code file, inferred from path and extension.
+
+### Linux-Only Port Status
+Keep unchanged
+
+### Platform-Specific Code Found
+None found by scan.
+
+### macOS Removal Decision
+No macOS content found
+
+### Ubuntu 22.04+ Issues
+- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
+
+### CPU Backend Impact
+No direct CPU backend impact.
+
+### NVIDIA CUDA Backend Impact
+No direct CUDA backend impact.
+
+### Distributed Single-Model Impact
+Affects distributed single-model behavior.
+
+### Required Changes
+- No required Linux-port change identified beyond normal test coverage.
+
+### Acceptance Tests
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/routing/topics.py`
+- `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
+
+### Local LLM Task Candidates
+- Audit `src/nexus/routing/topics.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+
+## File: src/nexus/shared/__init__.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -25588,48 +25588,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/__pycache__/__init__.cpython-313.pyc
-
-### Purpose
-shared runtime types/state file, inferred from path and extension.
-
-### Linux-Only Port Status
-Keep unchanged
-
-### Platform-Specific Code Found
-None found by scan.
-
-### macOS Removal Decision
-No macOS content found
-
-### Ubuntu 22.04+ Issues
-- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
-
-### CPU Backend Impact
-No direct CPU backend impact.
-
-### NVIDIA CUDA Backend Impact
-No direct CUDA backend impact.
-
-### Distributed Single-Model Impact
-No direct distributed sharding impact.
-
-### Required Changes
-- No required Linux-port change identified beyond normal test coverage.
-
-### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/__pycache__/__init__.cpython-313.pyc`
-
-### Local LLM Task Candidates
-- Audit `src/exo/shared/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
-
-## File: src/exo/shared/__pycache__/apply.cpython-313.pyc
+## File: src/nexus/shared/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -25659,12 +25624,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/__pycache__/apply.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/__pycache__/apply.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/__pycache__/constants.cpython-313.pyc
+## File: src/nexus/shared/__pycache__/apply.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -25694,12 +25659,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/__pycache__/constants.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/__pycache__/apply.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/__pycache__/constants.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/__pycache__/apply.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/__pycache__/election.cpython-313.pyc
+## File: src/nexus/shared/__pycache__/constants.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -25729,12 +25694,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/__pycache__/election.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/__pycache__/constants.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/__pycache__/election.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/__pycache__/constants.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/__pycache__/logging.cpython-313.pyc
+## File: src/nexus/shared/__pycache__/election.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -25764,12 +25729,47 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/__pycache__/logging.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/__pycache__/election.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/__pycache__/logging.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/__pycache__/election.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/__pycache__/topology.cpython-313.pyc
+## File: src/nexus/shared/__pycache__/logging.cpython-313.pyc
+
+### Purpose
+shared runtime types/state file, inferred from path and extension.
+
+### Linux-Only Port Status
+Keep unchanged
+
+### Platform-Specific Code Found
+None found by scan.
+
+### macOS Removal Decision
+No macOS content found
+
+### Ubuntu 22.04+ Issues
+- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
+
+### CPU Backend Impact
+No direct CPU backend impact.
+
+### NVIDIA CUDA Backend Impact
+No direct CUDA backend impact.
+
+### Distributed Single-Model Impact
+No direct distributed sharding impact.
+
+### Required Changes
+- No required Linux-port change identified beyond normal test coverage.
+
+### Acceptance Tests
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/__pycache__/logging.cpython-313.pyc`
+
+### Local LLM Task Candidates
+- Audit `src/nexus/shared/__pycache__/logging.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+
+## File: src/nexus/shared/__pycache__/topology.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -25799,12 +25799,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/__pycache__/topology.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/__pycache__/topology.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/__pycache__/topology.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/__pycache__/topology.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/__pycache__/tracing.cpython-313.pyc
+## File: src/nexus/shared/__pycache__/tracing.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -25834,12 +25834,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/__pycache__/tracing.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/__pycache__/tracing.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/__pycache__/tracing.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/__pycache__/tracing.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/apply.py
+## File: src/nexus/shared/apply.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -25869,13 +25869,13 @@ Affects distributed single-model behavior.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/apply.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/apply.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/apply.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/apply.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/constants.py
+## File: src/nexus/shared/constants.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -25905,13 +25905,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/constants.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/constants.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/constants.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/constants.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/election.py
+## File: src/nexus/shared/election.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -25941,13 +25941,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/election.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/election.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/election.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/election.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/logging.py
+## File: src/nexus/shared/logging.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -25977,13 +25977,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/logging.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/logging.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/logging.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/logging.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/models/__pycache__/model_cards.cpython-313.pyc
+## File: src/nexus/shared/models/__pycache__/model_cards.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26013,12 +26013,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/models/__pycache__/model_cards.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/models/__pycache__/model_cards.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/models/__pycache__/model_cards.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/models/__pycache__/model_cards.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/models/model_cards.py
+## File: src/nexus/shared/models/model_cards.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26048,13 +26048,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/models/model_cards.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/models/model_cards.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/models/model_cards.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/models/model_cards.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/__init__.py
+## File: src/nexus/shared/tests/__init__.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26084,13 +26084,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/conftest.py
+## File: src/nexus/shared/tests/conftest.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26120,13 +26120,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/conftest.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/conftest.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/conftest.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/conftest.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/test_apply/test_apply_custom_model_cards.py
+## File: src/nexus/shared/tests/test_apply/test_apply_custom_model_cards.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26156,13 +26156,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/test_apply/test_apply_custom_model_cards.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/test_apply/test_apply_custom_model_cards.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/test_apply/test_apply_custom_model_cards.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/test_apply/test_apply_custom_model_cards.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/test_apply/test_apply_instance_link.py
+## File: src/nexus/shared/tests/test_apply/test_apply_instance_link.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26192,13 +26192,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/test_apply/test_apply_instance_link.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/test_apply/test_apply_instance_link.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/test_apply/test_apply_instance_link.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/test_apply/test_apply_instance_link.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/test_apply/test_apply_node_download.py
+## File: src/nexus/shared/tests/test_apply/test_apply_node_download.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26228,13 +26228,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/test_apply/test_apply_node_download.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/test_apply/test_apply_node_download.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/test_apply/test_apply_node_download.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/test_apply/test_apply_node_download.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/test_apply/test_apply_rdma_gating.py
+## File: src/nexus/shared/tests/test_apply/test_apply_rdma_gating.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26264,13 +26264,13 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/test_apply/test_apply_rdma_gating.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/test_apply/test_apply_rdma_gating.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/test_apply/test_apply_rdma_gating.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/test_apply/test_apply_rdma_gating.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/test_apply/test_apply_runner_deleted.py
+## File: src/nexus/shared/tests/test_apply/test_apply_runner_deleted.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26300,13 +26300,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/test_apply/test_apply_runner_deleted.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/test_apply/test_apply_runner_deleted.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/test_apply/test_apply_runner_deleted.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/test_apply/test_apply_runner_deleted.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/test_election.py
+## File: src/nexus/shared/tests/test_election.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26336,13 +26336,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/test_election.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/test_election.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/test_election.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/test_election.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/test_node_id_persistence.py
+## File: src/nexus/shared/tests/test_node_id_persistence.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26372,13 +26372,13 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/test_node_id_persistence.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/test_node_id_persistence.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/test_node_id_persistence.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/test_node_id_persistence.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/test_platform_capabilities.py
+## File: src/nexus/shared/tests/test_platform_capabilities.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26408,13 +26408,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/test_platform_capabilities.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/test_platform_capabilities.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/test_platform_capabilities.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/test_platform_capabilities.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/test_resolve_reasoning_params.py
+## File: src/nexus/shared/tests/test_resolve_reasoning_params.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26444,13 +26444,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/test_resolve_reasoning_params.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/test_resolve_reasoning_params.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/test_resolve_reasoning_params.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/test_resolve_reasoning_params.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/test_state_serialization.py
+## File: src/nexus/shared/tests/test_state_serialization.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26480,13 +26480,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/test_state_serialization.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/test_state_serialization.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/test_state_serialization.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/test_state_serialization.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tests/test_xdg_paths.py
+## File: src/nexus/shared/tests/test_xdg_paths.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26516,13 +26516,13 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tests/test_xdg_paths.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tests/test_xdg_paths.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tests/test_xdg_paths.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tests/test_xdg_paths.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/topology.py
+## File: src/nexus/shared/topology.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26552,13 +26552,13 @@ Affects distributed single-model behavior.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/topology.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/topology.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/topology.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/topology.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/tracing.py
+## File: src/nexus/shared/tracing.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26588,13 +26588,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/tracing.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/tracing.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/tracing.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/tracing.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__init__.py
+## File: src/nexus/shared/types/__init__.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26624,48 +26624,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/__init__.cpython-313.pyc
-
-### Purpose
-shared runtime types/state file, inferred from path and extension.
-
-### Linux-Only Port Status
-Keep unchanged
-
-### Platform-Specific Code Found
-None found by scan.
-
-### macOS Removal Decision
-No macOS content found
-
-### Ubuntu 22.04+ Issues
-- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
-
-### CPU Backend Impact
-No direct CPU backend impact.
-
-### NVIDIA CUDA Backend Impact
-No direct CUDA backend impact.
-
-### Distributed Single-Model Impact
-No direct distributed sharding impact.
-
-### Required Changes
-- No required Linux-port change identified beyond normal test coverage.
-
-### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/__init__.cpython-313.pyc`
-
-### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
-
-## File: src/exo/shared/types/__pycache__/chunks.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26695,12 +26660,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/chunks.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/chunks.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/commands.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/chunks.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26730,12 +26695,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/commands.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/chunks.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/commands.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/chunks.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/common.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/commands.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26765,12 +26730,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/common.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/commands.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/common.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/commands.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/events.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/common.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26800,12 +26765,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/events.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/common.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/events.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/common.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/instance_link.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/events.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26835,12 +26800,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/instance_link.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/events.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/instance_link.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/events.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/memory.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/instance_link.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26870,12 +26835,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/memory.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/instance_link.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/memory.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/instance_link.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/multiaddr.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/memory.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26905,12 +26870,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/multiaddr.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/memory.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/multiaddr.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/memory.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/profiling.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/multiaddr.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26940,12 +26905,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/profiling.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/multiaddr.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/profiling.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/multiaddr.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/state.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/profiling.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -26975,12 +26940,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/state.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/profiling.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/state.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/profiling.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/tasks.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/state.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27010,12 +26975,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/tasks.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/state.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/tasks.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/state.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/text_generation.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/tasks.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27045,12 +27010,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/text_generation.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/tasks.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/text_generation.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/tasks.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/thunderbolt.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/text_generation.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27080,12 +27045,47 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/thunderbolt.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/text_generation.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/thunderbolt.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/text_generation.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/__pycache__/topology.cpython-313.pyc
+## File: src/nexus/shared/types/__pycache__/thunderbolt.cpython-313.pyc
+
+### Purpose
+shared runtime types/state file, inferred from path and extension.
+
+### Linux-Only Port Status
+Keep unchanged
+
+### Platform-Specific Code Found
+None found by scan.
+
+### macOS Removal Decision
+No macOS content found
+
+### Ubuntu 22.04+ Issues
+- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
+
+### CPU Backend Impact
+No direct CPU backend impact.
+
+### NVIDIA CUDA Backend Impact
+No direct CUDA backend impact.
+
+### Distributed Single-Model Impact
+No direct distributed sharding impact.
+
+### Required Changes
+- No required Linux-port change identified beyond normal test coverage.
+
+### Acceptance Tests
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/thunderbolt.cpython-313.pyc`
+
+### Local LLM Task Candidates
+- Audit `src/nexus/shared/types/__pycache__/thunderbolt.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+
+## File: src/nexus/shared/types/__pycache__/topology.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27115,12 +27115,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/__pycache__/topology.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/__pycache__/topology.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/__pycache__/topology.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/__pycache__/topology.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/chunks.py
+## File: src/nexus/shared/types/chunks.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27150,13 +27150,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/chunks.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/chunks.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/chunks.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/chunks.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/commands.py
+## File: src/nexus/shared/types/commands.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27186,13 +27186,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/commands.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/commands.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/commands.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/commands.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/common.py
+## File: src/nexus/shared/types/common.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27222,13 +27222,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/common.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/common.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/common.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/common.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/events.py
+## File: src/nexus/shared/types/events.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27258,13 +27258,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/events.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/events.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/events.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/events.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/instance_link.py
+## File: src/nexus/shared/types/instance_link.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27294,13 +27294,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/instance_link.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/instance_link.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/instance_link.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/instance_link.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/memory.py
+## File: src/nexus/shared/types/memory.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27330,13 +27330,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/memory.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/memory.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/memory.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/memory.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/multiaddr.py
+## File: src/nexus/shared/types/multiaddr.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27366,13 +27366,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/multiaddr.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/multiaddr.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/multiaddr.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/multiaddr.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/profiling.py
+## File: src/nexus/shared/types/profiling.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27402,13 +27402,13 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/profiling.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/profiling.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/profiling.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/profiling.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/state.py
+## File: src/nexus/shared/types/state.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27438,13 +27438,13 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/state.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/state.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/state.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/state.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/tasks.py
+## File: src/nexus/shared/types/tasks.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27474,13 +27474,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/tasks.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/tasks.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/tasks.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/tasks.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/text_generation.py
+## File: src/nexus/shared/types/text_generation.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27510,13 +27510,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/text_generation.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/text_generation.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/text_generation.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/text_generation.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/thunderbolt.py
+## File: src/nexus/shared/types/thunderbolt.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27546,13 +27546,13 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/thunderbolt.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/thunderbolt.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/thunderbolt.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/thunderbolt.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/topology.py
+## File: src/nexus/shared/types/topology.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27582,13 +27582,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/topology.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/topology.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/topology.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/topology.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/__init__.py
+## File: src/nexus/shared/types/worker/__init__.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27618,13 +27618,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/__pycache__/__init__.cpython-313.pyc
+## File: src/nexus/shared/types/worker/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27654,12 +27654,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/__pycache__/__init__.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/__pycache__/downloads.cpython-313.pyc
+## File: src/nexus/shared/types/worker/__pycache__/downloads.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27689,12 +27689,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/__pycache__/downloads.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/__pycache__/downloads.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/__pycache__/downloads.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/__pycache__/downloads.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/__pycache__/instances.cpython-313.pyc
+## File: src/nexus/shared/types/worker/__pycache__/instances.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27724,12 +27724,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/__pycache__/instances.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/__pycache__/instances.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/__pycache__/instances.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/__pycache__/instances.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/__pycache__/runner_response.cpython-313.pyc
+## File: src/nexus/shared/types/worker/__pycache__/runner_response.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27759,12 +27759,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/__pycache__/runner_response.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/__pycache__/runner_response.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/__pycache__/runner_response.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/__pycache__/runner_response.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/__pycache__/runners.cpython-313.pyc
+## File: src/nexus/shared/types/worker/__pycache__/runners.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27794,12 +27794,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/__pycache__/runners.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/__pycache__/runners.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/__pycache__/runners.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/__pycache__/runners.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/__pycache__/shards.cpython-313.pyc
+## File: src/nexus/shared/types/worker/__pycache__/shards.cpython-313.pyc
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27829,12 +27829,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/__pycache__/shards.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/__pycache__/shards.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/__pycache__/shards.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/__pycache__/shards.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/downloads.py
+## File: src/nexus/shared/types/worker/downloads.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27864,13 +27864,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/downloads.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/downloads.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/downloads.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/downloads.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/instances.py
+## File: src/nexus/shared/types/worker/instances.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27900,13 +27900,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/instances.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/instances.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/instances.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/instances.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/runner_response.py
+## File: src/nexus/shared/types/worker/runner_response.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27936,13 +27936,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/runner_response.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/runner_response.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/runner_response.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/runner_response.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/runners.py
+## File: src/nexus/shared/types/worker/runners.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -27972,13 +27972,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/runners.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/runners.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/runners.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/runners.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/shared/types/worker/shards.py
+## File: src/nexus/shared/types/worker/shards.py
 
 ### Purpose
 shared runtime types/state file, inferred from path and extension.
@@ -28008,13 +28008,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/shared/types/worker/shards.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/shared/types/worker/shards.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/shared/types/worker/shards.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/shared/types/worker/shards.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/tests/test_linux_smoke.py
+## File: src/nexus/tests/test_linux_smoke.py
 
 ### Purpose
 tests file, inferred from path and extension.
@@ -28044,13 +28044,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/tests/test_linux_smoke.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/tests/test_linux_smoke.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/tests/test_linux_smoke.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/tests/test_linux_smoke.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__init__.py
+## File: src/nexus/utils/__init__.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28080,13 +28080,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/__init__.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28116,12 +28116,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/__init__.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/async_process.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/async_process.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28151,12 +28151,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/async_process.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/async_process.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/async_process.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/async_process.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/banner.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/banner.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28186,12 +28186,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/banner.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/banner.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/banner.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/banner.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/channels.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/channels.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28221,12 +28221,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/channels.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/channels.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/channels.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/channels.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/daemon.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/daemon.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28256,12 +28256,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/daemon.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/daemon.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/daemon.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/daemon.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/dashboard_path.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/dashboard_path.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28291,12 +28291,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/dashboard_path.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/dashboard_path.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/dashboard_path.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/dashboard_path.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/disk_event_log.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/disk_event_log.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28326,12 +28326,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/disk_event_log.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/disk_event_log.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/disk_event_log.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/disk_event_log.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/event_buffer.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/event_buffer.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28361,12 +28361,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/event_buffer.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/event_buffer.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/event_buffer.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/event_buffer.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/fs.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/fs.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28396,12 +28396,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/fs.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/fs.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/fs.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/fs.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/keyed_backoff.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/keyed_backoff.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28431,12 +28431,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/keyed_backoff.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/keyed_backoff.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/keyed_backoff.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/keyed_backoff.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/phantom.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/phantom.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28466,12 +28466,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/phantom.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/phantom.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/phantom.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/phantom.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/pidfile.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/pidfile.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28501,12 +28501,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/pidfile.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/pidfile.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/pidfile.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/pidfile.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/ports.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/ports.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28536,12 +28536,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/ports.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/ports.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/ports.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/ports.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/power_sampler.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/power_sampler.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28571,12 +28571,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/power_sampler.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/power_sampler.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/power_sampler.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/power_sampler.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/pydantic_ext.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/pydantic_ext.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28606,12 +28606,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/pydantic_ext.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/pydantic_ext.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/pydantic_ext.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/pydantic_ext.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/__pycache__/task_group.cpython-313.pyc
+## File: src/nexus/utils/__pycache__/task_group.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28641,12 +28641,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/__pycache__/task_group.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/__pycache__/task_group.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/__pycache__/task_group.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/__pycache__/task_group.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/async_process.py
+## File: src/nexus/utils/async_process.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28676,13 +28676,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/async_process.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/async_process.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/async_process.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/async_process.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/banner.py
+## File: src/nexus/utils/banner.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28712,13 +28712,13 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/banner.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/banner.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/banner.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/banner.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/channels.py
+## File: src/nexus/utils/channels.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28748,13 +28748,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/channels.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/channels.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/channels.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/channels.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/daemon.py
+## File: src/nexus/utils/daemon.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28784,13 +28784,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/daemon.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/daemon.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/daemon.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/daemon.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/dashboard_path.py
+## File: src/nexus/utils/dashboard_path.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28820,13 +28820,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/dashboard_path.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/dashboard_path.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/dashboard_path.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/dashboard_path.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/disk_event_log.py
+## File: src/nexus/utils/disk_event_log.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28856,13 +28856,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/disk_event_log.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/disk_event_log.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/disk_event_log.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/disk_event_log.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/event_buffer.py
+## File: src/nexus/utils/event_buffer.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28892,13 +28892,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/event_buffer.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/event_buffer.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/event_buffer.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/event_buffer.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/fs.py
+## File: src/nexus/utils/fs.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -28928,13 +28928,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/fs.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/fs.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/fs.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/fs.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/info_gatherer/__init__.py
+## File: src/nexus/utils/info_gatherer/__init__.py
 
 ### Purpose
 Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
@@ -28964,48 +28964,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/info_gatherer/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/info_gatherer/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/info_gatherer/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/info_gatherer/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/info_gatherer/__pycache__/__init__.cpython-313.pyc
-
-### Purpose
-Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
-
-### Linux-Only Port Status
-Keep unchanged
-
-### Platform-Specific Code Found
-None found by scan.
-
-### macOS Removal Decision
-No macOS content found
-
-### Ubuntu 22.04+ Issues
-- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
-
-### CPU Backend Impact
-No direct CPU backend impact.
-
-### NVIDIA CUDA Backend Impact
-No direct CUDA backend impact.
-
-### Distributed Single-Model Impact
-No direct distributed sharding impact.
-
-### Required Changes
-- No required Linux-port change identified beyond normal test coverage.
-
-### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/info_gatherer/__pycache__/__init__.cpython-313.pyc`
-
-### Local LLM Task Candidates
-- Audit `src/exo/utils/info_gatherer/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
-
-## File: src/exo/utils/info_gatherer/__pycache__/info_gatherer.cpython-313.pyc
+## File: src/nexus/utils/info_gatherer/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
@@ -29035,12 +29000,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/info_gatherer/__pycache__/info_gatherer.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/info_gatherer/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/info_gatherer/__pycache__/info_gatherer.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/info_gatherer/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/info_gatherer/__pycache__/macmon.cpython-313.pyc
+## File: src/nexus/utils/info_gatherer/__pycache__/info_gatherer.cpython-313.pyc
 
 ### Purpose
 Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
@@ -29070,12 +29035,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/info_gatherer/__pycache__/macmon.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/info_gatherer/__pycache__/info_gatherer.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/info_gatherer/__pycache__/macmon.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/info_gatherer/__pycache__/info_gatherer.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/info_gatherer/__pycache__/net_profile.cpython-313.pyc
+## File: src/nexus/utils/info_gatherer/__pycache__/macmon.cpython-313.pyc
 
 ### Purpose
 Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
@@ -29105,12 +29070,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/info_gatherer/__pycache__/net_profile.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/info_gatherer/__pycache__/macmon.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/info_gatherer/__pycache__/net_profile.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/info_gatherer/__pycache__/macmon.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/info_gatherer/__pycache__/system_info.cpython-313.pyc
+## File: src/nexus/utils/info_gatherer/__pycache__/net_profile.cpython-313.pyc
 
 ### Purpose
 Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
@@ -29140,12 +29105,47 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/info_gatherer/__pycache__/system_info.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/info_gatherer/__pycache__/net_profile.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/info_gatherer/__pycache__/system_info.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/info_gatherer/__pycache__/net_profile.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/info_gatherer/info_gatherer.py
+## File: src/nexus/utils/info_gatherer/__pycache__/system_info.cpython-313.pyc
+
+### Purpose
+Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
+
+### Linux-Only Port Status
+Keep unchanged
+
+### Platform-Specific Code Found
+None found by scan.
+
+### macOS Removal Decision
+No macOS content found
+
+### Ubuntu 22.04+ Issues
+- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
+
+### CPU Backend Impact
+No direct CPU backend impact.
+
+### NVIDIA CUDA Backend Impact
+No direct CUDA backend impact.
+
+### Distributed Single-Model Impact
+No direct distributed sharding impact.
+
+### Required Changes
+- No required Linux-port change identified beyond normal test coverage.
+
+### Acceptance Tests
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/info_gatherer/__pycache__/system_info.cpython-313.pyc`
+
+### Local LLM Task Candidates
+- Audit `src/nexus/utils/info_gatherer/__pycache__/system_info.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+
+## File: src/nexus/utils/info_gatherer/info_gatherer.py
 
 ### Purpose
 Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
@@ -29175,13 +29175,13 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/info_gatherer/info_gatherer.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/info_gatherer/info_gatherer.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/info_gatherer/info_gatherer.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/info_gatherer/info_gatherer.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/info_gatherer/macmon.py
+## File: src/nexus/utils/info_gatherer/macmon.py
 
 ### Purpose
 Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
@@ -29211,13 +29211,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/info_gatherer/macmon.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/info_gatherer/macmon.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/info_gatherer/macmon.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/info_gatherer/macmon.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/info_gatherer/net_profile.py
+## File: src/nexus/utils/info_gatherer/net_profile.py
 
 ### Purpose
 Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
@@ -29247,13 +29247,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/info_gatherer/net_profile.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/info_gatherer/net_profile.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/info_gatherer/net_profile.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/info_gatherer/net_profile.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/info_gatherer/system_info.py
+## File: src/nexus/utils/info_gatherer/system_info.py
 
 ### Purpose
 Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
@@ -29283,13 +29283,13 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/info_gatherer/system_info.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/info_gatherer/system_info.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/info_gatherer/system_info.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/info_gatherer/system_info.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/info_gatherer/tests/test_tb_parsing.py
+## File: src/nexus/utils/info_gatherer/tests/test_tb_parsing.py
 
 ### Purpose
 Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting.
@@ -29319,13 +29319,13 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/info_gatherer/tests/test_tb_parsing.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/info_gatherer/tests/test_tb_parsing.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/info_gatherer/tests/test_tb_parsing.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/info_gatherer/tests/test_tb_parsing.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/keyed_backoff.py
+## File: src/nexus/utils/keyed_backoff.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29355,13 +29355,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/keyed_backoff.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/keyed_backoff.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/keyed_backoff.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/keyed_backoff.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/phantom.py
+## File: src/nexus/utils/phantom.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29391,13 +29391,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/phantom.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/phantom.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/phantom.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/phantom.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/pidfile.py
+## File: src/nexus/utils/pidfile.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29427,13 +29427,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/pidfile.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/pidfile.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/pidfile.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/pidfile.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/platform/__init__.py
+## File: src/nexus/utils/platform/__init__.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29463,48 +29463,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/platform/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/platform/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/platform/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/platform/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/platform/__pycache__/__init__.cpython-313.pyc
-
-### Purpose
-runtime utilities/platform code file, inferred from path and extension.
-
-### Linux-Only Port Status
-Keep unchanged
-
-### Platform-Specific Code Found
-None found by scan.
-
-### macOS Removal Decision
-No macOS content found
-
-### Ubuntu 22.04+ Issues
-- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
-
-### CPU Backend Impact
-No direct CPU backend impact.
-
-### NVIDIA CUDA Backend Impact
-No direct CUDA backend impact.
-
-### Distributed Single-Model Impact
-No direct distributed sharding impact.
-
-### Required Changes
-- No required Linux-port change identified beyond normal test coverage.
-
-### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/platform/__pycache__/__init__.cpython-313.pyc`
-
-### Local LLM Task Candidates
-- Audit `src/exo/utils/platform/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
-
-## File: src/exo/utils/platform/__pycache__/linux.cpython-313.pyc
+## File: src/nexus/utils/platform/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29534,12 +29499,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/platform/__pycache__/linux.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/platform/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/platform/__pycache__/linux.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/platform/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/platform/__pycache__/preflight.cpython-313.pyc
+## File: src/nexus/utils/platform/__pycache__/linux.cpython-313.pyc
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29569,12 +29534,47 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/platform/__pycache__/preflight.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/platform/__pycache__/linux.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/platform/__pycache__/preflight.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/platform/__pycache__/linux.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/platform/linux.py
+## File: src/nexus/utils/platform/__pycache__/preflight.cpython-313.pyc
+
+### Purpose
+runtime utilities/platform code file, inferred from path and extension.
+
+### Linux-Only Port Status
+Keep unchanged
+
+### Platform-Specific Code Found
+None found by scan.
+
+### macOS Removal Decision
+No macOS content found
+
+### Ubuntu 22.04+ Issues
+- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
+
+### CPU Backend Impact
+No direct CPU backend impact.
+
+### NVIDIA CUDA Backend Impact
+No direct CUDA backend impact.
+
+### Distributed Single-Model Impact
+No direct distributed sharding impact.
+
+### Required Changes
+- No required Linux-port change identified beyond normal test coverage.
+
+### Acceptance Tests
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/platform/__pycache__/preflight.cpython-313.pyc`
+
+### Local LLM Task Candidates
+- Audit `src/nexus/utils/platform/__pycache__/preflight.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+
+## File: src/nexus/utils/platform/linux.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29604,13 +29604,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/platform/linux.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/platform/linux.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/platform/linux.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/platform/linux.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/platform/macos_legacy.py
+## File: src/nexus/utils/platform/macos_legacy.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29640,13 +29640,13 @@ No direct distributed sharding impact.
 - Delete in macOS-removal phase; no Linux replacement unless packaging/UI role is reimplemented.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/platform/macos_legacy.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/platform/macos_legacy.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/platform/macos_legacy.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/platform/macos_legacy.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/platform/preflight.py
+## File: src/nexus/utils/platform/preflight.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29676,13 +29676,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/platform/preflight.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/platform/preflight.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/platform/preflight.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/platform/preflight.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/platform/tests/test_linux.py
+## File: src/nexus/utils/platform/tests/test_linux.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29712,13 +29712,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/platform/tests/test_linux.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/platform/tests/test_linux.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/platform/tests/test_linux.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/platform/tests/test_linux.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/ports.py
+## File: src/nexus/utils/ports.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29748,13 +29748,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/ports.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/ports.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/ports.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/ports.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/power_sampler.py
+## File: src/nexus/utils/power_sampler.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29784,13 +29784,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/power_sampler.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/power_sampler.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/power_sampler.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/power_sampler.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/pydantic_ext.py
+## File: src/nexus/utils/pydantic_ext.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29820,13 +29820,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/pydantic_ext.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/pydantic_ext.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/pydantic_ext.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/pydantic_ext.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/reactive.py
+## File: src/nexus/utils/reactive.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29856,13 +29856,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/reactive.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/reactive.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/reactive.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/reactive.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/task_group.py
+## File: src/nexus/utils/task_group.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29892,13 +29892,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/task_group.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/task_group.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/task_group.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/task_group.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/tests/conftest.py
+## File: src/nexus/utils/tests/conftest.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29928,13 +29928,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/tests/conftest.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/tests/conftest.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/tests/conftest.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/tests/conftest.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/tests/test_async_process.py
+## File: src/nexus/utils/tests/test_async_process.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -29964,13 +29964,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/tests/test_async_process.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/tests/test_async_process.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/tests/test_async_process.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/tests/test_async_process.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/tests/test_daemon.py
+## File: src/nexus/utils/tests/test_daemon.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -30000,13 +30000,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/tests/test_daemon.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/tests/test_daemon.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/tests/test_daemon.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/tests/test_daemon.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/tests/test_event_log.py
+## File: src/nexus/utils/tests/test_event_log.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -30036,13 +30036,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/tests/test_event_log.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/tests/test_event_log.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/tests/test_event_log.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/tests/test_event_log.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/tests/test_mp_channel.py
+## File: src/nexus/utils/tests/test_mp_channel.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -30072,13 +30072,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/tests/test_mp_channel.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/tests/test_mp_channel.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/tests/test_mp_channel.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/tests/test_mp_channel.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/tests/test_pidfile.py
+## File: src/nexus/utils/tests/test_pidfile.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -30108,13 +30108,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/tests/test_pidfile.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/tests/test_pidfile.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/tests/test_pidfile.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/tests/test_pidfile.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/tests/test_power_sampler.py
+## File: src/nexus/utils/tests/test_power_sampler.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -30144,13 +30144,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/tests/test_power_sampler.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/tests/test_power_sampler.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/tests/test_power_sampler.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/tests/test_power_sampler.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/utils/tests/test_tagged.py
+## File: src/nexus/utils/tests/test_tagged.py
 
 ### Purpose
 runtime utilities/platform code file, inferred from path and extension.
@@ -30180,13 +30180,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/utils/tests/test_tagged.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/utils/tests/test_tagged.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/utils/tests/test_tagged.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/utils/tests/test_tagged.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/__init__.py
+## File: src/nexus/worker/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -30216,13 +30216,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/__pycache__/__init__.cpython-313.pyc
+## File: src/nexus/worker/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -30252,12 +30252,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/__pycache__/__init__.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/__pycache__/main.cpython-313.pyc
+## File: src/nexus/worker/__pycache__/main.cpython-313.pyc
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -30287,12 +30287,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/__pycache__/main.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/__pycache__/main.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/__pycache__/main.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/__pycache__/main.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/__pycache__/plan.cpython-313.pyc
+## File: src/nexus/worker/__pycache__/plan.cpython-313.pyc
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -30322,12 +30322,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/__pycache__/plan.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/__pycache__/plan.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/__pycache__/plan.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/__pycache__/plan.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/disaggregated/__init__.py
+## File: src/nexus/worker/disaggregated/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -30357,13 +30357,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/disaggregated/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/disaggregated/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/disaggregated/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/disaggregated/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/disaggregated/__pycache__/__init__.cpython-313.pyc
+## File: src/nexus/worker/disaggregated/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -30393,12 +30393,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/disaggregated/__pycache__/__init__.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/disaggregated/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/disaggregated/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/disaggregated/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/disaggregated/__pycache__/protocol.cpython-313.pyc
+## File: src/nexus/worker/disaggregated/__pycache__/protocol.cpython-313.pyc
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -30428,12 +30428,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/disaggregated/__pycache__/protocol.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/disaggregated/__pycache__/protocol.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/disaggregated/__pycache__/protocol.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/disaggregated/__pycache__/protocol.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/disaggregated/__pycache__/server.cpython-313.pyc
+## File: src/nexus/worker/disaggregated/__pycache__/server.cpython-313.pyc
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -30463,12 +30463,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/disaggregated/__pycache__/server.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/disaggregated/__pycache__/server.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/disaggregated/__pycache__/server.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/disaggregated/__pycache__/server.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/disaggregated/protocol.py
+## File: src/nexus/worker/disaggregated/protocol.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -30498,13 +30498,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/disaggregated/protocol.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/disaggregated/protocol.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/disaggregated/protocol.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/disaggregated/protocol.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/disaggregated/server.py
+## File: src/nexus/worker/disaggregated/server.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -30534,13 +30534,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/disaggregated/server.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/disaggregated/server.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/disaggregated/server.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/disaggregated/server.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/__init__.py
+## File: src/nexus/worker/engines/__init__.py
 
 ### Purpose
 backend code file, inferred from path and extension.
@@ -30570,13 +30570,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/__pycache__/__init__.cpython-313.pyc
+## File: src/nexus/worker/engines/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 backend code file, inferred from path and extension.
@@ -30606,12 +30606,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/__pycache__/__init__.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/__pycache__/base.cpython-313.pyc
+## File: src/nexus/worker/engines/__pycache__/base.cpython-313.pyc
 
 ### Purpose
 backend code file, inferred from path and extension.
@@ -30641,12 +30641,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/__pycache__/base.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/__pycache__/base.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/__pycache__/base.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/__pycache__/base.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/base.py
+## File: src/nexus/worker/engines/base.py
 
 ### Purpose
 backend code file, inferred from path and extension.
@@ -30676,13 +30676,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/base.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/base.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/base.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/base.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/__init__.py
+## File: src/nexus/worker/engines/image/__init__.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -30712,13 +30712,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/builder.py
+## File: src/nexus/worker/engines/image/builder.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -30748,13 +30748,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/builder.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/builder.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/builder.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/builder.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/config.py
+## File: src/nexus/worker/engines/image/config.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -30784,13 +30784,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/config.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/config.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/config.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/config.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/distributed_model.py
+## File: src/nexus/worker/engines/image/distributed_model.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -30820,13 +30820,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/distributed_model.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/distributed_model.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/distributed_model.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/distributed_model.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/generate.py
+## File: src/nexus/worker/engines/image/generate.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -30856,13 +30856,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/generate.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/generate.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/generate.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/generate.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/__init__.py
+## File: src/nexus/worker/engines/image/models/__init__.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -30892,13 +30892,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/base.py
+## File: src/nexus/worker/engines/image/models/base.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -30928,13 +30928,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/base.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/base.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/base.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/base.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/flux/__init__.py
+## File: src/nexus/worker/engines/image/models/flux/__init__.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -30964,13 +30964,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/flux/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/flux/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/flux/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/flux/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/flux/adapter.py
+## File: src/nexus/worker/engines/image/models/flux/adapter.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31000,13 +31000,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/flux/adapter.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/flux/adapter.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/flux/adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/flux/adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/flux/config.py
+## File: src/nexus/worker/engines/image/models/flux/config.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31036,13 +31036,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/flux/config.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/flux/config.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/flux/config.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/flux/config.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/flux/kontext_adapter.py
+## File: src/nexus/worker/engines/image/models/flux/kontext_adapter.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31072,13 +31072,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/flux/kontext_adapter.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/flux/kontext_adapter.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/flux/kontext_adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/flux/kontext_adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/flux/wrappers.py
+## File: src/nexus/worker/engines/image/models/flux/wrappers.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31108,13 +31108,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/flux/wrappers.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/flux/wrappers.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/flux/wrappers.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/flux/wrappers.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/qwen/__init__.py
+## File: src/nexus/worker/engines/image/models/qwen/__init__.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31144,13 +31144,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/qwen/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/qwen/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/qwen/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/qwen/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/qwen/adapter.py
+## File: src/nexus/worker/engines/image/models/qwen/adapter.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31180,13 +31180,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/qwen/adapter.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/qwen/adapter.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/qwen/adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/qwen/adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/qwen/config.py
+## File: src/nexus/worker/engines/image/models/qwen/config.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31216,13 +31216,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/qwen/config.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/qwen/config.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/qwen/config.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/qwen/config.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/qwen/edit_adapter.py
+## File: src/nexus/worker/engines/image/models/qwen/edit_adapter.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31252,13 +31252,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/qwen/edit_adapter.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/qwen/edit_adapter.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/qwen/edit_adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/qwen/edit_adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/models/qwen/wrappers.py
+## File: src/nexus/worker/engines/image/models/qwen/wrappers.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31288,13 +31288,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/models/qwen/wrappers.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/models/qwen/wrappers.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/models/qwen/wrappers.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/models/qwen/wrappers.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/pipeline/__init__.py
+## File: src/nexus/worker/engines/image/pipeline/__init__.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31324,13 +31324,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/pipeline/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/pipeline/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/pipeline/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/pipeline/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/pipeline/block_wrapper.py
+## File: src/nexus/worker/engines/image/pipeline/block_wrapper.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31360,13 +31360,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/pipeline/block_wrapper.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/pipeline/block_wrapper.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/pipeline/block_wrapper.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/pipeline/block_wrapper.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/pipeline/kv_cache.py
+## File: src/nexus/worker/engines/image/pipeline/kv_cache.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31396,13 +31396,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/pipeline/kv_cache.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/pipeline/kv_cache.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/pipeline/kv_cache.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/pipeline/kv_cache.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/image/pipeline/runner.py
+## File: src/nexus/worker/engines/image/pipeline/runner.py
 
 ### Purpose
 MLX/mflux image model backend.
@@ -31432,13 +31432,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/image/pipeline/runner.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/image/pipeline/runner.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/image/pipeline/runner.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/image/pipeline/runner.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/__init__.py
+## File: src/nexus/worker/engines/mlx/__init__.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31468,13 +31468,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/__pycache__/__init__.cpython-313.pyc
+## File: src/nexus/worker/engines/mlx/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31504,12 +31504,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/__pycache__/__init__.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/auto_parallel.py
+## File: src/nexus/worker/engines/mlx/auto_parallel.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31539,13 +31539,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/auto_parallel.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/auto_parallel.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/auto_parallel.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/auto_parallel.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/builder.py
+## File: src/nexus/worker/engines/mlx/builder.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31575,13 +31575,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/builder.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/builder.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/builder.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/builder.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/cache.py
+## File: src/nexus/worker/engines/mlx/cache.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31611,13 +31611,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/cache.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/cache.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/cache.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/cache.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/constants.py
+## File: src/nexus/worker/engines/mlx/constants.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31647,13 +31647,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/constants.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/constants.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/constants.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/constants.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/disaggregated/__init__.py
+## File: src/nexus/worker/engines/mlx/disaggregated/__init__.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31683,13 +31683,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/disaggregated/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/disaggregated/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/disaggregated/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/disaggregated/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/disaggregated/adapter.py
+## File: src/nexus/worker/engines/mlx/disaggregated/adapter.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31719,13 +31719,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/disaggregated/adapter.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/disaggregated/adapter.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/disaggregated/adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/disaggregated/adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/disaggregated/client.py
+## File: src/nexus/worker/engines/mlx/disaggregated/client.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31755,13 +31755,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/disaggregated/client.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/disaggregated/client.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/disaggregated/client.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/disaggregated/client.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/disaggregated/serve.py
+## File: src/nexus/worker/engines/mlx/disaggregated/serve.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31791,13 +31791,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/disaggregated/serve.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/disaggregated/serve.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/disaggregated/serve.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/disaggregated/serve.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/disaggregated/tests/__init__.py
+## File: src/nexus/worker/engines/mlx/disaggregated/tests/__init__.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31827,13 +31827,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/disaggregated/tests/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/disaggregated/tests/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/disaggregated/tests/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/disaggregated/tests/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/disaggregated/tests/test_end_to_end.py
+## File: src/nexus/worker/engines/mlx/disaggregated/tests/test_end_to_end.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31863,13 +31863,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/disaggregated/tests/test_end_to_end.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/disaggregated/tests/test_end_to_end.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/disaggregated/tests/test_end_to_end.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/disaggregated/tests/test_end_to_end.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/disaggregated/tests/test_mlx_adapter.py
+## File: src/nexus/worker/engines/mlx/disaggregated/tests/test_mlx_adapter.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31899,13 +31899,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/disaggregated/tests/test_mlx_adapter.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/disaggregated/tests/test_mlx_adapter.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/disaggregated/tests/test_mlx_adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/disaggregated/tests/test_mlx_adapter.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/disaggregated/tests/test_protocol_roundtrip.py
+## File: src/nexus/worker/engines/mlx/disaggregated/tests/test_protocol_roundtrip.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31935,13 +31935,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/disaggregated/tests/test_protocol_roundtrip.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/disaggregated/tests/test_protocol_roundtrip.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/disaggregated/tests/test_protocol_roundtrip.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/disaggregated/tests/test_protocol_roundtrip.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/disaggregated/tests/test_server_drain.py
+## File: src/nexus/worker/engines/mlx/disaggregated/tests/test_server_drain.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -31971,13 +31971,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/disaggregated/tests/test_server_drain.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/disaggregated/tests/test_server_drain.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/disaggregated/tests/test_server_drain.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/disaggregated/tests/test_server_drain.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/generator/__init__.py
+## File: src/nexus/worker/engines/mlx/generator/__init__.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32007,13 +32007,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/generator/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/generator/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/generator/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/generator/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/generator/batch_generate.py
+## File: src/nexus/worker/engines/mlx/generator/batch_generate.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32043,13 +32043,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/generator/batch_generate.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/generator/batch_generate.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/generator/batch_generate.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/generator/batch_generate.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/generator/generate.py
+## File: src/nexus/worker/engines/mlx/generator/generate.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32079,13 +32079,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/generator/generate.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/generator/generate.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/generator/generate.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/generator/generate.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/generator/remote_prefill.py
+## File: src/nexus/worker/engines/mlx/generator/remote_prefill.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32115,13 +32115,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/generator/remote_prefill.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/generator/remote_prefill.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/generator/remote_prefill.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/generator/remote_prefill.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/patches/__init__.py
+## File: src/nexus/worker/engines/mlx/patches/__init__.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32151,13 +32151,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/patches/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/patches/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/patches/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/patches/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/patches/__pycache__/__init__.cpython-313.pyc
+## File: src/nexus/worker/engines/mlx/patches/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32187,12 +32187,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/patches/__pycache__/__init__.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/patches/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/patches/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/patches/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/patches/__pycache__/opt_batch_gen.cpython-313.pyc
+## File: src/nexus/worker/engines/mlx/patches/__pycache__/opt_batch_gen.cpython-313.pyc
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32222,12 +32222,12 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/patches/__pycache__/opt_batch_gen.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/patches/__pycache__/opt_batch_gen.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/patches/__pycache__/opt_batch_gen.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/patches/__pycache__/opt_batch_gen.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/patches/opt_batch_gen.py
+## File: src/nexus/worker/engines/mlx/patches/opt_batch_gen.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32257,13 +32257,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/patches/opt_batch_gen.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/patches/opt_batch_gen.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/patches/opt_batch_gen.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/patches/opt_batch_gen.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/patches/standard_yarn_rope.py
+## File: src/nexus/worker/engines/mlx/patches/standard_yarn_rope.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32293,13 +32293,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/patches/standard_yarn_rope.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/patches/standard_yarn_rope.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/patches/standard_yarn_rope.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/patches/standard_yarn_rope.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/tests/test_batch_generate.py
+## File: src/nexus/worker/engines/mlx/tests/test_batch_generate.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32329,13 +32329,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/tests/test_batch_generate.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/tests/test_batch_generate.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/tests/test_batch_generate.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/tests/test_batch_generate.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/tests/test_extract_top_logprobs.py
+## File: src/nexus/worker/engines/mlx/tests/test_extract_top_logprobs.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32365,13 +32365,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/tests/test_extract_top_logprobs.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/tests/test_extract_top_logprobs.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/tests/test_extract_top_logprobs.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/tests/test_extract_top_logprobs.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/types.py
+## File: src/nexus/worker/engines/mlx/types.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32401,13 +32401,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/types.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/types.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/types.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/types.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/utils_mlx.py
+## File: src/nexus/worker/engines/mlx/utils_mlx.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32437,13 +32437,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/utils_mlx.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/utils_mlx.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/utils_mlx.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/utils_mlx.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/vendor/__init__.py
+## File: src/nexus/worker/engines/mlx/vendor/__init__.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32473,13 +32473,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/vendor/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/vendor/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/vendor/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/vendor/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/vendor/deepseek_v4_encoding.py
+## File: src/nexus/worker/engines/mlx/vendor/deepseek_v4_encoding.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32509,49 +32509,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/vendor/deepseek_v4_encoding.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/vendor/deepseek_v4_encoding.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/vendor/deepseek_v4_encoding.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/vendor/deepseek_v4_encoding.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/engines/mlx/vendor/dsml_encoding.py
-
-### Purpose
-MLX text inference, distributed sharding, generation, cache, or patches.
-
-### Linux-Only Port Status
-Unknown, needs runtime validation
-
-### Platform-Specific Code Found
-MLX, mlx
-
-### macOS Removal Decision
-No macOS content found
-
-### Ubuntu 22.04+ Issues
-- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
-
-### CPU Backend Impact
-Affects CPU inference.
-
-### NVIDIA CUDA Backend Impact
-No direct CUDA backend impact.
-
-### Distributed Single-Model Impact
-No direct distributed sharding impact.
-
-### Required Changes
-- No required Linux-port change identified beyond normal test coverage.
-
-### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/vendor/dsml_encoding.py`
-- `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
-
-### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/vendor/dsml_encoding.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
-
-## File: src/exo/worker/engines/mlx/vision.py
+## File: src/nexus/worker/engines/mlx/vendor/dsml_encoding.py
 
 ### Purpose
 MLX text inference, distributed sharding, generation, cache, or patches.
@@ -32581,13 +32545,49 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/engines/mlx/vision.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/vendor/dsml_encoding.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/engines/mlx/vision.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/engines/mlx/vendor/dsml_encoding.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/main.py
+## File: src/nexus/worker/engines/mlx/vision.py
+
+### Purpose
+MLX text inference, distributed sharding, generation, cache, or patches.
+
+### Linux-Only Port Status
+Unknown, needs runtime validation
+
+### Platform-Specific Code Found
+MLX, mlx
+
+### macOS Removal Decision
+No macOS content found
+
+### Ubuntu 22.04+ Issues
+- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
+
+### CPU Backend Impact
+Affects CPU inference.
+
+### NVIDIA CUDA Backend Impact
+No direct CUDA backend impact.
+
+### Distributed Single-Model Impact
+No direct distributed sharding impact.
+
+### Required Changes
+- No required Linux-port change identified beyond normal test coverage.
+
+### Acceptance Tests
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/engines/mlx/vision.py`
+- `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
+
+### Local LLM Task Candidates
+- Audit `src/nexus/worker/engines/mlx/vision.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+
+## File: src/nexus/worker/main.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -32617,13 +32617,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/main.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/main.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/main.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/main.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/plan.py
+## File: src/nexus/worker/plan.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -32653,13 +32653,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/plan.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/plan.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/plan.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/plan.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/__init__.py
+## File: src/nexus/worker/runner/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -32689,48 +32689,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/__pycache__/__init__.cpython-313.pyc
-
-### Purpose
-runtime worker code file, inferred from path and extension.
-
-### Linux-Only Port Status
-Keep unchanged
-
-### Platform-Specific Code Found
-None found by scan.
-
-### macOS Removal Decision
-No macOS content found
-
-### Ubuntu 22.04+ Issues
-- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
-
-### CPU Backend Impact
-Affects CPU inference.
-
-### NVIDIA CUDA Backend Impact
-No direct CUDA backend impact.
-
-### Distributed Single-Model Impact
-Affects distributed single-model behavior.
-
-### Required Changes
-- No required Linux-port change identified beyond normal test coverage.
-
-### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/__pycache__/__init__.cpython-313.pyc`
-
-### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
-
-## File: src/exo/worker/runner/__pycache__/bootstrap.cpython-313.pyc
+## File: src/nexus/worker/runner/__pycache__/__init__.cpython-313.pyc
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -32760,12 +32725,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/__pycache__/bootstrap.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/__pycache__/__init__.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/__pycache__/bootstrap.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/__pycache__/__init__.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/__pycache__/runner.cpython-313.pyc
+## File: src/nexus/worker/runner/__pycache__/bootstrap.cpython-313.pyc
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -32795,12 +32760,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/__pycache__/runner.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/__pycache__/bootstrap.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/__pycache__/runner.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/__pycache__/bootstrap.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/__pycache__/supervisor.cpython-313.pyc
+## File: src/nexus/worker/runner/__pycache__/runner.cpython-313.pyc
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -32830,12 +32795,47 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/__pycache__/supervisor.cpython-313.pyc`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/__pycache__/runner.cpython-313.pyc`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/__pycache__/supervisor.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/__pycache__/runner.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/bootstrap.py
+## File: src/nexus/worker/runner/__pycache__/supervisor.cpython-313.pyc
+
+### Purpose
+runtime worker code file, inferred from path and extension.
+
+### Linux-Only Port Status
+Keep unchanged
+
+### Platform-Specific Code Found
+None found by scan.
+
+### macOS Removal Decision
+No macOS content found
+
+### Ubuntu 22.04+ Issues
+- No obvious Ubuntu 22.04 issue from static scan; validate in source install and tests.
+
+### CPU Backend Impact
+Affects CPU inference.
+
+### NVIDIA CUDA Backend Impact
+No direct CUDA backend impact.
+
+### Distributed Single-Model Impact
+Affects distributed single-model behavior.
+
+### Required Changes
+- No required Linux-port change identified beyond normal test coverage.
+
+### Acceptance Tests
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/__pycache__/supervisor.cpython-313.pyc`
+
+### Local LLM Task Candidates
+- Audit `src/nexus/worker/runner/__pycache__/supervisor.cpython-313.pyc` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+
+## File: src/nexus/worker/runner/bootstrap.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -32865,13 +32865,13 @@ Affects distributed single-model behavior.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/bootstrap.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/bootstrap.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/bootstrap.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/bootstrap.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/image_models/__init__.py
+## File: src/nexus/worker/runner/image_models/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -32901,13 +32901,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/image_models/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/image_models/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/image_models/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/image_models/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/llm_inference/__init__.py
+## File: src/nexus/worker/runner/llm_inference/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -32937,13 +32937,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/llm_inference/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/llm_inference/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/llm_inference/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/llm_inference/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/llm_inference/batch_generator.py
+## File: src/nexus/worker/runner/llm_inference/batch_generator.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -32973,13 +32973,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/llm_inference/batch_generator.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/llm_inference/batch_generator.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/llm_inference/batch_generator.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/llm_inference/batch_generator.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/llm_inference/model_output_parsers.py
+## File: src/nexus/worker/runner/llm_inference/model_output_parsers.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33009,13 +33009,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/llm_inference/model_output_parsers.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/llm_inference/model_output_parsers.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/llm_inference/model_output_parsers.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/llm_inference/model_output_parsers.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/llm_inference/tool_parsers.py
+## File: src/nexus/worker/runner/llm_inference/tool_parsers.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33045,13 +33045,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/llm_inference/tool_parsers.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/llm_inference/tool_parsers.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/llm_inference/tool_parsers.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/llm_inference/tool_parsers.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/runner.py
+## File: src/nexus/worker/runner/runner.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33081,13 +33081,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/runner.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/runner.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/runner.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/runner.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/runner/supervisor.py
+## File: src/nexus/worker/runner/supervisor.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33117,13 +33117,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/runner/supervisor.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/runner/supervisor.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/runner/supervisor.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/runner/supervisor.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/TODO.tests
+## File: src/nexus/worker/tests/TODO.tests
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33153,12 +33153,12 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/TODO.tests`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/TODO.tests`
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/TODO.tests` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/TODO.tests` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/__init__.py
+## File: src/nexus/worker/tests/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33188,13 +33188,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/constants.py
+## File: src/nexus/worker/tests/constants.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33224,13 +33224,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/constants.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/constants.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/constants.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/constants.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/__init__.py
+## File: src/nexus/worker/tests/unittests/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33260,13 +33260,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/conftest.py
+## File: src/nexus/worker/tests/unittests/conftest.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33296,13 +33296,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/conftest.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/conftest.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/conftest.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/conftest.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_download/__init__.py
+## File: src/nexus/worker/tests/unittests/test_download/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33332,13 +33332,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_download/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_download/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_download/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_download/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_image/__init__.py
+## File: src/nexus/worker/tests/unittests/test_image/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33368,13 +33368,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_image/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_image/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_image/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_image/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_image/test_cancellation.py
+## File: src/nexus/worker/tests/unittests/test_image/test_cancellation.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33404,13 +33404,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_image/test_cancellation.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_image/test_cancellation.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_image/test_cancellation.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_image/test_cancellation.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_mlx/__init__.py
+## File: src/nexus/worker/tests/unittests/test_mlx/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33440,13 +33440,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_mlx/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_mlx/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_mlx/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_mlx/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_mlx/conftest.py
+## File: src/nexus/worker/tests/unittests/test_mlx/conftest.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33476,13 +33476,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_mlx/conftest.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_mlx/conftest.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_mlx/conftest.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_mlx/conftest.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_mlx/test_auto_parallel.py
+## File: src/nexus/worker/tests/unittests/test_mlx/test_auto_parallel.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33512,13 +33512,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_mlx/test_auto_parallel.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_mlx/test_auto_parallel.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_mlx/test_auto_parallel.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_mlx/test_auto_parallel.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_mlx/test_distributed_fix.py
+## File: src/nexus/worker/tests/unittests/test_mlx/test_distributed_fix.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33548,13 +33548,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_mlx/test_distributed_fix.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_mlx/test_distributed_fix.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_mlx/test_distributed_fix.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_mlx/test_distributed_fix.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_mlx/test_kv_prefix_cache.py
+## File: src/nexus/worker/tests/unittests/test_mlx/test_kv_prefix_cache.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33584,13 +33584,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_mlx/test_kv_prefix_cache.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_mlx/test_kv_prefix_cache.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_mlx/test_kv_prefix_cache.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_mlx/test_kv_prefix_cache.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_mlx/test_pipeline_prefill_callbacks.py
+## File: src/nexus/worker/tests/unittests/test_mlx/test_pipeline_prefill_callbacks.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33620,13 +33620,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_mlx/test_pipeline_prefill_callbacks.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_mlx/test_pipeline_prefill_callbacks.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_mlx/test_pipeline_prefill_callbacks.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_mlx/test_pipeline_prefill_callbacks.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_mlx/test_prefix_cache_architectures.py
+## File: src/nexus/worker/tests/unittests/test_mlx/test_prefix_cache_architectures.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33656,13 +33656,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_mlx/test_prefix_cache_architectures.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_mlx/test_prefix_cache_architectures.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_mlx/test_prefix_cache_architectures.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_mlx/test_prefix_cache_architectures.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_mlx/test_tokenizers.py
+## File: src/nexus/worker/tests/unittests/test_mlx/test_tokenizers.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33692,13 +33692,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_mlx/test_tokenizers.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_mlx/test_tokenizers.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_mlx/test_tokenizers.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_mlx/test_tokenizers.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_mlx/test_tp_bit_exact.py
+## File: src/nexus/worker/tests/unittests/test_mlx/test_tp_bit_exact.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33728,13 +33728,13 @@ Affects distributed single-model behavior.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_mlx/test_tp_bit_exact.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_mlx/test_tp_bit_exact.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_mlx/test_tp_bit_exact.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_mlx/test_tp_bit_exact.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_plan/__init__.py
+## File: src/nexus/worker/tests/unittests/test_plan/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33764,13 +33764,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_plan/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_plan/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_plan/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_plan/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_plan/test_download_and_loading.py
+## File: src/nexus/worker/tests/unittests/test_plan/test_download_and_loading.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33800,13 +33800,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_plan/test_download_and_loading.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_plan/test_download_and_loading.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_plan/test_download_and_loading.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_plan/test_download_and_loading.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_plan/test_runner_lifecycle.py
+## File: src/nexus/worker/tests/unittests/test_plan/test_runner_lifecycle.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33836,13 +33836,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_plan/test_runner_lifecycle.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_plan/test_runner_lifecycle.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_plan/test_runner_lifecycle.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_plan/test_runner_lifecycle.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_plan/test_task_forwarding.py
+## File: src/nexus/worker/tests/unittests/test_plan/test_task_forwarding.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33872,13 +33872,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_plan/test_task_forwarding.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_plan/test_task_forwarding.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_plan/test_task_forwarding.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_plan/test_task_forwarding.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_plan/test_warmup.py
+## File: src/nexus/worker/tests/unittests/test_plan/test_warmup.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33908,13 +33908,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_plan/test_warmup.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_plan/test_warmup.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_plan/test_warmup.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_plan/test_warmup.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_runner/__init__.py
+## File: src/nexus/worker/tests/unittests/test_runner/__init__.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33944,13 +33944,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_runner/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_runner/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_runner/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_runner/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_runner/test_dsml_e2e.py
+## File: src/nexus/worker/tests/unittests/test_runner/test_dsml_e2e.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -33980,13 +33980,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_runner/test_dsml_e2e.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_runner/test_dsml_e2e.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_runner/test_dsml_e2e.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_runner/test_dsml_e2e.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_runner/test_event_ordering.py
+## File: src/nexus/worker/tests/unittests/test_runner/test_event_ordering.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -34016,13 +34016,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_runner/test_event_ordering.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_runner/test_event_ordering.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_runner/test_event_ordering.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_runner/test_event_ordering.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_runner/test_finish_reason_sse.py
+## File: src/nexus/worker/tests/unittests/test_runner/test_finish_reason_sse.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -34052,13 +34052,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_runner/test_finish_reason_sse.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_runner/test_finish_reason_sse.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_runner/test_finish_reason_sse.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_runner/test_finish_reason_sse.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_runner/test_glm_tool_parsing.py
+## File: src/nexus/worker/tests/unittests/test_runner/test_glm_tool_parsing.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -34088,13 +34088,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_runner/test_glm_tool_parsing.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_runner/test_glm_tool_parsing.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_runner/test_glm_tool_parsing.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_runner/test_glm_tool_parsing.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_runner/test_parse_gpt_oss.py
+## File: src/nexus/worker/tests/unittests/test_runner/test_parse_gpt_oss.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -34124,13 +34124,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_runner/test_parse_gpt_oss.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_runner/test_parse_gpt_oss.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_runner/test_parse_gpt_oss.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_runner/test_parse_gpt_oss.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_runner/test_parse_tool_calls.py
+## File: src/nexus/worker/tests/unittests/test_runner/test_parse_tool_calls.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -34160,13 +34160,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_runner/test_parse_tool_calls.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_runner/test_parse_tool_calls.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_runner/test_parse_tool_calls.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_runner/test_parse_tool_calls.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_runner/test_runner_supervisor.py
+## File: src/nexus/worker/tests/unittests/test_runner/test_runner_supervisor.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -34196,13 +34196,13 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_runner/test_runner_supervisor.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_runner/test_runner_supervisor.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_runner/test_runner_supervisor.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_runner/test_runner_supervisor.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: src/exo/worker/tests/unittests/test_runner/test_serve_prefill.py
+## File: src/nexus/worker/tests/unittests/test_runner/test_serve_prefill.py
 
 ### Purpose
 runtime worker code file, inferred from path and extension.
@@ -34232,11 +34232,11 @@ Affects distributed single-model behavior.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/exo/worker/tests/unittests/test_runner/test_serve_prefill.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" src/nexus/worker/tests/unittests/test_runner/test_serve_prefill.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `src/exo/worker/tests/unittests/test_runner/test_serve_prefill.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `src/nexus/worker/tests/unittests/test_runner/test_serve_prefill.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
 ## File: tests/__init__.py
 
@@ -34774,7 +34774,7 @@ Affects distributed single-model behavior.
 ### Local LLM Task Candidates
 - Audit `tmp/old_tests/headless_runner.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: tmp/old_tests/run_exo_on.sh
+## File: tmp/old_tests/run_nexus_on.sh
 
 ### Purpose
 scripts/experiments file, inferred from path and extension.
@@ -34804,10 +34804,10 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" tmp/old_tests/run_exo_on.sh`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" tmp/old_tests/run_nexus_on.sh`
 
 ### Local LLM Task Candidates
-- Audit `tmp/old_tests/run_exo_on.sh` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `tmp/old_tests/run_nexus_on.sh` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
 ## File: tmp/old_tests/start_distributed_test.py
 
@@ -35128,7 +35128,7 @@ No direct distributed sharding impact.
 ### Local LLM Task Candidates
 - Audit `tools/pyproject.toml` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: tools/src/exo_tools/__init__.py
+## File: tools/src/nexus_tools/__init__.py
 
 ### Purpose
 config/misc file, inferred from path and extension.
@@ -35158,13 +35158,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" tools/src/exo_tools/__init__.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" tools/src/nexus_tools/__init__.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `tools/src/exo_tools/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `tools/src/nexus_tools/__init__.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: tools/src/exo_tools/client.py
+## File: tools/src/nexus_tools/client.py
 
 ### Purpose
 config/misc file, inferred from path and extension.
@@ -35194,13 +35194,13 @@ No direct distributed sharding impact.
 - No required Linux-port change identified beyond normal test coverage.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" tools/src/exo_tools/client.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" tools/src/nexus_tools/client.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `tools/src/exo_tools/client.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `tools/src/nexus_tools/client.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: tools/src/exo_tools/cluster.py
+## File: tools/src/nexus_tools/cluster.py
 
 ### Purpose
 config/misc file, inferred from path and extension.
@@ -35230,13 +35230,13 @@ No direct distributed sharding impact.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" tools/src/exo_tools/cluster.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" tools/src/nexus_tools/cluster.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `tools/src/exo_tools/cluster.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `tools/src/nexus_tools/cluster.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
-## File: tools/src/exo_tools/harness.py
+## File: tools/src/nexus_tools/harness.py
 
 ### Purpose
 config/misc file, inferred from path and extension.
@@ -35266,11 +35266,11 @@ Affects distributed single-model behavior.
 - Remove Darwin/macOS/Thunderbolt/Metal-specific branches or quarantine behind deletion task.
 
 ### Acceptance Tests
-- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" tools/src/exo_tools/harness.py`
+- Static check: `rg -n "macOS|Darwin|Apple|Metal|Thunderbolt|rdma_ctl|Xcode|Homebrew" tools/src/nexus_tools/harness.py`
 - `uv run basedpyright --pythonplatform Linux`; focused pytest if module has tests.
 
 ### Local LLM Task Candidates
-- Audit `tools/src/exo_tools/harness.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
+- Audit `tools/src/nexus_tools/harness.py` for the exact platform strings listed above and apply the narrow removal/rewrite decision.
 
 ## File: uv.lock
 

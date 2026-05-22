@@ -6,9 +6,9 @@ import anyio
 import pytest
 from anyio import EndOfStream, create_task_group, fail_after
 
-from exo.utils.async_process import AsyncProcess
-from exo.utils.channels import MpReceiver, MpSender, Receiver, mp_channel
-from exo.utils.daemon import detach_stdio_to_devnull
+from nexus.utils.async_process import AsyncProcess
+from nexus.utils.channels import MpReceiver, MpSender, Receiver, mp_channel
+from nexus.utils.daemon import detach_stdio_to_devnull
 
 
 def _write_before_and_after_detach() -> None:

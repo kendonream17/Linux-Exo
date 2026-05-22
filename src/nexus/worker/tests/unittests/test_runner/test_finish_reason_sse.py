@@ -2,26 +2,26 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from exo.api.types import CompletionTokensDetails, PromptTokensDetails, Usage
-from exo.shared.types.worker.runner_response import (
+from nexus.api.types import CompletionTokensDetails, PromptTokensDetails, Usage
+from nexus.shared.types.worker.runner_response import (
     FinishReason,
     GenerationResponse,
     ToolCallResponse,
 )
-from exo.worker.engines.mlx.vendor.dsml_encoding import (
+from nexus.worker.engines.mlx.vendor.dsml_encoding import (
     DSML_TOKEN,
     THINKING_END,
     THINKING_START,
     TOOL_CALLS_END,
     TOOL_CALLS_START,
 )
-from exo.worker.runner.llm_inference.model_output_parsers import (
+from nexus.worker.runner.llm_inference.model_output_parsers import (
     count_reasoning_tokens,
     parse_deepseek_v32,
     parse_thinking_models,
     parse_tool_calls,
 )
-from exo.worker.runner.llm_inference.tool_parsers import make_mlx_parser
+from nexus.worker.runner.llm_inference.tool_parsers import make_mlx_parser
 
 
 def _make_response(
@@ -486,7 +486,7 @@ class TestDeepSeekV32StartsInThinking:
 
 class TestBatchGeneratorSingleNext:
     def test_finish_reason_with_buffered_tokens_drain_loop(self):
-        from exo.worker.runner.llm_inference.batch_generator import GeneratorQueue
+        from nexus.worker.runner.llm_inference.batch_generator import GeneratorQueue
 
         queue: GeneratorQueue[GenerationResponse] = GeneratorQueue()
         parser = parse_deepseek_v32(queue.gen())

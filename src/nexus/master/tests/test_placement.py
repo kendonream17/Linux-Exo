@@ -1,53 +1,53 @@
 import pytest
 
-from exo.master.placement import (
+from nexus.master.placement import (
     get_transition_events,
     place_instance,
 )
-from exo.master.tests.conftest import (
+from nexus.master.tests.conftest import (
     create_node_memory,
     create_node_network,
     create_socket_connection,
 )
-from exo.shared.models.model_cards import ModelCard, ModelId, ModelTask
-from exo.shared.topology import Topology
-from exo.shared.types.commands import PlaceInstance
-from exo.shared.types.common import (
+from nexus.shared.models.model_cards import ModelCard, ModelId, ModelTask
+from nexus.shared.topology import Topology
+from nexus.shared.types.commands import PlaceInstance
+from nexus.shared.types.common import (
     BackendName,
     CommandId,
     Host,
     NodeId,
     PlacementPolicy,
 )
-from exo.shared.types.events import (
+from nexus.shared.types.events import (
     InstanceCreated,
     InstanceDeleted,
     TaskStatusUpdated,
 )
-from exo.shared.types.memory import Memory
-from exo.shared.types.profiling import NodeCapabilities
-from exo.shared.types.tasks import TaskId, TaskStatus, TextGeneration
-from exo.shared.types.text_generation import (
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.profiling import NodeCapabilities
+from nexus.shared.types.tasks import TaskId, TaskStatus, TextGeneration
+from nexus.shared.types.text_generation import (
     InputMessage,
     InputMessageContent,
     TextGenerationTaskParams,
 )
-from exo.shared.types.topology import Connection
-from exo.shared.types.worker.downloads import (
+from nexus.shared.types.topology import Connection
+from nexus.shared.types.worker.downloads import (
     DownloadCompleted,
     DownloadFailed,
     DownloadOngoing,
     DownloadProgressData,
 )
-from exo.shared.types.worker.instances import (
+from nexus.shared.types.worker.instances import (
     Instance,
     InstanceId,
     InstanceMeta,
     LlamaCppRpcInstance,
     MlxRingInstance,
 )
-from exo.shared.types.worker.runners import ShardAssignments
-from exo.shared.types.worker.shards import PipelineShardMetadata, Sharding
+from nexus.shared.types.worker.runners import ShardAssignments
+from nexus.shared.types.worker.shards import PipelineShardMetadata, Sharding
 
 
 @pytest.fixture

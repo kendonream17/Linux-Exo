@@ -3,14 +3,14 @@ import Foundation
 import os.log
 
 enum NetworkSetupHelper {
-    private static let logger = Logger(subsystem: "io.exo.EXO", category: "NetworkSetup")
-    private static let daemonLabel = "io.exo.networksetup"
+    private static let logger = Logger(subsystem: "com.zaydeindustries.nexus.Nexus", category: "NetworkSetup")
+    private static let daemonLabel = "com.zaydeindustries.nexus.networksetup"
     private static let scriptDestination =
-        "/Library/Application Support/EXO/disable_bridge.sh"
+        "/Library/Application Support/Nexus/disable_bridge.sh"
     // Legacy script path from older versions
     private static let legacyScriptDestination =
-        "/Library/Application Support/EXO/disable_bridge_enable_dhcp.sh"
-    private static let plistDestination = "/Library/LaunchDaemons/io.exo.networksetup.plist"
+        "/Library/Application Support/Nexus/disable_bridge_enable_dhcp.sh"
+    private static let plistDestination = "/Library/LaunchDaemons/com.zaydeindustries.nexus.networksetup.plist"
     private static let requiredStartInterval: Int = 1786
 
     private static let setupScript = """
@@ -34,11 +34,11 @@ enum NetworkSetupHelper {
         # Remove Thunderbolt Bridge from VirtualNetworkInterfaces in preferences.plist
         /usr/libexec/PlistBuddy -c "Delete :VirtualNetworkInterfaces:Bridge:bridge0" "$PREFS" 2>/dev/null || true
 
-        networksetup -listlocations | grep -q exo || {
-          networksetup -createlocation exo
+        networksetup -listlocations | grep -q nexus || {
+          networksetup -createlocation nexus
         }
 
-        networksetup -switchtolocation exo
+        networksetup -switchtolocation nexus
         networksetup -listallhardwareports \\
           | awk -F': ' '/Hardware Port: / {print $2}' \\
           | while IFS=":" read -r name; do
@@ -49,10 +49,10 @@ enum NetworkSetupHelper {
                         ;;
                 "Thunderbolt "*)
                   networksetup -listallnetworkservices \\
-                    | grep -q "EXO $name" \\
-                      || networksetup -createnetworkservice "EXO $name" "$name" 2>/dev/null \\
+                    | grep -q "Nexus $name" \\
+                      || networksetup -createnetworkservice "Nexus $name" "$name" 2>/dev/null \\
                       || continue
-                  networksetup -setdhcp "EXO $name"
+                  networksetup -setdhcp "Nexus $name"
                         ;;
                 *)
                   networksetup -listallnetworkservices \\
@@ -81,9 +81,9 @@ enum NetworkSetupHelper {
             // Show alert on main thread
             let shouldInstall = await MainActor.run {
                 let alert = NSAlert()
-                alert.messageText = "EXO Network Configuration"
+                alert.messageText = "Nexus Network Configuration"
                 alert.informativeText =
-                    "EXO needs to install a system service to configure local networking. This will disable Thunderbolt Bridge (preventing packet storms) and install a Network Location.\n\nYou will be prompted for your password."
+                    "Nexus needs to install a system service to configure local networking. This will disable Thunderbolt Bridge (preventing packet storms) and install a Network Location.\n\nYou will be prompted for your password."
                 alert.alertStyle = .informational
                 alert.addButton(withTitle: "Install")
                 alert.addButton(withTitle: "Not Now")
@@ -106,16 +106,16 @@ enum NetworkSetupHelper {
         }
     }
 
-    /// Removes all EXO network setup components from the system.
+    /// Removes all Nexus network setup components from the system.
     /// This includes the LaunchDaemon, scripts, logs, and network location.
     /// Requires admin privileges.
     static func uninstall() throws {
         let uninstallScript = makeUninstallScript()
         try runShellAsAdmin(uninstallScript)
-        logger.info("EXO network setup components removed successfully")
+        logger.info("Nexus network setup components removed successfully")
     }
 
-    /// Checks if there are any EXO network components installed that need cleanup
+    /// Checks if there are any Nexus network components installed that need cleanup
     static func hasInstalledComponents() -> Bool {
         let manager = FileManager.default
         let scriptExists = manager.fileExists(atPath: scriptDestination)
@@ -246,9 +246,9 @@ enum NetworkSetupHelper {
         # Switch back to Automatic network location
         networksetup -switchtolocation Automatic >/dev/null 2>&1 || true
 
-        # Delete the exo network location if it exists
-        networksetup -listlocations 2>/dev/null | grep -q '^exo$' && {
-          networksetup -deletelocation exo >/dev/null 2>&1 || true
+        # Delete the nexus network location if it exists
+        networksetup -listlocations 2>/dev/null | grep -q '^nexus$' && {
+          networksetup -deletelocation nexus >/dev/null 2>&1 || true
         } || true
 
         # Re-enable any Thunderbolt Bridge service if it exists
@@ -284,7 +284,7 @@ enum NetworkSetupHelper {
         }
         find_and_enable_thunderbolt_bridge || true
 
-        echo "EXO network components removed successfully"
+        echo "Nexus network components removed successfully"
         """
     }
 

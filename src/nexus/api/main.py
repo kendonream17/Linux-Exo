@@ -28,17 +28,17 @@ from hypercorn.typing import ASGIFramework
 from hypercorn.utils import LifespanTimeoutError
 from loguru import logger
 
-from exo.api.adapters.chat_completions import (
+from nexus.api.adapters.chat_completions import (
     chat_request_to_text_generation,
     collect_chat_response,
     generate_chat_stream,
 )
-from exo.api.adapters.claude import (
+from nexus.api.adapters.claude import (
     claude_request_to_text_generation,
     collect_claude_response,
     generate_claude_stream,
 )
-from exo.api.adapters.ollama import (
+from nexus.api.adapters.ollama import (
     collect_ollama_chat_response,
     collect_ollama_generate_response,
     generate_ollama_chat_stream,
@@ -46,13 +46,13 @@ from exo.api.adapters.ollama import (
     ollama_generate_request_to_text_generation,
     ollama_request_to_text_generation,
 )
-from exo.api.adapters.responses import (
+from nexus.api.adapters.responses import (
     collect_responses_response,
     generate_responses_stream,
     responses_request_to_text_generation,
 )
-from exo.api.keepalive import with_sse_keepalive
-from exo.api.types import (
+from nexus.api.keepalive import with_sse_keepalive
+from nexus.api.types import (
     AddCustomModelParams,
     AdvancedImageParams,
     BenchChatCompletionRequest,
@@ -110,11 +110,11 @@ from exo.api.types import (
     TraceStatsResponse,
     normalize_image_size,
 )
-from exo.api.types.claude_api import (
+from nexus.api.types.claude_api import (
     ClaudeMessagesRequest,
     ClaudeMessagesResponse,
 )
-from exo.api.types.ollama_api import (
+from nexus.api.types.ollama_api import (
     OllamaCapability,
     OllamaChatRequest,
     OllamaChatResponse,
@@ -128,34 +128,39 @@ from exo.api.types.ollama_api import (
     OllamaShowResponse,
     OllamaTagsResponse,
 )
-from exo.api.types.openai_responses import (
+from nexus.api.types.openai_responses import (
     ResponsesRequest,
     ResponsesResponse,
 )
-from exo.download.huggingface_utils import get_hf_token
-from exo.master.image_store import ImageStore
-from exo.master.placement import place_instance as get_instance_placements
-from exo.shared.apply import apply
-from exo.shared.constants import (
+from nexus.download.huggingface_utils import get_hf_token
+from nexus.master.image_store import ImageStore
+from nexus.master.placement import place_instance as get_instance_placements
+from nexus.shared.apply import apply
+from nexus.shared.constants import (
     DASHBOARD_DIR,
     ENABLE_DISAGGREGATION,
-    EXO_CACHE_HOME,
-    EXO_DEFAULT_MODELS_DIR,
-    EXO_EVENT_LOG_DIR,
-    EXO_IMAGE_CACHE_DIR,
-    EXO_MAX_CHUNK_SIZE,
-    EXO_TRACING_CACHE_DIR,
+    NEXUS_CACHE_HOME,
+    NEXUS_DEFAULT_MODELS_DIR,
+    NEXUS_EVENT_LOG_DIR,
+    NEXUS_IMAGE_CACHE_DIR,
+    NEXUS_MAX_CHUNK_SIZE,
+    NEXUS_TRACING_CACHE_DIR,
 )
-from exo.shared.election import ElectionMessage
-from exo.shared.logging import InterceptLogger
-from exo.shared.models import model_cards
-from exo.shared.models.model_cards import (
+from nexus.shared.election import ElectionMessage
+from nexus.shared.logging import InterceptLogger
+from nexus.shared.models import model_cards
+from nexus.shared.models.model_cards import (
     ModelCard,
     ModelId,
     ModelTask,
 )
-from exo.shared.tracing import TraceEvent, compute_stats, export_trace, load_trace_file
-from exo.shared.types.chunks import (
+from nexus.shared.tracing import (
+    TraceEvent,
+    compute_stats,
+    export_trace,
+    load_trace_file,
+)
+from nexus.shared.types.chunks import (
     ErrorChunk,
     ImageChunk,
     InputImageChunk,
@@ -163,7 +168,7 @@ from exo.shared.types.chunks import (
     TokenChunk,
     ToolCallChunk,
 )
-from exo.shared.types.commands import (
+from nexus.shared.types.commands import (
     AddCustomModelCard,
     CancelDownload,
     Command,
@@ -185,7 +190,7 @@ from exo.shared.types.commands import (
     TaskFinished,
     TextGeneration,
 )
-from exo.shared.types.common import (
+from nexus.shared.types.common import (
     BackendName,
     CommandId,
     Id,
@@ -193,45 +198,45 @@ from exo.shared.types.common import (
     PlacementPolicy,
     SystemId,
 )
-from exo.shared.types.events import (
+from nexus.shared.types.events import (
     ChunkGenerated,
     Event,
     IndexedEvent,
     InstanceDeleted,
     TracesMerged,
 )
-from exo.shared.types.instance_link import InstanceLink, InstanceLinkId
-from exo.shared.types.memory import Memory
-from exo.shared.types.state import State
-from exo.shared.types.tasks import (
+from nexus.shared.types.instance_link import InstanceLink, InstanceLinkId
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.state import State
+from nexus.shared.types.tasks import (
     ImageEdits as ImageEditsTask,
 )
-from exo.shared.types.tasks import (
+from nexus.shared.types.tasks import (
     ImageGeneration as ImageGenerationTask,
 )
-from exo.shared.types.tasks import (
+from nexus.shared.types.tasks import (
     TextGeneration as TextGenerationTask,
 )
-from exo.shared.types.text_generation import (
+from nexus.shared.types.text_generation import (
     Base64ImageHash,
     TextGenerationTaskParams,
 )
-from exo.shared.types.worker.downloads import DownloadCompleted
-from exo.shared.types.worker.instances import (
+from nexus.shared.types.worker.downloads import DownloadCompleted
+from nexus.shared.types.worker.instances import (
     Instance,
     InstanceId,
     InstanceMeta,
     LlamaCppRpcInstance,
 )
-from exo.shared.types.worker.shards import Sharding
-from exo.utils.banner import print_startup_banner
-from exo.utils.channels import Receiver, Sender, channel
-from exo.utils.disk_event_log import DiskEventLog
-from exo.utils.power_sampler import PowerSampler
-from exo.utils.task_group import TaskGroup
+from nexus.shared.types.worker.shards import Sharding
+from nexus.utils.banner import print_startup_banner
+from nexus.utils.channels import Receiver, Sender, channel
+from nexus.utils.disk_event_log import DiskEventLog
+from nexus.utils.power_sampler import PowerSampler
+from nexus.utils.task_group import TaskGroup
 
-_API_EVENT_LOG_DIR = EXO_EVENT_LOG_DIR / "api"
-ONBOARDING_COMPLETE_FILE = EXO_CACHE_HOME / "onboarding_complete"
+_API_EVENT_LOG_DIR = NEXUS_EVENT_LOG_DIR / "api"
+ONBOARDING_COMPLETE_FILE = NEXUS_CACHE_HOME / "onboarding_complete"
 
 
 def _normalize_hf_repo_id(value: str) -> str:
@@ -370,7 +375,7 @@ class API:
         self._image_generation_queues: dict[
             CommandId, Sender[ImageChunk | ErrorChunk]
         ] = {}
-        self._image_store = ImageStore(EXO_IMAGE_CACHE_DIR)
+        self._image_store = ImageStore(NEXUS_IMAGE_CACHE_DIR)
         self._tg: TaskGroup = TaskGroup()
         self._gguf_download_jobs: dict[str, GgufDownloadJobResponse] = {}
 
@@ -947,8 +952,8 @@ class API:
 
         all_chunks: list[tuple[int, str]] = []
         for img_idx, img_data in new_images:
-            for i in range(0, len(img_data), EXO_MAX_CHUNK_SIZE):
-                all_chunks.append((img_idx, img_data[i : i + EXO_MAX_CHUNK_SIZE]))
+            for i in range(0, len(img_data), NEXUS_MAX_CHUNK_SIZE):
+                all_chunks.append((img_idx, img_data[i : i + NEXUS_MAX_CHUNK_SIZE]))
 
         for global_idx, (img_idx, chunk_data) in enumerate(all_chunks):
             await self._send(
@@ -1439,8 +1444,8 @@ class API:
         image_strength = 0.7 if input_fidelity == "high" else 0.3
 
         data_chunks = [
-            image_data[i : i + EXO_MAX_CHUNK_SIZE]
-            for i in range(0, len(image_data), EXO_MAX_CHUNK_SIZE)
+            image_data[i : i + NEXUS_MAX_CHUNK_SIZE]
+            for i in range(0, len(image_data), NEXUS_MAX_CHUNK_SIZE)
         ]
         total_chunks = len(data_chunks)
 
@@ -1926,7 +1931,7 @@ class API:
     async def download_gguf_model(
         self, payload: DownloadGgufModelParams
     ) -> DownloadGgufModelResponse:
-        """Start downloading one GGUF file into Exo's writable model directory."""
+        """Start downloading one GGUF file into Nexus's writable model directory."""
         try:
             repo_id = _normalize_hf_repo_id(payload.repo_id)
         except ValueError as exc:
@@ -1943,7 +1948,7 @@ class API:
         initial_path = ""
         if filename is not None:
             model_id = payload.model_id or _safe_gguf_model_id(repo_id, filename)
-            initial_path = str(EXO_DEFAULT_MODELS_DIR / model_id.normalize() / filename)
+            initial_path = str(NEXUS_DEFAULT_MODELS_DIR / model_id.normalize() / filename)
         job = GgufDownloadJobResponse(
             job_id=job_id,
             status="pending",
@@ -2035,7 +2040,7 @@ class API:
                 raise ValueError("Selected file must be .gguf")
 
             model_id = payload.model_id or _safe_gguf_model_id(repo_id, filename)
-            model_dir = EXO_DEFAULT_MODELS_DIR / model_id.normalize()
+            model_dir = NEXUS_DEFAULT_MODELS_DIR / model_id.normalize()
             model_dir.mkdir(parents=True, exist_ok=True)
             final_path = model_dir / Path(filename).name
             partial_path = final_path.with_suffix(final_path.suffix + ".partial")
@@ -2265,7 +2270,7 @@ class API:
             )
             for t in event.traces
         ]
-        output_path = EXO_TRACING_CACHE_DIR / f"trace_{event.task_id}.json"
+        output_path = NEXUS_TRACING_CACHE_DIR / f"trace_{event.task_id}.json"
         export_trace(traces, output_path)
         logger.debug(f"Saved merged trace to {output_path}")
 
@@ -2329,8 +2334,8 @@ class API:
 
     @staticmethod
     def _get_trace_path(task_id: str) -> Path:
-        trace_path = EXO_TRACING_CACHE_DIR / f"trace_{task_id}.json"
-        if not trace_path.resolve().is_relative_to(EXO_TRACING_CACHE_DIR.resolve()):
+        trace_path = NEXUS_TRACING_CACHE_DIR / f"trace_{task_id}.json"
+        if not trace_path.resolve().is_relative_to(NEXUS_TRACING_CACHE_DIR.resolve()):
             raise HTTPException(status_code=400, detail=f"Invalid task ID: {task_id}")
         return trace_path
 
@@ -2338,7 +2343,7 @@ class API:
         traces: list[TraceListItem] = []
 
         for trace_file in sorted(
-            EXO_TRACING_CACHE_DIR.glob("trace_*.json"),
+            NEXUS_TRACING_CACHE_DIR.glob("trace_*.json"),
             key=lambda p: p.stat().st_mtime,
             reverse=True,
         ):

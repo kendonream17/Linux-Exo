@@ -1,7 +1,7 @@
 from collections.abc import Generator
 from typing import Any, Literal
 
-from exo.api.types import (
+from nexus.api.types import (
     FinishReason,
     GenerationStats,
     ImageGenerationStats,
@@ -9,8 +9,8 @@ from exo.api.types import (
     TopLogprobItem,
     Usage,
 )
-from exo.shared.models.model_cards import ModelId
-from exo.utils.pydantic_ext import TaggedModel
+from nexus.shared.models.model_cards import ModelId
+from nexus.utils.pydantic_ext import TaggedModel
 
 from .common import CommandId
 

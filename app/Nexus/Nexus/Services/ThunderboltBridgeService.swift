@@ -7,7 +7,7 @@ import os.log
 
 @MainActor
 final class ThunderboltBridgeService: ObservableObject {
-    private static let logger = Logger(subsystem: "io.exo.EXO", category: "ThunderboltBridge")
+    private static let logger = Logger(subsystem: "com.zaydeindustries.nexus.Nexus", category: "ThunderboltBridge")
 
     @Published private(set) var detectedCycle: [String]?
     @Published private(set) var hasPromptedForCurrentCycle = false
@@ -156,7 +156,7 @@ final class ThunderboltBridgeService: ObservableObject {
         guard
             let prefs = SCPreferencesCreateWithAuthorization(
                 kCFAllocatorDefault,
-                "EXO" as CFString,
+                "Nexus" as CFString,
                 nil,
                 authRef
             )

@@ -7,22 +7,22 @@ from datetime import timedelta
 from pathlib import Path
 from typing import Callable
 
-from exo.download.coordinator import DownloadCoordinator
-from exo.download.download_utils import RepoDownloadProgress
-from exo.download.impl_shard_downloader import SingletonShardDownloader
-from exo.download.shard_downloader import ShardDownloader
-from exo.shared.models.model_cards import ModelCard, ModelId, ModelTask
-from exo.shared.types.commands import (
+from nexus.download.coordinator import DownloadCoordinator
+from nexus.download.download_utils import RepoDownloadProgress
+from nexus.download.impl_shard_downloader import SingletonShardDownloader
+from nexus.download.shard_downloader import ShardDownloader
+from nexus.shared.models.model_cards import ModelCard, ModelId, ModelTask
+from nexus.shared.types.commands import (
     CancelDownload,
     ForwarderDownloadCommand,
     StartDownload,
 )
-from exo.shared.types.common import NodeId, SystemId
-from exo.shared.types.events import Event, NodeDownloadProgress
-from exo.shared.types.memory import Memory
-from exo.shared.types.worker.downloads import DownloadPending
-from exo.shared.types.worker.shards import PipelineShardMetadata, ShardMetadata
-from exo.utils.channels import Receiver, Sender, channel
+from nexus.shared.types.common import NodeId, SystemId
+from nexus.shared.types.events import Event, NodeDownloadProgress
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.worker.downloads import DownloadPending
+from nexus.shared.types.worker.shards import PipelineShardMetadata, ShardMetadata
+from nexus.utils.channels import Receiver, Sender, channel
 
 NODE_ID = NodeId("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa")
 MODEL_ID = ModelId("test-org/test-model")

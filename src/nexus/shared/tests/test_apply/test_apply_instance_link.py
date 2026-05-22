@@ -1,16 +1,16 @@
-from exo.shared.apply import (
+from nexus.shared.apply import (
     apply_instance_deleted,
     apply_instance_link_created,
     apply_instance_link_deleted,
 )
-from exo.shared.types.events import (
+from nexus.shared.types.events import (
     InstanceDeleted,
     InstanceLinkCreated,
     InstanceLinkDeleted,
 )
-from exo.shared.types.instance_link import InstanceLink, InstanceLinkId
-from exo.shared.types.state import State
-from exo.shared.types.worker.instances import InstanceId
+from nexus.shared.types.instance_link import InstanceLink, InstanceLinkId
+from nexus.shared.types.state import State
+from nexus.shared.types.worker.instances import InstanceId
 
 
 def _link(

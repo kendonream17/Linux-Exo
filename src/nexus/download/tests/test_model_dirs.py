@@ -10,14 +10,14 @@ import aiofiles
 import aiofiles.os as aios
 import pytest
 
-from exo.download.download_utils import (
+from nexus.download.download_utils import (
     InsufficientDiskSpaceError,
     delete_model,
     is_read_only_model_dir,
     resolve_existing_model,
     select_download_dir,
 )
-from exo.shared.types.common import ModelId
+from nexus.shared.types.common import ModelId
 
 MODEL_ID = ModelId("test-org/test-model")
 NORMALIZED = MODEL_ID.normalize()
@@ -52,8 +52,8 @@ class TestResolveExistingModel:
         writable = tmp_path / "writable"
         writable.mkdir()
         with (
-            patch("exo.download.download_utils.EXO_MODELS_READ_ONLY_DIRS", ()),
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (writable,)),
+            patch("nexus.download.download_utils.NEXUS_MODELS_READ_ONLY_DIRS", ()),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (writable,)),
         ):
             assert resolve_existing_model(MODEL_ID) is None
 
@@ -61,8 +61,8 @@ class TestResolveExistingModel:
         writable = tmp_path / "writable"
         _create_complete_model(writable / NORMALIZED)
         with (
-            patch("exo.download.download_utils.EXO_MODELS_READ_ONLY_DIRS", ()),
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (writable,)),
+            patch("nexus.download.download_utils.NEXUS_MODELS_READ_ONLY_DIRS", ()),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (writable,)),
         ):
             assert resolve_existing_model(MODEL_ID) == writable / NORMALIZED
 
@@ -73,9 +73,9 @@ class TestResolveExistingModel:
         writable.mkdir()
         with (
             patch(
-                "exo.download.download_utils.EXO_MODELS_READ_ONLY_DIRS", (read_only,)
+                "nexus.download.download_utils.NEXUS_MODELS_READ_ONLY_DIRS", (read_only,)
             ),
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (writable,)),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (writable,)),
         ):
             assert resolve_existing_model(MODEL_ID) == read_only / NORMALIZED
 
@@ -86,9 +86,9 @@ class TestResolveExistingModel:
         _create_complete_model(writable / NORMALIZED)
         with (
             patch(
-                "exo.download.download_utils.EXO_MODELS_READ_ONLY_DIRS", (read_only,)
+                "nexus.download.download_utils.NEXUS_MODELS_READ_ONLY_DIRS", (read_only,)
             ),
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (writable,)),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (writable,)),
         ):
             result = resolve_existing_model(MODEL_ID)
             assert result == read_only / NORMALIZED
@@ -100,9 +100,9 @@ class TestResolveExistingModel:
         _create_complete_model(complete / NORMALIZED)
         with (
             patch(
-                "exo.download.download_utils.EXO_MODELS_READ_ONLY_DIRS", (incomplete,)
+                "nexus.download.download_utils.NEXUS_MODELS_READ_ONLY_DIRS", (incomplete,)
             ),
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (complete,)),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (complete,)),
         ):
             result = resolve_existing_model(MODEL_ID)
             assert result == complete / NORMALIZED
@@ -115,8 +115,8 @@ class TestResolveExistingModel:
         writable = tmp_path / "writable"
         writable.mkdir()
         with (
-            patch("exo.download.download_utils.EXO_MODELS_READ_ONLY_DIRS", (ro1, ro2)),
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (writable,)),
+            patch("nexus.download.download_utils.NEXUS_MODELS_READ_ONLY_DIRS", (ro1, ro2)),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (writable,)),
         ):
             assert resolve_existing_model(MODEL_ID) == ro2 / NORMALIZED
 
@@ -129,18 +129,18 @@ class TestResolveExistingModel:
 class TestIsReadOnlyModelDir:
     def test_path_under_read_only_dir(self, tmp_path: Path) -> None:
         ro = tmp_path / "readonly"
-        with patch("exo.download.download_utils.EXO_MODELS_READ_ONLY_DIRS", (ro,)):
+        with patch("nexus.download.download_utils.NEXUS_MODELS_READ_ONLY_DIRS", (ro,)):
             assert is_read_only_model_dir(ro / NORMALIZED) is True
 
     def test_path_under_writable_dir(self, tmp_path: Path) -> None:
         writable = tmp_path / "writable"
-        with patch("exo.download.download_utils.EXO_MODELS_READ_ONLY_DIRS", ()):
+        with patch("nexus.download.download_utils.NEXUS_MODELS_READ_ONLY_DIRS", ()):
             assert is_read_only_model_dir(writable / NORMALIZED) is False
 
     def test_path_not_under_any_read_only_dir(self, tmp_path: Path) -> None:
         ro = tmp_path / "readonly"
         other = tmp_path / "other"
-        with patch("exo.download.download_utils.EXO_MODELS_READ_ONLY_DIRS", (ro,)):
+        with patch("nexus.download.download_utils.NEXUS_MODELS_READ_ONLY_DIRS", (ro,)):
             assert is_read_only_model_dir(other / NORMALIZED) is False
 
 
@@ -156,7 +156,7 @@ class TestSelectDownloadDir:
         dir1.mkdir()
         dir2.mkdir()
         # Both exist on same filesystem so both have space; first wins
-        with patch("exo.download.download_utils.EXO_MODELS_DIRS", (dir1, dir2)):
+        with patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (dir1, dir2)):
             assert select_download_dir(1) == dir1
 
     def test_skips_dir_without_enough_space(self, tmp_path: Path) -> None:
@@ -174,7 +174,7 @@ class TestSelectDownloadDir:
             return real_disk_usage(path)
 
         with (
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (dir1, dir2)),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (dir1, dir2)),
             patch("shutil.disk_usage", side_effect=mock_disk_usage),
         ):
             assert select_download_dir(1024) == dir2
@@ -190,7 +190,7 @@ class TestSelectDownloadDir:
             return shutil._ntuple_diskusage(real.total, real.total, 0)  # pyright: ignore[reportPrivateUsage]
 
         with (
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (dir1,)),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (dir1,)),
             patch("shutil.disk_usage", side_effect=mock_disk_usage),
             pytest.raises(InsufficientDiskSpaceError),
         ):
@@ -199,7 +199,7 @@ class TestSelectDownloadDir:
     def test_skips_nonexistent_dir(self, tmp_path: Path) -> None:
         nonexistent = tmp_path / "does-not-exist"
         with (
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (nonexistent,)),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (nonexistent,)),
             pytest.raises(InsufficientDiskSpaceError),
         ):
             select_download_dir(1)
@@ -218,7 +218,7 @@ class TestSelectDownloadDir:
             return real_disk_usage(path)
 
         with (
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (dir1, dir2)),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (dir1, dir2)),
             patch("shutil.disk_usage", side_effect=mock_disk_usage),
         ):
             assert select_download_dir(1) == dir2
@@ -240,10 +240,10 @@ class TestDeleteModel:
         await aios.makedirs(default, exist_ok=True)
         with (
             patch(
-                "exo.download.download_utils.EXO_MODELS_DIRS",
+                "nexus.download.download_utils.NEXUS_MODELS_DIRS",
                 (writable1, writable2, default),
             ),
-            patch("exo.download.download_utils.EXO_DEFAULT_MODELS_DIR", default),
+            patch("nexus.download.download_utils.NEXUS_DEFAULT_MODELS_DIR", default),
         ):
             yield writable1, writable2, default
 

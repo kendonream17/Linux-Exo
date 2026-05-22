@@ -34,7 +34,7 @@ final class LocalNetworkChecker: ObservableObject {
         }
     }
 
-    private static let logger = Logger(subsystem: "io.exo.EXO", category: "LocalNetworkChecker")
+    private static let logger = Logger(subsystem: "com.zaydeindustries.nexus.Nexus", category: "LocalNetworkChecker")
     private static let hasCompletedInitialCheckKey = "LocalNetworkChecker.hasCompletedInitialCheck"
 
     @Published private(set) var status: Status = .unknown

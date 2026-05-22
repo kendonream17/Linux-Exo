@@ -128,15 +128,15 @@
   {
     "id": "TASK_0007",
     "title": "Delete macOS app directory",
-    "goal": "Remove app/EXO after confirming no reusable Linux logic",
+    "goal": "Remove app/Nexus after confirming no reusable Linux logic",
     "severity": "BLOCKER",
     "difficulty": "easy",
     "recommended_model": "7B",
     "files_to_read": [
-      "app/EXO"
+      "app/Nexus"
     ],
     "files_to_modify": [
-      "app/EXO"
+      "app/Nexus"
     ],
     "depends_on": [
       "TASK_0006"
@@ -249,12 +249,12 @@
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "src/exo/utils/info_gatherer/macmon.py",
-      "src/exo/utils/info_gatherer/info_gatherer.py"
+      "src/nexus/utils/info_gatherer/macmon.py",
+      "src/nexus/utils/info_gatherer/info_gatherer.py"
     ],
     "files_to_modify": [
-      "src/exo/utils/info_gatherer/macmon.py",
-      "src/exo/utils/info_gatherer/info_gatherer.py"
+      "src/nexus/utils/info_gatherer/macmon.py",
+      "src/nexus/utils/info_gatherer/info_gatherer.py"
     ],
     "depends_on": [
       "TASK_0011"
@@ -273,12 +273,12 @@
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "src/exo/shared/types/thunderbolt.py",
-      "src/exo/utils/info_gatherer/info_gatherer.py"
+      "src/nexus/shared/types/thunderbolt.py",
+      "src/nexus/utils/info_gatherer/info_gatherer.py"
     ],
     "files_to_modify": [
-      "src/exo/shared/types/thunderbolt.py",
-      "src/exo/utils/info_gatherer/info_gatherer.py"
+      "src/nexus/shared/types/thunderbolt.py",
+      "src/nexus/utils/info_gatherer/info_gatherer.py"
     ],
     "depends_on": [
       "TASK_0012"
@@ -297,12 +297,12 @@
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "src/exo/utils/info_gatherer/info_gatherer.py",
-      "src/exo/shared/types/profiling.py"
+      "src/nexus/utils/info_gatherer/info_gatherer.py",
+      "src/nexus/shared/types/profiling.py"
     ],
     "files_to_modify": [
-      "src/exo/utils/info_gatherer/info_gatherer.py",
-      "src/exo/shared/types/profiling.py"
+      "src/nexus/utils/info_gatherer/info_gatherer.py",
+      "src/nexus/shared/types/profiling.py"
     ],
     "depends_on": [
       "TASK_0013"
@@ -321,12 +321,12 @@
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "src/exo/utils/platform/macos_legacy.py",
-      "src/exo/shared/types/profiling.py"
+      "src/nexus/utils/platform/macos_legacy.py",
+      "src/nexus/shared/types/profiling.py"
     ],
     "files_to_modify": [
-      "src/exo/utils/platform/macos_legacy.py",
-      "src/exo/shared/types/profiling.py"
+      "src/nexus/utils/platform/macos_legacy.py",
+      "src/nexus/shared/types/profiling.py"
     ],
     "depends_on": [
       "TASK_0014"
@@ -345,10 +345,10 @@
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "src/exo/utils/info_gatherer/system_info.py"
+      "src/nexus/utils/info_gatherer/system_info.py"
     ],
     "files_to_modify": [
-      "src/exo/utils/info_gatherer/system_info.py"
+      "src/nexus/utils/info_gatherer/system_info.py"
     ],
     "depends_on": [
       "TASK_0015"
@@ -367,10 +367,10 @@
     "difficulty": "easy",
     "recommended_model": "7B",
     "files_to_read": [
-      "src/exo/worker/runner/bootstrap.py"
+      "src/nexus/worker/runner/bootstrap.py"
     ],
     "files_to_modify": [
-      "src/exo/worker/runner/bootstrap.py"
+      "src/nexus/worker/runner/bootstrap.py"
     ],
     "depends_on": [
       "TASK_0016"
@@ -433,12 +433,12 @@
     "difficulty": "hard",
     "recommended_model": "large",
     "files_to_read": [
-      "src/exo/utils/platform/linux.py",
-      "src/exo/utils/info_gatherer/info_gatherer.py"
+      "src/nexus/utils/platform/linux.py",
+      "src/nexus/utils/info_gatherer/info_gatherer.py"
     ],
     "files_to_modify": [
-      "src/exo/utils/platform/linux.py",
-      "src/exo/utils/info_gatherer/info_gatherer.py"
+      "src/nexus/utils/platform/linux.py",
+      "src/nexus/utils/info_gatherer/info_gatherer.py"
     ],
     "depends_on": [
       "TASK_0014",
@@ -453,15 +453,15 @@
   {
     "id": "TASK_0021",
     "title": "Audit MlxBuilder Linux import failure messages",
-    "goal": "Focused task for `src/exo/worker/engines/mlx/builder.py`",
+    "goal": "Focused task for `src/nexus/worker/engines/mlx/builder.py`",
     "severity": "MEDIUM",
     "difficulty": "easy",
     "recommended_model": "7B",
     "files_to_read": [
-      "src/exo/worker/engines/mlx/builder.py"
+      "src/nexus/worker/engines/mlx/builder.py"
     ],
     "files_to_modify": [
-      "src/exo/worker/engines/mlx/builder.py"
+      "src/nexus/worker/engines/mlx/builder.py"
     ],
     "depends_on": [],
     "acceptance_tests": [
@@ -478,10 +478,10 @@
     "difficulty": "hard",
     "recommended_model": "large",
     "files_to_read": [
-      "src/exo/worker/engines/mlx/utils_mlx.py"
+      "src/nexus/worker/engines/mlx/utils_mlx.py"
     ],
     "files_to_modify": [
-      "src/exo/worker/engines/mlx/utils_mlx.py"
+      "src/nexus/worker/engines/mlx/utils_mlx.py"
     ],
     "depends_on": [],
     "acceptance_tests": [
@@ -498,10 +498,10 @@
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "src/exo/master/tests/test_placement.py"
+      "src/nexus/master/tests/test_placement.py"
     ],
     "files_to_modify": [
-      "src/exo/master/tests/test_placement.py"
+      "src/nexus/master/tests/test_placement.py"
     ],
     "depends_on": [
       "TASK_0014"
@@ -520,10 +520,10 @@
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "src/exo/master/tests/test_placement_utils.py"
+      "src/nexus/master/tests/test_placement_utils.py"
     ],
     "files_to_modify": [
-      "src/exo/master/tests/test_placement_utils.py"
+      "src/nexus/master/tests/test_placement_utils.py"
     ],
     "depends_on": [
       "TASK_0023"
@@ -537,15 +537,15 @@
   {
     "id": "TASK_0025",
     "title": "Add Linux XDG constants tests",
-    "goal": "Focused task for `src/exo/shared/tests/test_xdg_paths.py`",
+    "goal": "Focused task for `src/nexus/shared/tests/test_xdg_paths.py`",
     "severity": "MEDIUM",
     "difficulty": "easy",
     "recommended_model": "7B",
     "files_to_read": [
-      "src/exo/shared/tests/test_xdg_paths.py"
+      "src/nexus/shared/tests/test_xdg_paths.py"
     ],
     "files_to_modify": [
-      "src/exo/shared/tests/test_xdg_paths.py"
+      "src/nexus/shared/tests/test_xdg_paths.py"
     ],
     "depends_on": [],
     "acceptance_tests": [
@@ -557,15 +557,15 @@
   {
     "id": "TASK_0026",
     "title": "Add worker capability tests for Linux CPU",
-    "goal": "Focused task for `src/exo/shared/tests/test_platform_capabilities.py`",
+    "goal": "Focused task for `src/nexus/shared/tests/test_platform_capabilities.py`",
     "severity": "MEDIUM",
     "difficulty": "easy",
     "recommended_model": "7B",
     "files_to_read": [
-      "src/exo/shared/tests/test_platform_capabilities.py"
+      "src/nexus/shared/tests/test_platform_capabilities.py"
     ],
     "files_to_modify": [
-      "src/exo/shared/tests/test_platform_capabilities.py"
+      "src/nexus/shared/tests/test_platform_capabilities.py"
     ],
     "depends_on": [],
     "acceptance_tests": [
@@ -616,16 +616,16 @@
   },
   {
     "id": "TASK_0029",
-    "title": "Create Debian packaging skeleton for exo-common",
-    "goal": "Create the smallest Debian packaging skeleton for `exo-common`; include only metadata/control structure, no service units.",
+    "title": "Create Debian packaging skeleton for nexus-common",
+    "goal": "Create the smallest Debian packaging skeleton for `nexus-common`; include only metadata/control structure, no service units.",
     "severity": "HIGH",
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "packaging/debian/exo-common"
+      "packaging/debian/nexus-common"
     ],
     "files_to_modify": [
-      "packaging/debian/exo-common"
+      "packaging/debian/nexus-common"
     ],
     "depends_on": [
       "TASK_0006"
@@ -638,16 +638,16 @@
   },
   {
     "id": "TASK_0030",
-    "title": "Create Debian packaging skeleton for exo-main",
-    "goal": "Create the smallest Debian packaging skeleton for `exo-main`, depending on the common package skeleton.",
+    "title": "Create Debian packaging skeleton for nexus-main",
+    "goal": "Create the smallest Debian packaging skeleton for `nexus-main`, depending on the common package skeleton.",
     "severity": "HIGH",
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "packaging/debian/exo-main"
+      "packaging/debian/nexus-main"
     ],
     "files_to_modify": [
-      "packaging/debian/exo-main"
+      "packaging/debian/nexus-main"
     ],
     "depends_on": [
       "TASK_0029"
@@ -660,16 +660,16 @@
   },
   {
     "id": "TASK_0031",
-    "title": "Create Debian packaging skeleton for exo-worker",
-    "goal": "Create the smallest Debian packaging skeleton for `exo-worker`, depending on the common package skeleton.",
+    "title": "Create Debian packaging skeleton for nexus-worker",
+    "goal": "Create the smallest Debian packaging skeleton for `nexus-worker`, depending on the common package skeleton.",
     "severity": "HIGH",
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "packaging/debian/exo-worker"
+      "packaging/debian/nexus-worker"
     ],
     "files_to_modify": [
-      "packaging/debian/exo-worker"
+      "packaging/debian/nexus-worker"
     ],
     "depends_on": [
       "TASK_0029"
@@ -682,16 +682,16 @@
   },
   {
     "id": "TASK_0032",
-    "title": "Add exo-main systemd unit",
-    "goal": "Add an `exo-main.service` systemd unit only after the exo-main packaging skeleton exists.",
+    "title": "Add nexus-main systemd unit",
+    "goal": "Add an `nexus-main.service` systemd unit only after the nexus-main packaging skeleton exists.",
     "severity": "HIGH",
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "packaging/debian/exo-main/lib/systemd/system/exo-main.service"
+      "packaging/debian/nexus-main/lib/systemd/system/nexus-main.service"
     ],
     "files_to_modify": [
-      "packaging/debian/exo-main/lib/systemd/system/exo-main.service"
+      "packaging/debian/nexus-main/lib/systemd/system/nexus-main.service"
     ],
     "depends_on": [
       "TASK_0030"
@@ -704,16 +704,16 @@
   },
   {
     "id": "TASK_0033",
-    "title": "Add exo-worker systemd unit",
-    "goal": "Add an `exo-worker.service` systemd unit only after the exo-worker packaging skeleton exists.",
+    "title": "Add nexus-worker systemd unit",
+    "goal": "Add an `nexus-worker.service` systemd unit only after the nexus-worker packaging skeleton exists.",
     "severity": "HIGH",
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "packaging/debian/exo-worker/lib/systemd/system/exo-worker.service"
+      "packaging/debian/nexus-worker/lib/systemd/system/nexus-worker.service"
     ],
     "files_to_modify": [
-      "packaging/debian/exo-worker/lib/systemd/system/exo-worker.service"
+      "packaging/debian/nexus-worker/lib/systemd/system/nexus-worker.service"
     ],
     "depends_on": [
       "TASK_0031"
@@ -727,7 +727,7 @@
   {
     "id": "TASK_0034",
     "title": "Add /etc/default env files",
-    "goal": "Add `/etc/default/exo-main` and `/etc/default/exo-worker` packaging files after both package skeletons exist.",
+    "goal": "Add `/etc/default/nexus-main` and `/etc/default/nexus-worker` packaging files after both package skeletons exist.",
     "severity": "MEDIUM",
     "difficulty": "medium",
     "recommended_model": "14B",
@@ -794,15 +794,15 @@
   {
     "id": "TASK_0037",
     "title": "Add CPU-only smoke test command",
-    "goal": "Focused task for `src/exo/tests/test_linux_smoke.py`",
+    "goal": "Focused task for `src/nexus/tests/test_linux_smoke.py`",
     "severity": "MEDIUM",
     "difficulty": "easy",
     "recommended_model": "7B",
     "files_to_read": [
-      "src/exo/tests/test_linux_smoke.py"
+      "src/nexus/tests/test_linux_smoke.py"
     ],
     "files_to_modify": [
-      "src/exo/tests/test_linux_smoke.py"
+      "src/nexus/tests/test_linux_smoke.py"
     ],
     "depends_on": [],
     "acceptance_tests": [
@@ -814,15 +814,15 @@
   {
     "id": "TASK_0038",
     "title": "Audit download GGUF handling and reject unsupported llama.cpp backend",
-    "goal": "Audit GGUF handling and document/reject unsupported llama.cpp execution without changing Exo backend selection.",
+    "goal": "Audit GGUF handling and document/reject unsupported llama.cpp execution without changing Nexus backend selection.",
     "severity": "MEDIUM",
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "src/exo/download/download_utils.py"
+      "src/nexus/download/download_utils.py"
     ],
     "files_to_modify": [
-      "src/exo/download/download_utils.py"
+      "src/nexus/download/download_utils.py"
     ],
     "depends_on": [],
     "acceptance_tests": [
@@ -980,15 +980,15 @@
   {
     "id": "TASK_0046",
     "title": "Audit routing ports for static service deployment",
-    "goal": "Focused task for `src/exo/routing/router.py`",
+    "goal": "Focused task for `src/nexus/routing/router.py`",
     "severity": "MEDIUM",
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "src/exo/routing/router.py"
+      "src/nexus/routing/router.py"
     ],
     "files_to_modify": [
-      "src/exo/routing/router.py"
+      "src/nexus/routing/router.py"
     ],
     "depends_on": [],
     "acceptance_tests": [
@@ -1000,15 +1000,15 @@
   {
     "id": "TASK_0047",
     "title": "Audit Rust libp2p Linux build dependencies",
-    "goal": "Focused task for `rust/exo_pyo3_bindings/Cargo.toml`",
+    "goal": "Focused task for `rust/nexus_pyo3_bindings/Cargo.toml`",
     "severity": "MEDIUM",
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "rust/exo_pyo3_bindings/Cargo.toml"
+      "rust/nexus_pyo3_bindings/Cargo.toml"
     ],
     "files_to_modify": [
-      "rust/exo_pyo3_bindings/Cargo.toml"
+      "rust/nexus_pyo3_bindings/Cargo.toml"
     ],
     "depends_on": [],
     "acceptance_tests": [
@@ -1020,15 +1020,15 @@
   {
     "id": "TASK_0048",
     "title": "Audit Rust pidfile behavior for systemd",
-    "goal": "Focused task for `rust/exo_pyo3_bindings/src/pidfile.rs`",
+    "goal": "Focused task for `rust/nexus_pyo3_bindings/src/pidfile.rs`",
     "severity": "MEDIUM",
     "difficulty": "medium",
     "recommended_model": "14B",
     "files_to_read": [
-      "rust/exo_pyo3_bindings/src/pidfile.rs"
+      "rust/nexus_pyo3_bindings/src/pidfile.rs"
     ],
     "files_to_modify": [
-      "rust/exo_pyo3_bindings/src/pidfile.rs"
+      "rust/nexus_pyo3_bindings/src/pidfile.rs"
     ],
     "depends_on": [],
     "acceptance_tests": [

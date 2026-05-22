@@ -9,8 +9,8 @@ from pathlib import Path
 import psutil
 from loguru import logger
 
-from exo.shared.constants import EXO_MODELS_DIRS, EXO_MODELS_READ_ONLY_DIRS
-from exo.shared.types.common import Host, ModelId
+from nexus.shared.constants import NEXUS_MODELS_DIRS, NEXUS_MODELS_READ_ONLY_DIRS
+from nexus.shared.types.common import Host, ModelId
 
 
 def llama_server_binary() -> str | None:
@@ -31,7 +31,7 @@ def llama_cpp_available() -> bool:
 
 def find_gguf_model(model_id: ModelId) -> Path | None:
     normalized = model_id.normalize()
-    for models_dir in (*EXO_MODELS_DIRS, *EXO_MODELS_READ_ONLY_DIRS):
+    for models_dir in (*NEXUS_MODELS_DIRS, *NEXUS_MODELS_READ_ONLY_DIRS):
         model_dir = models_dir / normalized
         if not model_dir.exists():
             continue
@@ -53,19 +53,19 @@ def first_lan_ipv4() -> str | None:
 
 
 def llama_rpc_bind_host() -> str:
-    return os.getenv("EXO_LLAMA_CPP_BIND_HOST", "0.0.0.0")
+    return os.getenv("NEXUS_LLAMA_CPP_BIND_HOST", "0.0.0.0")
 
 
 def llama_rpc_advertise_host() -> str | None:
-    return os.getenv("EXO_LLAMA_CPP_ADVERTISE_HOST") or first_lan_ipv4()
+    return os.getenv("NEXUS_LLAMA_CPP_ADVERTISE_HOST") or first_lan_ipv4()
 
 
 def llama_rpc_port() -> int:
-    return int(os.getenv("EXO_LLAMA_CPP_RPC_PORT", "50052"))
+    return int(os.getenv("NEXUS_LLAMA_CPP_RPC_PORT", "50052"))
 
 
 def llama_rpc_cache_enabled() -> bool:
-    return os.getenv("EXO_LLAMA_CPP_CACHE", "true").lower() == "true"
+    return os.getenv("NEXUS_LLAMA_CPP_CACHE", "true").lower() == "true"
 
 
 def split_extra_args(env_var: str) -> list[str]:
@@ -93,7 +93,7 @@ class LlamaCppRpcServerManager:
         if advertise_host is None:
             self.error = (
                 "Unable to determine a LAN address for llama.cpp RPC advertisement; "
-                "set EXO_LLAMA_CPP_ADVERTISE_HOST"
+                "set NEXUS_LLAMA_CPP_ADVERTISE_HOST"
             )
             return None
 
@@ -112,7 +112,7 @@ class LlamaCppRpcServerManager:
         ]
         if self.cache_enabled:
             cmd.append("-c")
-        cmd.extend(split_extra_args("EXO_LLAMA_CPP_RPC_EXTRA_ARGS"))
+        cmd.extend(split_extra_args("NEXUS_LLAMA_CPP_RPC_EXTRA_ARGS"))
 
         logger.info(f"Starting llama.cpp rpc-server: {' '.join(cmd)}")
         try:

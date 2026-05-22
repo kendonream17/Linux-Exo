@@ -28,7 +28,7 @@ final class ClusterStateService: ObservableObject {
     }
 
     /// `URLSession.shared` carries an on-disk `URLCache` that persists every
-    /// response body under `~/Library/Caches/exolabs.EXO/`. We poll `/state`
+    /// response body under `~/Library/Caches/com.zaydeindustries.Nexus/`. We poll `/state`
     /// at 2 Hz from `startPolling`, so leaving the shared cache attached
     /// dirties ~500–620 KB/sec of file-backed memory and trips macOS's
     /// per-process `disk writes` resource limit (microstackshot reports

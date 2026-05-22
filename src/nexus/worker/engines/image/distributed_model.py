@@ -6,23 +6,23 @@ import mlx.core as mx
 from mflux.models.common.config.config import Config
 from PIL import Image
 
-from exo.api.types import AdvancedImageParams
-from exo.download.download_utils import build_model_path
-from exo.shared.types.common import ModelId
-from exo.shared.types.worker.shards import (
+from nexus.api.types import AdvancedImageParams
+from nexus.download.download_utils import build_model_path
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.worker.shards import (
     CfgShardMetadata,
     PipelineShardMetadata,
     ShardMetadata,
 )
-from exo.worker.engines.image.config import ImageModelConfig
-from exo.worker.engines.image.models import (
+from nexus.worker.engines.image.config import ImageModelConfig
+from nexus.worker.engines.image.models import (
     create_adapter_for_model,
     get_config_for_model,
 )
-from exo.worker.engines.image.models.base import ModelAdapter
-from exo.worker.engines.image.pipeline import DiffusionRunner
-from exo.worker.engines.mlx.utils_mlx import mx_barrier
-from exo.worker.runner.bootstrap import logger
+from nexus.worker.engines.image.models.base import ModelAdapter
+from nexus.worker.engines.image.pipeline import DiffusionRunner
+from nexus.worker.engines.mlx.utils_mlx import mx_barrier
+from nexus.worker.runner.bootstrap import logger
 
 
 class DistributedImageModel:

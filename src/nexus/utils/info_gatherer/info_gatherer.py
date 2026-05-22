@@ -9,25 +9,25 @@ from anyio import fail_after, to_thread
 from loguru import logger
 from pydantic import ValidationError
 
-from exo.shared.constants import EXO_CONFIG_FILE, EXO_DEFAULT_MODELS_DIR
-from exo.shared.types.common import BackendName
-from exo.shared.types.memory import Memory
-from exo.shared.types.profiling import (
+from nexus.shared.constants import NEXUS_CONFIG_FILE, NEXUS_DEFAULT_MODELS_DIR
+from nexus.shared.types.common import BackendName
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.profiling import (
     DiskUsage,
     MemoryUsage,
     NetworkInterfaceInfo,
     NodeCapabilities,
 )
-from exo.utils.channels import Sender
-from exo.utils.llama_cpp import (
+from nexus.utils.channels import Sender
+from nexus.utils.llama_cpp import (
     LlamaCppRpcServerManager,
     llama_cpp_available,
     llama_rpc_server_binary,
     llama_server_binary,
 )
-from exo.utils.platform.linux import linux_nvidia_gpu_available
-from exo.utils.pydantic_ext import TaggedModel
-from exo.utils.task_group import TaskGroup
+from nexus.utils.platform.linux import linux_nvidia_gpu_available
+from nexus.utils.pydantic_ext import TaggedModel
+from nexus.utils.task_group import TaskGroup
 
 from .system_info import (
     get_friendly_name,
@@ -62,11 +62,11 @@ class NodeNetworkInterfaces(TaggedModel):
 
 
 class NodeConfig(TaggedModel):
-    """Node configuration from EXO_CONFIG_FILE, reloaded from the file only at startup. Other changes should come in through the API and propagate from there"""
+    """Node configuration from NEXUS_CONFIG_FILE, reloaded from the file only at startup. Other changes should come in through the API and propagate from there"""
 
     @classmethod
     async def gather(cls) -> Self | None:
-        cfg_file = anyio.Path(EXO_CONFIG_FILE)
+        cfg_file = anyio.Path(NEXUS_CONFIG_FILE)
         await cfg_file.parent.mkdir(parents=True, exist_ok=True)
         await cfg_file.touch(exist_ok=True)
         async with await cfg_file.open("rb") as f:
@@ -98,7 +98,7 @@ class NodeDiskUsage(TaggedModel):
     async def gather(cls) -> Self:
         return cls(
             disk_usage=await to_thread.run_sync(
-                DiskUsage.from_path, EXO_DEFAULT_MODELS_DIR
+                DiskUsage.from_path, NEXUS_DEFAULT_MODELS_DIR
             )
         )
 

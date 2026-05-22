@@ -5,18 +5,18 @@ from typing import Callable
 
 import pytest
 
-import exo.worker.engines.mlx.builder as mlx_builder
-import exo.worker.runner.llm_inference.batch_generator as mlx_batch_generator
-import exo.worker.runner.llm_inference.model_output_parsers as mlx_model_output_parsers
-from exo.shared.types.chunks import TokenChunk
-from exo.shared.types.events import (
+import nexus.worker.engines.mlx.builder as mlx_builder
+import nexus.worker.runner.llm_inference.batch_generator as mlx_batch_generator
+import nexus.worker.runner.llm_inference.model_output_parsers as mlx_model_output_parsers
+from nexus.shared.types.chunks import TokenChunk
+from nexus.shared.types.events import (
     ChunkGenerated,
     Event,
     RunnerStatusUpdated,
     TaskAcknowledged,
     TaskStatusUpdated,
 )
-from exo.shared.types.tasks import (
+from nexus.shared.types.tasks import (
     ConnectToGroup,
     LoadModel,
     Shutdown,
@@ -26,13 +26,13 @@ from exo.shared.types.tasks import (
     TaskStatus,
     TextGeneration,
 )
-from exo.shared.types.text_generation import (
+from nexus.shared.types.text_generation import (
     InputMessage,
     InputMessageContent,
     TextGenerationTaskParams,
 )
-from exo.shared.types.worker.runner_response import GenerationResponse
-from exo.shared.types.worker.runners import (
+from nexus.shared.types.worker.runner_response import GenerationResponse
+from nexus.shared.types.worker.runners import (
     RunnerConnected,
     RunnerConnecting,
     RunnerIdle,
@@ -44,9 +44,9 @@ from exo.shared.types.worker.runners import (
     RunnerShuttingDown,
     RunnerWarmingUp,
 )
-from exo.utils.channels import mp_channel
-from exo.worker.engines.mlx.builder import MlxBuilder
-from exo.worker.runner.runner import Runner
+from nexus.utils.channels import mp_channel
+from nexus.worker.engines.mlx.builder import MlxBuilder
+from nexus.worker.runner.runner import Runner
 
 from ...constants import (
     CHAT_COMPLETION_TASK_ID,
@@ -150,7 +150,7 @@ def patch_out_mlx(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(
         mlx_model_output_parsers, "detect_thinking_prompt_suffix", make_nothin(False)
     )
-    monkeypatch.setattr(mlx_batch_generator, "ExoBatchGenerator", FakeExoBatchGenerator)
+    monkeypatch.setattr(mlx_batch_generator, "NexusBatchGenerator", FakeNexusBatchGenerator)
 
     def _no_prefill_server(_self: Runner) -> int | None:
         return None
@@ -158,7 +158,7 @@ def patch_out_mlx(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(Runner, "_start_prefill_server", _no_prefill_server)
 
 
-class FakeExoBatchGenerator:
+class FakeNexusBatchGenerator:
     def __init__(self, *_args: object, **_kwargs: object) -> None:
         self._uid_counter = 0
         self._pending: dict[int, GenerationResponse] = {}

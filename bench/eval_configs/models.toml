@@ -1,4 +1,4 @@
-# Model evaluation configurations for exo_eval.
+# Model evaluation configurations for nexus_eval.
 #
 # Each [[model]] entry uses `patterns` — a list of substrings matched
 # against the model_id. First matching entry wins.

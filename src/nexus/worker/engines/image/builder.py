@@ -7,44 +7,44 @@ from typing import BinaryIO
 import mlx.core as mx
 from loguru import logger
 
-from exo.api.types import ImageEditsTaskParams, ImageGenerationTaskParams
-from exo.shared.constants import EXO_TRACING_ENABLED
-from exo.shared.tracing import clear_trace_buffer, get_trace_buffer
-from exo.shared.types.chunks import Chunk, ErrorChunk
-from exo.shared.types.events import (
+from nexus.api.types import ImageEditsTaskParams, ImageGenerationTaskParams
+from nexus.shared.constants import NEXUS_TRACING_ENABLED
+from nexus.shared.tracing import clear_trace_buffer, get_trace_buffer
+from nexus.shared.types.chunks import Chunk, ErrorChunk
+from nexus.shared.types.events import (
     Event,
     TraceEventData,
     TracesCollected,
 )
-from exo.shared.types.tasks import (
+from nexus.shared.types.tasks import (
     GenerationTask,
     ImageEdits,
     ImageGeneration,
     ImageTask,
     TaskId,
 )
-from exo.shared.types.worker.instances import BoundInstance
-from exo.shared.types.worker.runner_response import (
+from nexus.shared.types.worker.instances import BoundInstance
+from nexus.shared.types.worker.runner_response import (
     CancelledResponse,
     FinishedResponse,
     ModelLoadingResponse,
 )
-from exo.shared.types.worker.shards import (
+from nexus.shared.types.worker.shards import (
     CfgShardMetadata,
     PipelineShardMetadata,
     ShardMetadata,
 )
-from exo.utils.channels import MpReceiver, MpSender
-from exo.worker.disaggregated.server import PrefillRequest
-from exo.worker.engines.base import Builder, Engine
-from exo.worker.engines.image.distributed_model import (
+from nexus.utils.channels import MpReceiver, MpSender
+from nexus.worker.disaggregated.server import PrefillRequest
+from nexus.worker.engines.base import Builder, Engine
+from nexus.worker.engines.image.distributed_model import (
     DistributedImageModel,
 )
-from exo.worker.engines.image.generate import (
+from nexus.worker.engines.image.generate import (
     generate_image,
     warmup_image_generator,
 )
-from exo.worker.engines.mlx.utils_mlx import (
+from nexus.worker.engines.mlx.utils_mlx import (
     initialize_mlx,
 )
 
@@ -70,7 +70,7 @@ def _send_traces_if_enabled(
     task_id: TaskId,
     rank: int,
 ) -> None:
-    if not EXO_TRACING_ENABLED:
+    if not NEXUS_TRACING_ENABLED:
         return
 
     traces = get_trace_buffer()

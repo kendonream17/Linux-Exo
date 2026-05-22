@@ -6,8 +6,8 @@ from typing import Iterable
 import rustworkx as rx
 from pydantic import BaseModel, ConfigDict
 
-from exo.shared.types.common import NodeId
-from exo.shared.types.topology import (
+from nexus.shared.types.common import NodeId
+from nexus.shared.types.topology import (
     Connection,
     Cycle,
     RDMAConnection,

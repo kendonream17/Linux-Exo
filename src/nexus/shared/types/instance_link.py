@@ -1,6 +1,6 @@
-from exo.shared.types.common import Id
-from exo.shared.types.worker.instances import InstanceId
-from exo.utils.pydantic_ext import FrozenModel
+from nexus.shared.types.common import Id
+from nexus.shared.types.worker.instances import InstanceId
+from nexus.utils.pydantic_ext import FrozenModel
 
 
 class InstanceLinkId(Id):

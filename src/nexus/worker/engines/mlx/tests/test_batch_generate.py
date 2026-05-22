@@ -23,10 +23,10 @@ from mlx_lm.tokenizer_utils import TokenizerWrapper
 from transformers import AutoTokenizer
 
 # Import batch_generate to activate the right-padding BatchKVCache patch
-import exo.worker.engines.mlx.generator.batch_generate  # noqa: F401
-from exo.worker.engines.mlx.cache import encode_prompt, make_kv_cache
-from exo.worker.engines.mlx.generator.generate import prefill
-from exo.worker.engines.mlx.types import Model
+import nexus.worker.engines.mlx.generator.batch_generate  # noqa: F401
+from nexus.worker.engines.mlx.cache import encode_prompt, make_kv_cache
+from nexus.worker.engines.mlx.generator.generate import prefill
+from nexus.worker.engines.mlx.types import Model
 
 NUM_STEPS = 20
 

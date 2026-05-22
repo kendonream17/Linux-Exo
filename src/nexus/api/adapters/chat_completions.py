@@ -8,7 +8,7 @@ import time
 from collections.abc import AsyncGenerator
 from typing import Any
 
-from exo.api.types import (
+from nexus.api.types import (
     ChatCompletionChoice,
     ChatCompletionMessage,
     ChatCompletionMessageImageUrl,
@@ -24,15 +24,15 @@ from exo.api.types import (
     ToolCall,
     Usage,
 )
-from exo.download.download_utils import create_http_session
-from exo.shared.types.chunks import (
+from nexus.download.download_utils import create_http_session
+from nexus.shared.types.chunks import (
     ErrorChunk,
     PrefillProgressChunk,
     TokenChunk,
     ToolCallChunk,
 )
-from exo.shared.types.common import CommandId
-from exo.shared.types.text_generation import (
+from nexus.shared.types.common import CommandId
+from nexus.shared.types.text_generation import (
     Base64Image,
     InputMessage,
     InputMessageContent,
@@ -44,7 +44,7 @@ LINUX_DEFAULT_MAX_OUTPUT_TOKENS = 1024
 
 
 def default_linux_max_output_tokens() -> int:
-    raw = os.getenv("EXO_DEFAULT_MAX_OUTPUT_TOKENS")
+    raw = os.getenv("NEXUS_DEFAULT_MAX_OUTPUT_TOKENS")
     if raw is None:
         return LINUX_DEFAULT_MAX_OUTPUT_TOKENS
     try:
@@ -62,7 +62,7 @@ def extract_base64_from_data_url(data_url: str) -> Base64Image:
 
 
 async def fetch_image_url(url: str) -> Base64Image:
-    headers = {"User-Agent": "exo/1.0"}
+    headers = {"User-Agent": "nexus/1.0"}
     async with (
         create_http_session(timeout_profile="short") as session,
         session.get(url, headers=headers) as resp,

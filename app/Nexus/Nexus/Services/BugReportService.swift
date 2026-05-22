@@ -52,7 +52,7 @@ struct BugReportService {
 
         let stateData = try await fetch(url: baseURL.appendingPathComponent("state"))
 
-        // Extract cluster TB bridge status from exo state
+        // Extract cluster TB bridge status from nexus state
         let clusterTbBridgeStatus = extractClusterTbBridgeStatus(from: stateData)
 
         let reportJSON = makeReportJson(
@@ -97,7 +97,7 @@ struct BugReportService {
         }
 
         return BugReportOutcome(
-            success: true, message: "Bug Report sent. Thank you for helping to improve EXO 1.0.")
+            success: true, message: "Bug Report sent. Thank you for helping to improve Nexus 1.0.")
     }
 
     private static func dayPrefixString(_ date: Date) -> String {
@@ -122,7 +122,7 @@ struct BugReportService {
         -> [String: String]
     {
         guard
-            let endpointString = bundle.infoDictionary?["EXOBugReportPresignedUrlEndpoint"]
+            let endpointString = bundle.infoDictionary?["NEXUSBugReportPresignedUrlEndpoint"]
                 as? String
         else {
             throw BugReportError.invalidEndpoint
@@ -156,14 +156,14 @@ struct BugReportService {
 
     private func readAllLogs() -> [(path: String, data: Data)] {
         let dir = URL(fileURLWithPath: NSHomeDirectory())
-            .appendingPathComponent(".exo")
-            .appendingPathComponent("exo_log")
+            .appendingPathComponent(".nexus")
+            .appendingPathComponent("nexus_log")
         var results: [(path: String, data: Data)] = []
 
         let contents = (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []
         for name in contents {
             if let data = try? Data(contentsOf: dir.appendingPathComponent(name)) {
-                results.append(("exo_log/\(name)", data))
+                results.append(("nexus_log/\(name)", data))
             }
         }
 
@@ -172,7 +172,7 @@ struct BugReportService {
 
     private func readAllEventLogs() -> [(path: String, data: Data)] {
         let eventLogDir = URL(fileURLWithPath: NSHomeDirectory())
-            .appendingPathComponent(".exo")
+            .appendingPathComponent(".nexus")
             .appendingPathComponent("event_log")
         var results: [(path: String, data: Data)] = []
 
@@ -312,15 +312,15 @@ struct BugReportService {
         userDescription: String? = nil
     ) -> Data? {
         let system = readSystemMetadata()
-        let exo = readExoMetadata()
+        let nexus = readNexusMetadata()
         var payload: [String: Any] = [
             "timestamp": timestamp,
             "host": hostName,
             "ifconfig": ifconfig,
             "debug": debugInfo.toDictionary(),
             "system": system,
-            "exo_version": exo.version as Any,
-            "exo_commit": exo.commit as Any,
+            "nexus_version": nexus.version as Any,
+            "nexus_commit": nexus.commit as Any,
             "report_type": isManual ? "manual" : "automated",
         ]
         if let tbStatus = clusterTbBridgeStatus {
@@ -332,7 +332,7 @@ struct BugReportService {
         return try? JSONSerialization.data(withJSONObject: payload, options: [.prettyPrinted])
     }
 
-    /// Extracts cluster-wide Thunderbolt Bridge status from exo state JSON
+    /// Extracts cluster-wide Thunderbolt Bridge status from nexus state JSON
     private func extractClusterTbBridgeStatus(from stateData: Data?) -> [[String: Any]]? {
         guard let data = stateData,
             let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -434,14 +434,14 @@ struct BugReportService {
         ]
     }
 
-    private func readExoMetadata(bundle: Bundle = .main) -> (version: String?, commit: String?) {
+    private func readNexusMetadata(bundle: Bundle = .main) -> (version: String?, commit: String?) {
         let info = bundle.infoDictionary ?? [:]
-        let tag = info["EXOBuildTag"] as? String
+        let tag = info["NEXUSBuildTag"] as? String
         let short = info["CFBundleShortVersionString"] as? String
         let version = [tag, short]
             .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
             .first { !$0.isEmpty }
-        let commit = (info["EXOBuildCommit"] as? String)?
+        let commit = (info["NEXUSBuildCommit"] as? String)?
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let normalizedCommit = (commit?.isEmpty == true) ? nil : commit
         return (version: version, commit: normalizedCommit)

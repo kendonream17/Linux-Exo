@@ -7,9 +7,9 @@ import pytest
 from _pytest.logging import LogCaptureFixture
 from loguru import logger
 
-from exo.shared.models.model_cards import ModelCard, ModelId, ModelTask
-from exo.shared.types.memory import Memory
-from exo.shared.types.worker.shards import PipelineShardMetadata, ShardMetadata
+from nexus.shared.models.model_cards import ModelCard, ModelId, ModelTask
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.worker.shards import PipelineShardMetadata, ShardMetadata
 
 
 @pytest.fixture(scope="session")

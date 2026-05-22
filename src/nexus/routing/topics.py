@@ -1,14 +1,14 @@
 from dataclasses import dataclass
 from enum import Enum
 
-from exo.routing.connection_message import ConnectionMessage
-from exo.shared.election import ElectionMessage
-from exo.shared.types.commands import ForwarderCommand, ForwarderDownloadCommand
-from exo.shared.types.events import (
+from nexus.routing.connection_message import ConnectionMessage
+from nexus.shared.election import ElectionMessage
+from nexus.shared.types.commands import ForwarderCommand, ForwarderDownloadCommand
+from nexus.shared.types.events import (
     GlobalForwarderEvent,
     LocalForwarderEvent,
 )
-from exo.utils.pydantic_ext import FrozenModel
+from nexus.utils.pydantic_ext import FrozenModel
 
 
 class PublishPolicy(str, Enum):

@@ -10,15 +10,15 @@ from typing import Any, cast
 import mlx.core as mx
 import mlx.nn as nn
 
-from exo.shared.constants import EXO_DEFAULT_MODELS_DIR
-from exo.shared.models.model_cards import ModelCard, ModelTask
-from exo.shared.types.common import ModelId
-from exo.shared.types.memory import Memory
-from exo.shared.types.text_generation import InputMessage, TextGenerationTaskParams
-from exo.shared.types.worker.shards import PipelineShardMetadata, TensorShardMetadata
-from exo.worker.engines.mlx.generator.generate import mlx_generate
-from exo.worker.engines.mlx.types import Model
-from exo.worker.engines.mlx.utils_mlx import apply_chat_template, shard_and_load
+from nexus.shared.constants import NEXUS_DEFAULT_MODELS_DIR
+from nexus.shared.models.model_cards import ModelCard, ModelTask
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.text_generation import InputMessage, TextGenerationTaskParams
+from nexus.shared.types.worker.shards import PipelineShardMetadata, TensorShardMetadata
+from nexus.worker.engines.mlx.generator.generate import mlx_generate
+from nexus.worker.engines.mlx.types import Model
+from nexus.worker.engines.mlx.utils_mlx import apply_chat_template, shard_and_load
 
 
 class MockLayer(nn.Module):
@@ -52,7 +52,7 @@ def create_hostfile(world_size: int, base_port: int) -> tuple[str, list[str]]:
 # Use GPT OSS 20b to test as it is a model with a lot of strange behaviour
 
 DEFAULT_GPT_OSS_CONFIG = PipelineTestConfig(
-    model_path=EXO_DEFAULT_MODELS_DIR / "mlx-community--gpt-oss-20b-MXFP4-Q8",
+    model_path=NEXUS_DEFAULT_MODELS_DIR / "mlx-community--gpt-oss-20b-MXFP4-Q8",
     total_layers=24,
     base_port=29600,
     max_tokens=200,

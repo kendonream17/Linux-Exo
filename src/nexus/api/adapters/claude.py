@@ -5,9 +5,9 @@ import re
 from collections.abc import AsyncGenerator
 from typing import Any
 
-from exo.api.adapters.chat_completions import fetch_image_url
-from exo.api.types import FinishReason, Usage
-from exo.api.types.claude_api import (
+from nexus.api.adapters.chat_completions import fetch_image_url
+from nexus.api.types import FinishReason, Usage
+from nexus.api.types.claude_api import (
     ClaudeContentBlock,
     ClaudeContentBlockDeltaEvent,
     ClaudeContentBlockStartEvent,
@@ -31,15 +31,15 @@ from exo.api.types.claude_api import (
     ClaudeToolUseBlock,
     ClaudeUsage,
 )
-from exo.shared.logging import logger
-from exo.shared.types.chunks import (
+from nexus.shared.logging import logger
+from nexus.shared.types.chunks import (
     ErrorChunk,
     PrefillProgressChunk,
     TokenChunk,
     ToolCallChunk,
 )
-from exo.shared.types.common import CommandId
-from exo.shared.types.text_generation import (
+from nexus.shared.types.common import CommandId
+from nexus.shared.types.text_generation import (
     Base64Image,
     ChatTemplateValue,
     InputMessage,

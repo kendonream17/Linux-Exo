@@ -15,8 +15,8 @@ from pathlib import Path
 from typing import Any, Literal
 
 import httpx
-from exo_tools.client import ExoClient, ExoHttpError
-from exo_tools.harness import (
+from nexus_tools.client import NexusClient, NexusHttpError
+from nexus_tools.harness import (
     add_common_instance_args,
     capture_cluster_snapshot,
     instance_id_from_instance,
@@ -891,7 +891,7 @@ def _placement_sort_key(p: dict[str, Any]) -> tuple[int, int]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Multi-API tool-calling eval for exo",
+        description="Multi-API tool-calling eval for nexus",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""\
 Examples:
@@ -966,11 +966,11 @@ Examples:
     )
 
     log = sys.stderr if args.stdout else sys.stdout
-    exo = ExoClient(args.host, args.port, timeout_s=args.timeout)
-    _short_id, full_model_id = resolve_model_short_id(exo, args.model)
+    nexus = NexusClient(args.host, args.port, timeout_s=args.timeout)
+    _short_id, full_model_id = resolve_model_short_id(nexus, args.model)
 
     selected = settle_and_fetch_placements(
-        exo, full_model_id, args, settle_timeout=args.settle_timeout
+        nexus, full_model_id, args, settle_timeout=args.settle_timeout
     )
     if not selected:
         print("No valid placements matched your filters.", file=sys.stderr)
@@ -985,7 +985,7 @@ Examples:
 
     print("Planning phase: checking downloads...", file=log)
     run_planning_phase(
-        exo,
+        nexus,
         full_model_id,
         preview,
         args.danger_delete_downloads,
@@ -1011,17 +1011,17 @@ Examples:
     )
     print("=" * 72, file=log)
 
-    exo.request_json("POST", "/instance", body={"instance": instance})
+    nexus.request_json("POST", "/instance", body={"instance": instance})
     try:
-        wait_for_instance_ready(exo, instance_id)
+        wait_for_instance_ready(nexus, instance_id)
     except (RuntimeError, TimeoutError) as e:
         print(f"Failed to initialize placement: {e}", file=sys.stderr)
-        with contextlib.suppress(ExoHttpError):
-            exo.request_json("DELETE", f"/instance/{instance_id}")
+        with contextlib.suppress(NexusHttpError):
+            nexus.request_json("DELETE", f"/instance/{instance_id}")
         sys.exit(1)
 
     time.sleep(1)
-    cluster_snapshot = capture_cluster_snapshot(exo)
+    cluster_snapshot = capture_cluster_snapshot(nexus)
     all_results: list[ScenarioResult] = []
 
     tasks: list[tuple[int, Scenario, ApiName]] = [
@@ -1092,11 +1092,11 @@ Examples:
                         log.flush()
     finally:
         try:
-            exo.request_json("DELETE", f"/instance/{instance_id}")
-        except ExoHttpError as e:
+            nexus.request_json("DELETE", f"/instance/{instance_id}")
+        except NexusHttpError as e:
             if e.status != 404:
                 raise
-        wait_for_instance_gone(exo, instance_id)
+        wait_for_instance_gone(nexus, instance_id)
 
     # --- Summary ---
     print(f"\n{'=' * 72}", file=log)

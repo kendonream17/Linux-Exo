@@ -1,4 +1,4 @@
-from exo.worker.engines.image.config import (
+from nexus.worker.engines.image.config import (
     BlockType,
     ImageModelConfig,
     TransformerBlockConfig,

@@ -6,7 +6,7 @@ import os.log
 /// is named "Thunderbolt Bridge", instead we find bridges containing Thunderbolt interfaces.
 enum ThunderboltBridgeDetector {
     private static let logger = Logger(
-        subsystem: "io.exo.EXO", category: "ThunderboltBridgeDetector")
+        subsystem: "com.zaydeindustries.nexus.Nexus", category: "ThunderboltBridgeDetector")
 
     struct CommandResult {
         let exitCode: Int32

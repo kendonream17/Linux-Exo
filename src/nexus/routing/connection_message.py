@@ -1,7 +1,7 @@
-from exo_pyo3_bindings import PyFromSwarm
+from nexus_pyo3_bindings import PyFromSwarm
 
-from exo.shared.types.common import NodeId
-from exo.utils.pydantic_ext import FrozenModel
+from nexus.shared.types.common import NodeId
+from nexus.utils.pydantic_ext import FrozenModel
 
 """Serialisable types for Connection Updates/Messages"""
 

@@ -11,14 +11,14 @@ from mflux.models.qwen.model.qwen_text_encoder.qwen_prompt_encoder import (
 from mflux.models.qwen.model.qwen_transformer.qwen_transformer import QwenTransformer
 from mflux.models.qwen.variants.txt2img.qwen_image import QwenImage
 
-from exo.worker.engines.image.config import ImageModelConfig
-from exo.worker.engines.image.models.base import (
+from nexus.worker.engines.image.config import ImageModelConfig
+from nexus.worker.engines.image.models.base import (
     ModelAdapter,
     PromptData,
     RotaryEmbeddings,
 )
-from exo.worker.engines.image.models.qwen.wrappers import QwenJointBlockWrapper
-from exo.worker.engines.image.pipeline.block_wrapper import (
+from nexus.worker.engines.image.models.qwen.wrappers import QwenJointBlockWrapper
+from nexus.worker.engines.image.pipeline.block_wrapper import (
     JointBlockWrapper,
     SingleBlockWrapper,
 )

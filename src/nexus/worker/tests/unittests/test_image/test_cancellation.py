@@ -10,8 +10,8 @@ from unittest.mock import MagicMock
 
 import mlx.core as mx
 
-from exo.shared.types.tasks import CANCEL_ALL_TASKS, TaskId
-from exo.worker.engines.image.pipeline.runner import DiffusionRunner
+from nexus.shared.types.tasks import CANCEL_ALL_TASKS, TaskId
+from nexus.worker.engines.image.pipeline.runner import DiffusionRunner
 
 # ---------------------------------------------------------------------------
 # Helpers

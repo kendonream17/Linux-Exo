@@ -4,7 +4,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
-from exo.api.main import API
+from nexus.api.main import API
 
 
 def test_http_exception_handler_formats_openai_style() -> None:

@@ -12,8 +12,8 @@ from mflux.models.flux.model.flux_transformer.single_transformer_block import (
 )
 from pydantic import BaseModel, ConfigDict
 
-from exo.worker.engines.image.models.base import RotaryEmbeddings
-from exo.worker.engines.image.pipeline.block_wrapper import (
+from nexus.worker.engines.image.models.base import RotaryEmbeddings
+from nexus.worker.engines.image.pipeline.block_wrapper import (
     JointBlockWrapper,
     SingleBlockWrapper,
 )

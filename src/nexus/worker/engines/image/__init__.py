@@ -1,11 +1,11 @@
-from exo.worker.engines.image.builder import (
+from nexus.worker.engines.image.builder import (
     ImageEngine,
     MfluxBuilder,
 )
-from exo.worker.engines.image.distributed_model import (
+from nexus.worker.engines.image.distributed_model import (
     DistributedImageModel,
 )
-from exo.worker.engines.image.generate import generate_image, warmup_image_generator
+from nexus.worker.engines.image.generate import generate_image, warmup_image_generator
 
 __all__ = [
     "MfluxBuilder",

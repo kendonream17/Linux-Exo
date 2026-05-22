@@ -8,7 +8,7 @@ final class SettingsWindowController: ObservableObject {
     private var window: NSWindow?
 
     func open(
-        controller: ExoProcessController,
+        controller: NexusProcessController,
         updater: SparkleUpdater,
         networkStatusService: NetworkStatusService,
         thunderboltBridgeService: ThunderboltBridgeService,
@@ -35,7 +35,7 @@ final class SettingsWindowController: ObservableObject {
             backing: .buffered,
             defer: false
         )
-        newWindow.title = "EXO Settings"
+        newWindow.title = "Nexus Settings"
         newWindow.contentView = hostingView
         newWindow.center()
         newWindow.isReleasedWhenClosed = false

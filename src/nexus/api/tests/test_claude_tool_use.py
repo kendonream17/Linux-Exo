@@ -4,14 +4,14 @@ import json
 from collections.abc import AsyncGenerator
 from typing import Any, cast
 
-from exo.api.adapters.claude import (
+from nexus.api.adapters.claude import (
     ClaudeMessagesResponse,
     collect_claude_response,
     generate_claude_stream,
 )
-from exo.api.types import ToolCallItem
-from exo.shared.types.chunks import ErrorChunk, TokenChunk, ToolCallChunk
-from exo.shared.types.common import CommandId, ModelId
+from nexus.api.types import ToolCallItem
+from nexus.shared.types.chunks import ErrorChunk, TokenChunk, ToolCallChunk
+from nexus.shared.types.common import CommandId, ModelId
 
 
 async def _chunks_to_stream(

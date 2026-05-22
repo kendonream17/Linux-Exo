@@ -1,7 +1,7 @@
 from collections.abc import Generator
 from typing import Any, Literal
 
-from exo.api.types import (
+from nexus.api.types import (
     FinishReason,
     GenerationStats,
     ImageGenerationStats,
@@ -9,7 +9,7 @@ from exo.api.types import (
     TopLogprobItem,
     Usage,
 )
-from exo.utils.pydantic_ext import TaggedModel
+from nexus.utils.pydantic_ext import TaggedModel
 
 
 class BaseRunnerResponse(TaggedModel):

@@ -10,7 +10,7 @@ from __future__ import annotations
 import time
 
 import pytest
-from exo_tools.harness import is_model_downloaded, place_instance
+from nexus_tools.harness import is_model_downloaded, place_instance
 
 from .framework import DEFAULT_MODEL, InstanceSpec
 
@@ -41,7 +41,7 @@ def test_chat_multiple_turns(session):
 @pytest.mark.cluster(count=1)
 @pytest.mark.instance(DEFAULT_MODEL)
 def test_delete_instance(session):
-    from exo_tools.harness import wait_for_instance_gone
+    from nexus_tools.harness import wait_for_instance_gone
 
     session.client.request_json("DELETE", f"/instance/{session.instance_id}")
     wait_for_instance_gone(session.client, session.instance_id, timeout=30.0)

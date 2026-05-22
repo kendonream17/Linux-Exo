@@ -1,9 +1,9 @@
 /**
- * AppStore - Central state management for the EXO dashboard
+ * AppStore - Central state management for the Nexus dashboard
  *
  * Manages:
  * - Chat state (whether a conversation has started)
- * - Topology data from the EXO server
+ * - Topology data from the Nexus server
  * - UI state for the topology/chat transition
  */
 
@@ -311,9 +311,9 @@ export interface Conversation {
   enableThinking: boolean | null;
 }
 
-const STORAGE_KEY = "exo-conversations";
-const IMAGE_PARAMS_STORAGE_KEY = "exo-image-generation-params";
-const GENERATION_SETTINGS_STORAGE_KEY = "exo-generation-settings";
+const STORAGE_KEY = "nexus-conversations";
+const IMAGE_PARAMS_STORAGE_KEY = "nexus-image-generation-params";
+const GENERATION_SETTINGS_STORAGE_KEY = "nexus-generation-settings";
 
 export interface GenerationSettings {
   maxTokens: number;
@@ -679,7 +679,7 @@ class AppStore {
 
   private loadDebugModeFromStorage() {
     try {
-      const stored = localStorage.getItem("exo-debug-mode");
+      const stored = localStorage.getItem("nexus-debug-mode");
       if (stored !== null) {
         this.debugMode = stored === "true";
       }
@@ -690,7 +690,7 @@ class AppStore {
 
   private saveDebugModeToStorage() {
     try {
-      localStorage.setItem("exo-debug-mode", this.debugMode ? "true" : "false");
+      localStorage.setItem("nexus-debug-mode", this.debugMode ? "true" : "false");
     } catch (error) {
       console.error("Failed to save debug mode:", error);
     }
@@ -698,7 +698,7 @@ class AppStore {
 
   private loadTopologyOnlyModeFromStorage() {
     try {
-      const stored = localStorage.getItem("exo-topology-only-mode");
+      const stored = localStorage.getItem("nexus-topology-only-mode");
       if (stored !== null) {
         this.topologyOnlyMode = stored === "true";
       }
@@ -710,7 +710,7 @@ class AppStore {
   private saveTopologyOnlyModeToStorage() {
     try {
       localStorage.setItem(
-        "exo-topology-only-mode",
+        "nexus-topology-only-mode",
         this.topologyOnlyMode ? "true" : "false",
       );
     } catch (error) {
@@ -720,7 +720,7 @@ class AppStore {
 
   private loadChatSidebarVisibleFromStorage() {
     try {
-      const stored = localStorage.getItem("exo-chat-sidebar-visible");
+      const stored = localStorage.getItem("nexus-chat-sidebar-visible");
       if (stored !== null) {
         this.chatSidebarVisible = stored === "true";
       }
@@ -732,7 +732,7 @@ class AppStore {
   private saveChatSidebarVisibleToStorage() {
     try {
       localStorage.setItem(
-        "exo-chat-sidebar-visible",
+        "nexus-chat-sidebar-visible",
         this.chatSidebarVisible ? "true" : "false",
       );
     } catch (error) {

@@ -3,7 +3,7 @@ import math
 from dataclasses import dataclass
 from typing import Any, Callable
 
-from exo.api.types import ToolCallItem
+from nexus.api.types import ToolCallItem
 
 
 @dataclass

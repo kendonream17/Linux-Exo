@@ -11,12 +11,12 @@ from typing import Any, cast
 import pydantic
 import pytest
 
-from exo.api.adapters.responses import (
+from nexus.api.adapters.responses import (
     collect_responses_response,
     generate_responses_stream,
 )
-from exo.api.types import CompletionTokensDetails, PromptTokensDetails, Usage
-from exo.api.types.openai_responses import (
+from nexus.api.types import CompletionTokensDetails, PromptTokensDetails, Usage
+from nexus.api.types.openai_responses import (
     InputTokensDetails,
     OutputTokensDetails,
     ResponseInputMessage,
@@ -24,8 +24,8 @@ from exo.api.types.openai_responses import (
     ResponsesResponse,
     ResponseUsage,
 )
-from exo.shared.types.chunks import TokenChunk
-from exo.shared.types.common import CommandId, ModelId
+from nexus.shared.types.chunks import TokenChunk
+from nexus.shared.types.common import CommandId, ModelId
 
 _TEST_MODEL = ModelId("test-model")
 

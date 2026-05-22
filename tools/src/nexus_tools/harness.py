@@ -1,5 +1,5 @@
 # type: ignore
-"""Instance lifecycle helpers for exo clusters.
+"""Instance lifecycle helpers for nexus clusters.
 
 Provides utilities for placing instances, waiting for readiness,
 managing downloads, filtering placements, and common CLI arguments.
@@ -16,7 +16,7 @@ from typing import Any
 
 from loguru import logger
 
-from .client import ExoClient, ExoHttpError
+from .client import NexusClient, NexusHttpError
 
 
 class Sharding(str, Enum):
@@ -81,7 +81,7 @@ def get_runner_failed_message(runner: dict[str, Any]) -> str | None:
 
 
 def wait_for_instance_ready(
-    client: ExoClient, instance_id: str, timeout: float = 24000.0
+    client: NexusClient, instance_id: str, timeout: float = 24000.0
 ) -> None:
     start_time = time.time()
     instance_existed = False
@@ -125,14 +125,14 @@ def wait_for_instance_ready(
 
 
 def wait_for_instance_gone(
-    client: ExoClient, instance_id: str, timeout: float = 3.0
+    client: NexusClient, instance_id: str, timeout: float = 3.0
 ) -> None:
     start_time = time.time()
     while time.time() - start_time < timeout:
         try:
             client.request_json("GET", f"/instance/{instance_id}")
             time.sleep(0.4)
-        except ExoHttpError as e:
+        except NexusHttpError as e:
             if e.status == 404:
                 return
             raise
@@ -140,7 +140,7 @@ def wait_for_instance_gone(
     raise TimeoutError(f"Instance {instance_id} did not get deleted within {timeout=}")
 
 
-def capture_cluster_snapshot(client: ExoClient) -> dict[str, Any]:
+def capture_cluster_snapshot(client: NexusClient) -> dict[str, Any]:
     snapshot: dict[str, Any] = {}
     identities = client.get_node_identities()
     if identities:
@@ -158,7 +158,7 @@ def capture_cluster_snapshot(client: ExoClient) -> dict[str, Any]:
 
 
 def resolve_model_short_id(
-    client: ExoClient, model_arg: str, *, force_download: bool = False
+    client: NexusClient, model_arg: str, *, force_download: bool = False
 ) -> tuple[str, str]:
     models = client.request_json("GET", "/models") or {}
     data = models.get("data") or []
@@ -203,7 +203,7 @@ def sharding_filter(sharding: str, wanted: str) -> bool:
 
 
 def fetch_and_filter_placements(
-    client: ExoClient,
+    client: NexusClient,
     full_model_id: str,
     args: argparse.Namespace,
     node_id: str | None = None,
@@ -267,7 +267,7 @@ def fetch_and_filter_placements(
 
 
 def settle_and_fetch_placements(
-    client: ExoClient,
+    client: NexusClient,
     full_model_id: str,
     args: argparse.Namespace,
     settle_timeout: float = 0,
@@ -294,7 +294,7 @@ def settle_and_fetch_placements(
 
 
 def run_planning_phase(
-    client: ExoClient,
+    client: NexusClient,
     full_model_id: str,
     preview: dict[str, Any],
     danger_delete: bool,
@@ -458,7 +458,7 @@ def run_planning_phase(
         time.sleep(10)
 
 
-def find_existing_instance(client: ExoClient, model_id: str) -> str | None:
+def find_existing_instance(client: NexusClient, model_id: str) -> str | None:
     """Find an existing running instance for the given model."""
     try:
         state = client.request_json("GET", "/state")
@@ -475,15 +475,15 @@ def find_existing_instance(client: ExoClient, model_id: str) -> str | None:
 
 
 def add_common_instance_args(ap: argparse.ArgumentParser) -> None:
-    ap.add_argument("--host", default=os.environ.get("EXO_HOST", "localhost"))
+    ap.add_argument("--host", default=os.environ.get("NEXUS_HOST", "localhost"))
     ap.add_argument(
-        "--port", type=int, default=int(os.environ.get("EXO_PORT", "52415"))
+        "--port", type=int, default=int(os.environ.get("NEXUS_PORT", "52415"))
     )
     ap.add_argument("--model", required=True, help="Model short id or huggingface id")
     ap.add_argument(
         "--force-download",
         action="store_true",
-        help="If model not in /models, add it from HuggingFace via exo and download.",
+        help="If model not in /models, add it from HuggingFace via nexus and download.",
     )
     ap.add_argument(
         "--max-nodes",
@@ -539,7 +539,7 @@ def add_common_instance_args(ap: argparse.ArgumentParser) -> None:
 # ---------------------------------------------------------------------------
 
 
-def get_instance_ids(client: ExoClient) -> set[str]:
+def get_instance_ids(client: NexusClient) -> set[str]:
     """Return the set of current instance IDs from cluster state."""
     state = client.request_json("GET", "/state") or {}
     result: set[str] = set()
@@ -550,7 +550,7 @@ def get_instance_ids(client: ExoClient) -> set[str]:
 
 
 def wait_for_cluster_ready(
-    client: ExoClient, expected_nodes: int = 1, timeout: float = 120.0
+    client: NexusClient, expected_nodes: int = 1, timeout: float = 120.0
 ) -> None:
     """Wait until the cluster has all expected nodes visible and reporting memory.
 
@@ -573,7 +573,7 @@ def wait_for_cluster_ready(
 
 
 def place_instance(
-    client: ExoClient,
+    client: NexusClient,
     model_id: str,
     *,
     sharding: Sharding = Sharding.PIPELINE,
@@ -627,7 +627,7 @@ def place_instance(
     return instance_id
 
 
-def cleanup_all_instances(client: ExoClient) -> None:
+def cleanup_all_instances(client: NexusClient) -> None:
     """Remove all running instances from the cluster."""
     state = client.request_json("GET", "/state") or {}
     for instance in state.get("instances", {}).values():
@@ -637,7 +637,7 @@ def cleanup_all_instances(client: ExoClient) -> None:
             wait_for_instance_gone(client, iid, timeout=30.0)
 
 
-def is_model_downloaded(client: ExoClient, model_id: str) -> bool:
+def is_model_downloaded(client: NexusClient, model_id: str) -> bool:
     response = client.request_json("GET", "/models", params={"status": "downloaded"})
     data = (response or {}).get("data", [])
     return all(model.get("id") == model_id for model in data)

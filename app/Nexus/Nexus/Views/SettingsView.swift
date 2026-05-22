@@ -4,7 +4,7 @@ import SwiftUI
 /// Native macOS Settings window following Apple HIG.
 /// Organized into General, Model, Advanced, and About sections.
 struct SettingsView: View {
-    @EnvironmentObject private var controller: ExoProcessController
+    @EnvironmentObject private var controller: NexusProcessController
     @EnvironmentObject private var updater: SparkleUpdater
     @EnvironmentObject private var networkStatusService: NetworkStatusService
     @EnvironmentObject private var thunderboltBridgeService: ThunderboltBridgeService
@@ -207,7 +207,7 @@ struct SettingsView: View {
                     showUninstallConfirmationAlert()
                 } label: {
                     HStack {
-                        Text("Uninstall EXO")
+                        Text("Uninstall Nexus")
                         Spacer()
                         Image(systemName: "trash")
                             .imageScale(.small)
@@ -229,13 +229,13 @@ struct SettingsView: View {
                     TextField(
                         "",
                         text: $pendingDefaultModelsDir,
-                        prompt: Text("~/.exo/models")
+                        prompt: Text("~/.nexus/models")
                     )
                     .textFieldStyle(.roundedBorder)
                     .font(.system(.body, design: .monospaced))
                     .frame(width: 260)
                 }
-                Text("Sets EXO_DEFAULT_MODELS_DIR. Where models are downloaded.")
+                Text("Sets NEXUS_DEFAULT_MODELS_DIR. Where models are downloaded.")
                     .font(.caption)
                     .foregroundColor(.secondary)
 
@@ -249,7 +249,7 @@ struct SettingsView: View {
                     .font(.system(.body, design: .monospaced))
                     .frame(width: 260)
                 }
-                Text("Sets EXO_MODELS_DIRS. Extra writable model directories.")
+                Text("Sets NEXUS_MODELS_DIRS. Extra writable model directories.")
                     .font(.caption)
                     .foregroundColor(.secondary)
 
@@ -263,7 +263,7 @@ struct SettingsView: View {
                     .font(.system(.body, design: .monospaced))
                     .frame(width: 260)
                 }
-                Text("Sets EXO_MODELS_READ_ONLY_DIRS. Never written to.")
+                Text("Sets NEXUS_MODELS_READ_ONLY_DIRS. Never written to.")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -504,21 +504,21 @@ struct SettingsView: View {
 
     private func showUninstallConfirmationAlert() {
         let alert = NSAlert()
-        alert.messageText = "Uninstall EXO"
+        alert.messageText = "Uninstall Nexus"
         alert.informativeText = """
-            This will remove EXO and all its components:
+            This will remove Nexus and all its components:
 
             • Network configuration daemon
             • Launch at login registration
-            • EXO network location
-            • EXO data directory (~/.exo)
+            • Nexus network location
+            • Nexus data directory (~/.nexus)
 
             The app will be moved to Trash.
             """
         alert.alertStyle = .warning
 
         let checkbox = NSButton(
-            checkboxWithTitle: "Keep downloaded models (~/.exo/models)",
+            checkboxWithTitle: "Keep downloaded models (~/.nexus/models)",
             target: nil, action: nil)
         checkbox.state = .off
         checkbox.sizeToFit()
@@ -547,7 +547,7 @@ struct SettingsView: View {
         DispatchQueue.global(qos: .utility).async {
             do {
                 try NetworkSetupHelper.uninstall()
-                try Self.removeExoDirectory(keepModels: keepModels)
+                try Self.removeNexusDirectory(keepModels: keepModels)
 
                 DispatchQueue.main.async {
                     LaunchAtLoginHelper.disable()
@@ -571,18 +571,18 @@ struct SettingsView: View {
         }
     }
 
-    private static func removeExoDirectory(keepModels: Bool) throws {
+    private static func removeNexusDirectory(keepModels: Bool) throws {
         let fm = FileManager.default
-        let exoDir = ExoProcessController.exoDirectoryURL
-        guard fm.fileExists(atPath: exoDir.path) else { return }
+        let nexusDir = NexusProcessController.nexusDirectoryURL
+        guard fm.fileExists(atPath: nexusDir.path) else { return }
 
         if !keepModels {
-            try fm.removeItem(at: exoDir)
+            try fm.removeItem(at: nexusDir)
             return
         }
 
         let contents = try fm.contentsOfDirectory(
-            at: exoDir, includingPropertiesForKeys: nil, options: [])
+            at: nexusDir, includingPropertiesForKeys: nil, options: [])
         for entry in contents where entry.lastPathComponent != "models" {
             try? fm.removeItem(at: entry)
         }
@@ -664,7 +664,7 @@ struct SettingsView: View {
 
         // De-duplicate keys, keeping the last occurrence. This matches the
         // effective semantics of the dictionary assignment in
-        // ExoProcessController.makeEnvironment and avoids silently losing
+        // NexusProcessController.makeEnvironment and avoids silently losing
         // visible rows after save.
         var seenKeys = Set<String>()
         var deduplicatedReversed: [CustomEnvironmentVariable] = []
@@ -709,10 +709,10 @@ struct SettingsView: View {
     }
 
     private var buildTag: String {
-        Bundle.main.infoDictionary?["EXOBuildTag"] as? String ?? "unknown"
+        Bundle.main.infoDictionary?["NEXUSBuildTag"] as? String ?? "unknown"
     }
 
     private var buildCommit: String {
-        Bundle.main.infoDictionary?["EXOBuildCommit"] as? String ?? "unknown"
+        Bundle.main.infoDictionary?["NEXUSBuildCommit"] as? String ?? "unknown"
     }
 }

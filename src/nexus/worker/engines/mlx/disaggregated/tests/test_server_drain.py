@@ -10,14 +10,14 @@ import numpy as np
 import pytest
 from mlx_lm.models.cache import KVCache
 
-from exo.utils.ports import random_ephemeral_port
-from exo.worker.disaggregated.protocol import Header, write_done, write_header
-from exo.worker.disaggregated.server import PrefillRequest, PrefillServer
-from exo.worker.engines.mlx.disaggregated.adapter import (
+from nexus.utils.ports import random_ephemeral_port
+from nexus.worker.disaggregated.protocol import Header, write_done, write_header
+from nexus.worker.disaggregated.server import PrefillRequest, PrefillServer
+from nexus.worker.engines.mlx.disaggregated.adapter import (
     send_mlx_kv_cache,
     wire_dtype_from_cache,
 )
-from exo.worker.engines.mlx.disaggregated.client import (
+from nexus.worker.engines.mlx.disaggregated.client import (
     PrefillResult,
     ingest_into_mlx_cache,
     remote_prefill_fetch,

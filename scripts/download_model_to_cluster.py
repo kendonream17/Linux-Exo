@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Download a model to every node in an exo cluster, bypassing placement.
+"""Download a model to every node in an nexus cluster, bypassing placement.
 
 Usage:
     uv run python scripts/download_model_to_cluster.py zai-org/GLM-5.1 --host james
 
 This fetches the ModelCard from HuggingFace locally (to get n_layers),
 constructs a full-model PipelineShardMetadata (world_size=1, one shard
-covering every layer), and POSTs /download/start to the target exo API
+covering every layer), and POSTs /download/start to the target nexus API
 for each node currently in the topology. It then polls /state/downloads
 until every node reports DownloadCompleted.
 
@@ -24,8 +24,8 @@ from typing import Any
 import httpx
 from loguru import logger
 
-from exo.shared.models.model_cards import ModelCard, ModelId
-from exo.shared.types.worker.shards import PipelineShardMetadata
+from nexus.shared.models.model_cards import ModelCard, ModelId
+from nexus.shared.types.worker.shards import PipelineShardMetadata
 
 
 async def fetch_topology_nodes(client: httpx.AsyncClient, base: str) -> list[str]:

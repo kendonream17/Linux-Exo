@@ -21,13 +21,13 @@ from mlx_lm.models.deepseek_v4 import (
 )
 from mlx_lm.tokenizer_utils import TokenizerWrapper
 
-from exo.shared.types.memory import Memory
-from exo.worker.engines.mlx.constants import CACHE_GROUP_SIZE, KV_CACHE_BITS
-from exo.worker.engines.mlx.types import KVCacheType, Model
-from exo.worker.runner.bootstrap import logger
+from nexus.shared.types.memory import Memory
+from nexus.worker.engines.mlx.constants import CACHE_GROUP_SIZE, KV_CACHE_BITS
+from nexus.worker.engines.mlx.types import KVCacheType, Model
+from nexus.worker.runner.bootstrap import logger
 
 if TYPE_CHECKING:
-    from exo.worker.engines.mlx.vision import MediaRegion
+    from nexus.worker.engines.mlx.vision import MediaRegion
 
 
 # Fraction of device memory above which LRU eviction kicks in.
@@ -44,7 +44,7 @@ def _default_memory_threshold() -> float:
 
 
 _MEMORY_THRESHOLD = float(
-    os.environ.get("EXO_MEMORY_THRESHOLD", _default_memory_threshold())
+    os.environ.get("NEXUS_MEMORY_THRESHOLD", _default_memory_threshold())
 )
 
 

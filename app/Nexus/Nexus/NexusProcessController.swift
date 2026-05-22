@@ -2,19 +2,19 @@ import AppKit
 import Combine
 import Foundation
 
-private let customNamespaceKey = "EXOCustomNamespace"
-private let hfTokenKey = "EXOHFToken"
-private let hfEndpointKey = "EXOHFEndpoint"
-private let enableImageModelsKey = "EXOEnableImageModels"
-private let offlineModeKey = "EXOOfflineMode"
-private let fastSynchEnabledKey = "EXOFastSynchEnabled"
-private let onboardingCompletedKey = "EXOOnboardingCompleted"
-private let defaultModelsDirKey = "EXODefaultModelsDir"
-private let additionalModelsDirsKey = "EXOAdditionalModelsDirs"
-private let readOnlyModelsDirsKey = "EXOReadOnlyModelsDirs"
-private let customEnvironmentVariablesKey = "EXOCustomEnvironmentVariables"
+private let customNamespaceKey = "NEXUSCustomNamespace"
+private let hfTokenKey = "NEXUSHFToken"
+private let hfEndpointKey = "NEXUSHFEndpoint"
+private let enableImageModelsKey = "NEXUSEnableImageModels"
+private let offlineModeKey = "NEXUSOfflineMode"
+private let fastSynchEnabledKey = "NEXUSFastSynchEnabled"
+private let onboardingCompletedKey = "NEXUSOnboardingCompleted"
+private let defaultModelsDirKey = "NEXUSDefaultModelsDir"
+private let additionalModelsDirsKey = "NEXUSAdditionalModelsDirs"
+private let readOnlyModelsDirsKey = "NEXUSReadOnlyModelsDirs"
+private let customEnvironmentVariablesKey = "NEXUSCustomEnvironmentVariables"
 
-/// A user-defined environment variable that is injected into the exo child
+/// A user-defined environment variable that is injected into the nexus child
 /// process at launch. Used as an escape hatch for env vars that don't have
 /// first-class typed UI in Settings.
 struct CustomEnvironmentVariable: Codable, Identifiable, Equatable {
@@ -30,7 +30,7 @@ struct CustomEnvironmentVariable: Codable, Identifiable, Equatable {
 }
 
 @MainActor
-final class ExoProcessController: ObservableObject {
+final class NexusProcessController: ObservableObject {
     enum Status: Equatable {
         case stopped
         case starting
@@ -51,8 +51,8 @@ final class ExoProcessController: ObservableObject {
         }
     }
 
-    static let exoDirectoryURL: URL = {
-        URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".exo")
+    static let nexusDirectoryURL: URL = {
+        URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".nexus")
     }()
 
     @Published private(set) var status: Status = .stopped
@@ -153,7 +153,7 @@ final class ExoProcessController: ObservableObject {
         }
     }
 
-    /// Fires once when EXO transitions to `.running` for the very first time (fresh install).
+    /// Fires once when Nexus transitions to `.running` for the very first time (fresh install).
     @Published private(set) var isFirstLaunchReady = false
 
     private var process: Process?
@@ -174,15 +174,15 @@ final class ExoProcessController: ObservableObject {
             let runtimeURL = try resolveRuntimeDirectory()
             runtimeDirectoryURL = runtimeURL
 
-            let executableURL = runtimeURL.appendingPathComponent("exo")
+            let executableURL = runtimeURL.appendingPathComponent("nexus")
 
             let child = Process()
             child.executableURL = executableURL
-            let exoHomeURL = Self.exoDirectoryURL
+            let nexusHomeURL = Self.nexusDirectoryURL
             try? FileManager.default.createDirectory(
-                at: exoHomeURL, withIntermediateDirectories: true
+                at: nexusHomeURL, withIntermediateDirectories: true
             )
-            child.currentDirectoryURL = exoHomeURL
+            child.currentDirectoryURL = nexusHomeURL
             child.environment = makeEnvironment(for: runtimeURL)
 
             child.standardOutput = FileHandle.nullDevice
@@ -326,7 +326,7 @@ final class ExoProcessController: ObservableObject {
     private func resolveRuntimeDirectory() throws -> URL {
         let fileManager = FileManager.default
 
-        if let override = ProcessInfo.processInfo.environment["EXO_RUNTIME_DIR"] {
+        if let override = ProcessInfo.processInfo.environment["NEXUS_RUNTIME_DIR"] {
             let url = URL(fileURLWithPath: override).standardizedFileURL
             if fileManager.fileExists(atPath: url.path) {
                 return url
@@ -334,25 +334,25 @@ final class ExoProcessController: ObservableObject {
         }
 
         if let resourceRoot = Bundle.main.resourceURL {
-            let bundled = resourceRoot.appendingPathComponent("exo", isDirectory: true)
+            let bundled = resourceRoot.appendingPathComponent("nexus", isDirectory: true)
             if fileManager.fileExists(atPath: bundled.path) {
                 return bundled
             }
         }
 
         let repoCandidate = URL(fileURLWithPath: fileManager.currentDirectoryPath)
-            .appendingPathComponent("dist/exo", isDirectory: true)
+            .appendingPathComponent("dist/nexus", isDirectory: true)
         if fileManager.fileExists(atPath: repoCandidate.path) {
             return repoCandidate
         }
 
-        throw RuntimeError("Unable to locate the packaged EXO runtime.")
+        throw RuntimeError("Unable to locate the packaged Nexus runtime.")
     }
 
     private func makeEnvironment(for runtimeURL: URL) -> [String: String] {
         var environment = ProcessInfo.processInfo.environment
-        environment["EXO_RUNTIME_DIR"] = runtimeURL.path
-        environment["EXO_LIBP2P_NAMESPACE"] = computeNamespace()
+        environment["NEXUS_RUNTIME_DIR"] = runtimeURL.path
+        environment["NEXUS_LIBP2P_NAMESPACE"] = computeNamespace()
         if !hfToken.isEmpty {
             environment["HF_TOKEN"] = hfToken
         }
@@ -360,12 +360,12 @@ final class ExoProcessController: ObservableObject {
             environment["HF_ENDPOINT"] = hfEndpoint
         }
         if enableImageModels {
-            environment["EXO_ENABLE_IMAGE_MODELS"] = "true"
+            environment["NEXUS_ENABLE_IMAGE_MODELS"] = "true"
         }
         if offlineMode {
-            environment["EXO_OFFLINE"] = "true"
+            environment["NEXUS_OFFLINE"] = "true"
         }
-        environment["EXO_FAST_SYNCH"] = fastSynchEnabled ? "true" : "false"
+        environment["NEXUS_FAST_SYNCH"] = fastSynchEnabled ? "true" : "false"
 
         var paths: [String] = []
         if let existing = environment["PATH"], !existing.isEmpty {
@@ -393,15 +393,15 @@ final class ExoProcessController: ObservableObject {
 
         let trimmedDefaultModelsDir = defaultModelsDir.trimmingCharacters(in: .whitespaces)
         if !trimmedDefaultModelsDir.isEmpty {
-            environment["EXO_DEFAULT_MODELS_DIR"] = trimmedDefaultModelsDir
+            environment["NEXUS_DEFAULT_MODELS_DIR"] = trimmedDefaultModelsDir
         }
         let trimmedAdditionalModelsDirs = additionalModelsDirs.trimmingCharacters(in: .whitespaces)
         if !trimmedAdditionalModelsDirs.isEmpty {
-            environment["EXO_MODELS_DIRS"] = trimmedAdditionalModelsDirs
+            environment["NEXUS_MODELS_DIRS"] = trimmedAdditionalModelsDirs
         }
         let trimmedReadOnlyModelsDirs = readOnlyModelsDirs.trimmingCharacters(in: .whitespaces)
         if !trimmedReadOnlyModelsDirs.isEmpty {
-            environment["EXO_MODELS_READ_ONLY_DIRS"] = trimmedReadOnlyModelsDirs
+            environment["NEXUS_MODELS_READ_ONLY_DIRS"] = trimmedReadOnlyModelsDirs
         }
 
         // Apply user-defined arbitrary environment variables last so that
@@ -417,7 +417,7 @@ final class ExoProcessController: ObservableObject {
     }
 
     private func buildTag() -> String {
-        if let tag = Bundle.main.infoDictionary?["EXOBuildTag"] as? String, !tag.isEmpty {
+        if let tag = Bundle.main.infoDictionary?["NEXUSBuildTag"] as? String, !tag.isEmpty {
             return tag
         }
         if let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String,

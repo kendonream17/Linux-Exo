@@ -1,5 +1,5 @@
-from exo.worker.engines.mlx.cache import KVPrefixCache
-from exo.worker.engines.mlx.vision import MediaRegion
+from nexus.worker.engines.mlx.cache import KVPrefixCache
+from nexus.worker.engines.mlx.vision import MediaRegion
 
 validate = KVPrefixCache._validate_media_match
 

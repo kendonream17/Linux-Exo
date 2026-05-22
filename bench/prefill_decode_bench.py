@@ -1,6 +1,6 @@
 # type: ignore
 #!/usr/bin/env python3
-"""Disaggregated prefill-decode benchmark for exo (MLX → MLX).
+"""Disaggregated prefill-decode benchmark for nexus (MLX → MLX).
 
 Spins up two MLX instances on the cluster, marks one as Prefill source and
 the other as Decode target via /v1/instance-links, then sends chat
@@ -29,14 +29,15 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-from exo_bench import (
+from loguru import logger
+from nexus_bench import (
     PromptSizer,
     format_peak_memory,
     load_tokenizer_for_bench,
     parse_int_list,
 )
-from exo_tools.client import ExoClient, ExoHttpError
-from exo_tools.harness import (
+from nexus_tools.client import NexusClient, NexusHttpError
+from nexus_tools.harness import (
     add_common_instance_args,
     instance_id_from_instance,
     node_ids_from_instance,
@@ -48,10 +49,9 @@ from exo_tools.harness import (
     wait_for_instance_gone,
     wait_for_instance_ready,
 )
-from loguru import logger
 
 
-def _node_id_to_friendly(client: ExoClient) -> dict[str, str]:
+def _node_id_to_friendly(client: NexusClient) -> dict[str, str]:
     identities = client.get_node_identities() or {}
     out: dict[str, str] = {}
     for node_id, identity in identities.items():
@@ -211,7 +211,7 @@ def _pick_two_distinct_placements(
 
 
 def _create_instance_link(
-    client: ExoClient,
+    client: NexusClient,
     prefill_instance_id: str,
     decode_instance_id: str,
 ) -> str:
@@ -226,17 +226,17 @@ def _create_instance_link(
     return str(out.get("commandId", ""))
 
 
-def _list_instance_links(client: ExoClient) -> list[dict[str, Any]]:
+def _list_instance_links(client: NexusClient) -> list[dict[str, Any]]:
     out = client.request_json("GET", "/v1/instance-links")
     return out if isinstance(out, list) else []
 
 
-def _delete_instance_link(client: ExoClient, link_id: str) -> None:
+def _delete_instance_link(client: NexusClient, link_id: str) -> None:
     client.request_json("DELETE", f"/v1/instance-links/{link_id}")
 
 
 def run_one(
-    client: ExoClient,
+    client: NexusClient,
     model_id: str,
     pp_hint: int,
     tg: int,
@@ -269,7 +269,7 @@ def run_one(
 
 def _run_phase(
     *,
-    client: ExoClient,
+    client: NexusClient,
     label: str,
     pp_tg_pairs: list[tuple[int, int]],
     model_id: str,
@@ -492,7 +492,7 @@ def main() -> int:
     else:
         logger.info(f"pp/tg mode: tandem (zip) — {len(pp_list)} pairs")
 
-    client = ExoClient(args.host, args.port, timeout_s=args.timeout)
+    client = NexusClient(args.host, args.port, timeout_s=args.timeout)
 
     decode_short_id, decode_full_id = resolve_model_short_id(
         client, args.model, force_download=args.force_download
@@ -733,11 +733,11 @@ def main() -> int:
 
         if args.compare_baseline:
             logger.info("Removing link and prefill instance to isolate decode_alone.")
-            with contextlib.suppress(ExoHttpError):
+            with contextlib.suppress(NexusHttpError):
                 if link_id:
                     _delete_instance_link(client, link_id)
                     link_id = ""
-            with contextlib.suppress(ExoHttpError):
+            with contextlib.suppress(NexusHttpError):
                 client.request_json("DELETE", f"/instance/{prefill_id}")
             wait_for_instance_gone(client, prefill_id)
             prefill_alive = False
@@ -757,15 +757,15 @@ def main() -> int:
 
             _print_diff(disagg_rows, decode_alone_rows, prefill_alone_rows)
     finally:
-        with contextlib.suppress(ExoHttpError):
+        with contextlib.suppress(NexusHttpError):
             if link_id:
                 _delete_instance_link(client, link_id)
         if decode_alive:
-            with contextlib.suppress(ExoHttpError):
+            with contextlib.suppress(NexusHttpError):
                 client.request_json("DELETE", f"/instance/{decode_id}")
             wait_for_instance_gone(client, decode_id)
         if prefill_alive:
-            with contextlib.suppress(ExoHttpError):
+            with contextlib.suppress(NexusHttpError):
                 client.request_json("DELETE", f"/instance/{prefill_id}")
             wait_for_instance_gone(client, prefill_id)
         logger.debug("Deleted both instances")

@@ -1,7 +1,7 @@
 # Backend Architecture Audit
 
 ## Answers
-1. Inference engines today: `MlxBuilder`/MLX-LM text engine under `src/exo/worker/engines/mlx/`, mflux image engine under `src/exo/worker/engines/image/`, and API adapters including OpenAI/Claude/Ollama compatibility. There is no tinygrad backend and no llama.cpp runner.
+1. Inference engines today: `MlxBuilder`/MLX-LM text engine under `src/nexus/worker/engines/mlx/`, mflux image engine under `src/nexus/worker/engines/image/`, and API adapters including OpenAI/Claude/Ollama compatibility. There is no tinygrad backend and no llama.cpp runner.
 2. macOS-only engines: the legacy Apple Silicon MLX-Metal expectation, Swift app integration, macmon telemetry, JACCL/RDMA-over-Thunderbolt operational path. The MLX code itself now has Linux wheel options but remains MLX-centric.
 3. Ubuntu CPU: `mlx-cpu` extra and MLX ring path are intended to run on Linux CPU, but require Python 3.13 and external MLX wheels; validate with small MLX-compatible models.
 4. NVIDIA CUDA: `mlx-cuda12` and `mlx-cuda13` extras exist, `python/parts.nix` has CUDA overlays, and `nvidia-ml-py` is declared for CUDA extras. Runtime GPU capability reporting is still hard-coded false for Linux.
@@ -23,8 +23,8 @@
 - Existing tinygrad path: not present. Choosing tinygrad would be a new backend project.
 - Existing MLX path: real, sharded, integrated with runner lifecycle, placement, model cards, download, API. It is the only path preserving one-model-across-many-machines with least work.
 - MLX-CUDA: present through `mlx-cuda-12/13` extras and Nix overlays. Practical but unstable until tested on Ubuntu 22.04/24.04 with NVIDIA drivers.
-- PyTorch: dependency only. Mature CUDA base, but implementing Exo's pipeline/tensor runner, cache, serialization, and model-card sharding would be substantial.
-- llama.cpp: no implementation. GGUF detection alone is not distributed sharding. Add later only if llama.cpp RPC/partitioning can map cleanly to Exo runner shards.
+- PyTorch: dependency only. Mature CUDA base, but implementing Nexus's pipeline/tensor runner, cache, serialization, and model-card sharding would be substantial.
+- llama.cpp: no implementation. GGUF detection alone is not distributed sharding. Add later only if llama.cpp RPC/partitioning can map cleanly to Nexus runner shards.
 - Ollama: API compatibility only. It runs whole models per process and does not satisfy shard-level distributed single-model inference in this code.
 
 ## Recommendation

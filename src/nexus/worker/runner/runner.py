@@ -9,17 +9,17 @@ from typing import BinaryIO
 
 from anyio import ClosedResourceError, EndOfStream
 
-from exo.shared.constants import ENABLE_DISAGGREGATION
-from exo.shared.types.chunks import Chunk
-from exo.shared.types.common import CommandId
-from exo.shared.types.events import (
+from nexus.shared.constants import ENABLE_DISAGGREGATION
+from nexus.shared.types.chunks import Chunk
+from nexus.shared.types.common import CommandId
+from nexus.shared.types.events import (
     ChunkGenerated,
     Event,
     RunnerStatusUpdated,
     TaskAcknowledged,
     TaskStatusUpdated,
 )
-from exo.shared.types.tasks import (
+from nexus.shared.types.tasks import (
     ConnectToGroup,
     GenerationTask,
     ImageEdits,
@@ -32,12 +32,12 @@ from exo.shared.types.tasks import (
     TaskStatus,
     TextGeneration,
 )
-from exo.shared.types.worker.instances import BoundInstance
-from exo.shared.types.worker.runner_response import (
+from nexus.shared.types.worker.instances import BoundInstance
+from nexus.shared.types.worker.runner_response import (
     CancelledResponse,
     FinishedResponse,
 )
-from exo.shared.types.worker.runners import (
+from nexus.shared.types.worker.runners import (
     RunnerConnected,
     RunnerConnecting,
     RunnerIdle,
@@ -50,14 +50,14 @@ from exo.shared.types.worker.runners import (
     RunnerStatus,
     RunnerWarmingUp,
 )
-from exo.utils.channels import MpReceiver, MpSender
-from exo.utils.ports import random_ephemeral_port
-from exo.worker.disaggregated.server import (
+from nexus.utils.channels import MpReceiver, MpSender
+from nexus.utils.ports import random_ephemeral_port
+from nexus.worker.disaggregated.server import (
     PrefillRequest,
     PrefillServer,
 )
-from exo.worker.engines.base import Builder, Engine
-from exo.worker.runner.bootstrap import logger
+from nexus.worker.engines.base import Builder, Engine
+from nexus.worker.runner.bootstrap import logger
 
 PREFILL_PICKUP_TIMEOUT_SECONDS = 3
 PREFILL_FINISH_TIMEOUT_SECONDS = 300
@@ -283,7 +283,7 @@ class Runner:
                 self.update_status(RunnerWarmingUp())
                 self.acknowledge_task(task)
 
-                skip_warmup = os.getenv("EXO_SKIP_WARMUP", "").lower() == "true"
+                skip_warmup = os.getenv("NEXUS_SKIP_WARMUP", "").lower() == "true"
                 if not skip_warmup and sys.platform == "linux":
                     # Linux CPU milestone defaults to skipping warmup to avoid
                     # long startup stalls from model-specific warmup behavior.

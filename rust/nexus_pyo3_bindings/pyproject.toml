@@ -3,24 +3,26 @@ requires = ["maturin>=1.0,<2.0"]
 build-backend = "maturin"
 
 [project]
-name = "exo_pyo3_bindings"
+name = "nexus_pyo3_bindings"
 version = "0.2.2"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-  { name = "Andrei Cravtov", email = "the.andrei.cravtov@gmail.com" },
-  { name = "Evan Quiney", email = "evanev7@gmail.com" },
-]
+authors = [{ name = "Kendon Ream", email = "kendonream@gmail.com" }]
+maintainers = [{ name = "Kendon Ream", email = "kendonream@gmail.com" }]
 requires-python = ">=3.13"
 dependencies = []
 
+[project.urls]
+Homepage = "https://www.zaydeindustries.com"
+Repository = "https://www.zaydeindustries.com"
+
 [dependency-groups]
-dev = ["exo_pyo3_bindings", "pytest>=8.4.0", "pytest-asyncio>=1.0.0"]
+dev = ["nexus_pyo3_bindings", "pytest>=8.4.0", "pytest-asyncio>=1.0.0"]
 
 [tool.maturin]
 #purelib = true
 #python-source = "python"
-module-name = "exo_pyo3_bindings"
+module-name = "nexus_pyo3_bindings"
 features = ["pyo3/extension-module", "pyo3/experimental-async"]
 
 [tool.pytest.ini_options]

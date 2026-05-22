@@ -906,28 +906,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "exo_pyo3_bindings"
-version = "0.0.1"
-dependencies = [
- "delegate",
- "env_logger",
- "extend",
- "futures-lite",
- "libp2p",
- "log",
- "networking",
- "pidfile-rs",
- "pin-project",
- "pyo3",
- "pyo3-async-runtimes",
- "pyo3-log",
- "pyo3-stub-gen",
- "thiserror 2.0.17",
- "tokio",
- "util",
-]
-
-[[package]]
 name = "extend"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2805,6 +2783,28 @@ dependencies = [
  "pin-project",
  "tokio",
  "tracing-subscriber",
+ "util",
+]
+
+[[package]]
+name = "nexus_pyo3_bindings"
+version = "0.0.1"
+dependencies = [
+ "delegate",
+ "env_logger",
+ "extend",
+ "futures-lite",
+ "libp2p",
+ "log",
+ "networking",
+ "pidfile-rs",
+ "pin-project",
+ "pyo3",
+ "pyo3-async-runtimes",
+ "pyo3-log",
+ "pyo3-stub-gen",
+ "thiserror 2.0.17",
+ "tokio",
  "util",
 ]
 

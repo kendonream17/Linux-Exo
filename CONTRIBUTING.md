@@ -1,10 +1,10 @@
-# Contributing to EXO
+# Contributing to Nexus
 
-Thank you for your interest in contributing to EXO!
+Thank you for your interest in contributing to Nexus!
 
 ## Getting Started
 
-To run EXO from source:
+To run Nexus from source:
 
 **Prerequisites:**
 - [uv](https://github.com/astral-sh/uv) (for Python dependency management)
@@ -26,15 +26,14 @@ To run EXO from source:
   ```
 
 ```bash
-git clone https://github.com/exo-explore/exo.git
-cd exo/dashboard
+cd nexus/dashboard
 npm install && npm run build && cd ..
-uv run exo
+uv run nexus
 ```
 
 ## Development
 
-EXO is built with a mix of Rust, Python, and TypeScript (Svelte for the dashboard), and the codebase is actively evolving. Before starting work:
+Nexus is built with a mix of Rust, Python, and TypeScript (Svelte for the dashboard), and the codebase is actively evolving. Before starting work:
 
 - Pull the latest source to ensure you're working with the most recent code
 - Keep your changes focused - implement one feature or fix per pull request
@@ -50,10 +49,10 @@ Run `nix fmt` to auto-format your code before submitting.
 
 ## Model Cards
 
-EXO uses TOML-based model cards to define model metadata and capabilities. Model cards are stored in:
+Nexus uses TOML-based model cards to define model metadata and capabilities. Model cards are stored in:
 - `resources/inference_model_cards/` for text generation models
 - `resources/image_model_cards/` for image generation models
-- `~/.exo/custom_model_cards/` for user-added custom models
+- `~/.nexus/custom_model_cards/` for user-added custom models
 
 ### Adding a Model Card
 
@@ -106,11 +105,11 @@ By default, `trust_remote_code` is set to `false` for security. Only enable it i
 
 ## API Adapters
 
-EXO supports multiple API formats through an adapter pattern. Adapters convert API-specific request formats to the internal `TextGenerationTaskParams` format and convert internal token chunks back to API-specific responses.
+Nexus supports multiple API formats through an adapter pattern. Adapters convert API-specific request formats to the internal `TextGenerationTaskParams` format and convert internal token chunks back to API-specific responses.
 
 ### Adapter Architecture
 
-All adapters live in `src/exo/master/adapters/` and follow the same pattern:
+All adapters live in `src/nexus/master/adapters/` and follow the same pattern:
 
 1. Convert API-specific requests to `TextGenerationTaskParams`
 2. Handle both streaming and non-streaming response generation
@@ -128,7 +127,7 @@ All adapters live in `src/exo/master/adapters/` and follow the same pattern:
 
 To add support for a new API format:
 
-1. Create a new adapter file in `src/exo/master/adapters/`
+1. Create a new adapter file in `src/nexus/master/adapters/`
 2. Implement a request conversion function:
    ```python
    def your_api_request_to_text_generation(
@@ -155,7 +154,7 @@ To add support for a new API format:
        # Collect all chunks and return single response
        pass
    ```
-5. Register the adapter endpoints in `src/exo/master/api.py`
+5. Register the adapter endpoints in `src/nexus/master/api.py`
 
 The adapter pattern keeps API-specific logic isolated from core inference systems. Internal systems (worker, runner, event sourcing) only see `TextGenerationTaskParams` and `TokenChunk` objects - no API-specific types cross the adapter boundary.
 
@@ -163,11 +162,11 @@ For detailed API documentation, see [docs/api.md](docs/api.md).
 
 ## Testing
 
-EXO relies heavily on manual testing at this point in the project, but this is evolving. Before submitting a change, test both before and after to demonstrate how your change improves behavior. Do the best you can with the hardware you have available - if you need help testing, ask and we'll do our best to assist. Add automated tests where possible - we're actively working to substantially improve our automated testing story.
+Nexus relies heavily on manual testing at this point in the project, but this is evolving. Before submitting a change, test both before and after to demonstrate how your change improves behavior. Do the best you can with the hardware you have available - if you need help testing, ask and we'll do our best to assist. Add automated tests where possible - we're actively working to substantially improve our automated testing story.
 
 ## Submitting Changes
 
-1. Fork the repository
+1. Get the latest source from https://www.zaydeindustries.com
 2. Create a feature branch (`git checkout -b feature/your-feature`)
 3. Commit your changes (`git commit -am 'Add some feature'`)
 4. Push to the branch (`git push origin feature/your-feature`)
@@ -179,9 +178,9 @@ If you find a bug or have a feature request, please open an issue on GitHub with
 - A clear description of the problem or feature
 - Steps to reproduce (for bugs)
 - Expected vs actual behavior
-- Your environment (macOS version, hardware, etc.)
+- Your environment (OS version, hardware, etc.)
 
 ## Questions?
 
 Join our community:
-- [X](https://x.com/exolabs)
+- [X](https://www.zaydeindustries.com)

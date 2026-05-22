@@ -1,15 +1,15 @@
 # Distributed Single-Model Audit
 
 ## How splitting works
-- Placement: `src/exo/master/placement.py` selects topology cycles, filters by memory, selects `MlxRing` or `MlxJaccl`, and creates an `Instance`.
-- Shard assignment: `src/exo/master/placement_utils.py` builds `PipelineShardMetadata`, `TensorShardMetadata`, or `CfgShardMetadata` and maps nodes to runner IDs.
-- Worker planning: `src/exo/worker/plan.py` creates runners, downloads assigned model shards, connects distributed groups, loads models, warms up, and routes generation tasks.
-- Runner process: `src/exo/worker/runner/bootstrap.py`, `runner.py`, and `supervisor.py` spawn per-shard processes and exchange tasks/events.
-- Distributed backend: `src/exo/worker/engines/mlx/utils_mlx.py` initializes MLX ring/JACCL groups and `auto_parallel.py` rewrites layers for pipeline or tensor parallelism.
-- Network transport/control plane: `src/exo/routing/*` plus Rust libp2p bindings under `rust/networking` and `rust/exo_pyo3_bindings` move events/commands.
-- Data plane: MLX distributed ring/JACCL handles tensor/layer communication; prefill disaggregation has an HTTP server under `src/exo/worker/disaggregated`.
-- Download/shards: `src/exo/download/*`, `resources/inference_model_cards/*.toml`, and model card parsing provide model metadata and local storage.
-- KV cache: `src/exo/worker/engines/mlx/cache.py` and `generator/generate.py` manage prefix cache and pipeline prefill behavior.
+- Placement: `src/nexus/master/placement.py` selects topology cycles, filters by memory, selects `MlxRing` or `MlxJaccl`, and creates an `Instance`.
+- Shard assignment: `src/nexus/master/placement_utils.py` builds `PipelineShardMetadata`, `TensorShardMetadata`, or `CfgShardMetadata` and maps nodes to runner IDs.
+- Worker planning: `src/nexus/worker/plan.py` creates runners, downloads assigned model shards, connects distributed groups, loads models, warms up, and routes generation tasks.
+- Runner process: `src/nexus/worker/runner/bootstrap.py`, `runner.py`, and `supervisor.py` spawn per-shard processes and exchange tasks/events.
+- Distributed backend: `src/nexus/worker/engines/mlx/utils_mlx.py` initializes MLX ring/JACCL groups and `auto_parallel.py` rewrites layers for pipeline or tensor parallelism.
+- Network transport/control plane: `src/nexus/routing/*` plus Rust libp2p bindings under `rust/networking` and `rust/nexus_pyo3_bindings` move events/commands.
+- Data plane: MLX distributed ring/JACCL handles tensor/layer communication; prefill disaggregation has an HTTP server under `src/nexus/worker/disaggregated`.
+- Download/shards: `src/nexus/download/*`, `resources/inference_model_cards/*.toml`, and model card parsing provide model metadata and local storage.
+- KV cache: `src/nexus/worker/engines/mlx/cache.py` and `generator/generate.py` manage prefix cache and pipeline prefill behavior.
 
 ## Answers
 1. Yes. The current code truly splits one model across machines for MLX pipeline/ring and has tensor/JACCL code for supported models.

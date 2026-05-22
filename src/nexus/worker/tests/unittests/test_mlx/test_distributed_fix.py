@@ -5,7 +5,7 @@ from typing import Any, Callable
 
 import pytest
 
-from exo.worker.tests.unittests.test_mlx.conftest import (
+from nexus.worker.tests.unittests.test_mlx.conftest import (
     DEFAULT_GPT_OSS_CONFIG,
     create_hostfile,
     run_gpt_oss_pipeline_device,

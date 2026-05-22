@@ -1,11 +1,11 @@
-from exo.shared.apply import apply_node_download_progress
-from exo.shared.tests.conftest import get_pipeline_shard_metadata
-from exo.shared.types.common import NodeId
-from exo.shared.types.events import NodeDownloadProgress
-from exo.shared.types.memory import Memory
-from exo.shared.types.state import State
-from exo.shared.types.worker.downloads import DownloadCompleted
-from exo.worker.tests.constants import MODEL_A_ID, MODEL_B_ID
+from nexus.shared.apply import apply_node_download_progress
+from nexus.shared.tests.conftest import get_pipeline_shard_metadata
+from nexus.shared.types.common import NodeId
+from nexus.shared.types.events import NodeDownloadProgress
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.state import State
+from nexus.shared.types.worker.downloads import DownloadCompleted
+from nexus.worker.tests.constants import MODEL_A_ID, MODEL_B_ID
 
 
 def test_apply_node_download_progress():

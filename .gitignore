@@ -19,7 +19,7 @@ digest.txt
 *.xcuserdata
 *.xcuserdatad/
 **/.DS_Store
-app/EXO/build/
+app/Nexus/build/
 dist/
 
 
@@ -42,6 +42,6 @@ bench/**/*.json
 
 # tmp
 tmp/models
-/build/exo
+/build/nexus
 /.claude/skills
 /.claude

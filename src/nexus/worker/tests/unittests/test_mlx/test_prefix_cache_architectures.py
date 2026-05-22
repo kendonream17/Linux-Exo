@@ -14,18 +14,18 @@ import pytest
 from mlx.utils import tree_flatten, tree_unflatten
 from mlx_lm.tokenizer_utils import TokenizerWrapper
 
-from exo.download.download_utils import resolve_existing_model
-from exo.shared.constants import EXO_MODELS_DIRS, EXO_MODELS_READ_ONLY_DIRS
-from exo.shared.types.common import ModelId
-from exo.shared.types.text_generation import (
+from nexus.download.download_utils import resolve_existing_model
+from nexus.shared.constants import NEXUS_MODELS_DIRS, NEXUS_MODELS_READ_ONLY_DIRS
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.text_generation import (
     InputMessage,
     InputMessageContent,
     TextGenerationTaskParams,
 )
-from exo.worker.engines.mlx.cache import KVPrefixCache
-from exo.worker.engines.mlx.generator.generate import mlx_generate
-from exo.worker.engines.mlx.types import Model
-from exo.worker.engines.mlx.utils_mlx import (
+from nexus.worker.engines.mlx.cache import KVPrefixCache
+from nexus.worker.engines.mlx.generator.generate import mlx_generate
+from nexus.worker.engines.mlx.types import Model
+from nexus.worker.engines.mlx.utils_mlx import (
     apply_chat_template,
     load_tokenizer_for_model_id,
 )
@@ -107,7 +107,7 @@ def _reduce_config(cfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def _find_snapshot(hub_name: str) -> Path | None:
-    """Locate a model directory under exo's models dirs.
+    """Locate a model directory under nexus's models dirs.
 
     Uses resolve_existing_model for fully-downloaded models; falls back to any
     existing directory (even partial) so that tokenizer-only copies still work.
@@ -117,7 +117,7 @@ def _find_snapshot(hub_name: str) -> Path | None:
     if found is not None:
         return found
     normalized = model_id.normalize()
-    for search_dir in (*EXO_MODELS_READ_ONLY_DIRS, *EXO_MODELS_DIRS):
+    for search_dir in (*NEXUS_MODELS_READ_ONLY_DIRS, *NEXUS_MODELS_DIRS):
         candidate = search_dir / normalized
         if candidate.is_dir():
             return candidate
@@ -290,7 +290,7 @@ class TestPrefixCacheArchitectures:
         snapshot = _find_snapshot(spec.hub_name)
         assert snapshot is not None
 
-        tmpdir = Path(tempfile.mkdtemp(prefix=f"exo_test_{spec.name}_"))
+        tmpdir = Path(tempfile.mkdtemp(prefix=f"nexus_test_{spec.name}_"))
         try:
             # Build reduced config
             with open(snapshot / "config.json") as f:

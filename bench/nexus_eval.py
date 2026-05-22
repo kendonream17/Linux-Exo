@@ -1,8 +1,8 @@
 # type: ignore
 #!/usr/bin/env python3
-"""Quality evaluation for exo — matches Artificial Analysis methodology.
+"""Quality evaluation for nexus — matches Artificial Analysis methodology.
 
-Runs LLM benchmarks against exo's OpenAI-compatible API using the same
+Runs LLM benchmarks against nexus's OpenAI-compatible API using the same
 prompts, temperature settings, and answer extraction as Artificial Analysis.
 
 Supported benchmarks:
@@ -17,9 +17,9 @@ Model configs in eval_configs/models.toml auto-detect reasoning/non-reasoning
 settings per model. Override with --reasoning / --no-reasoning.
 
 Usage:
-  uv run python exo_eval.py --model <model-id> --tasks gpqa_diamond
-  uv run python exo_eval.py --model <model-id> --tasks humaneval,livecodebench --limit 50
-  uv run python exo_eval.py --model <model-id> --tasks gpqa_diamond --compare-concurrency 1,4
+  uv run python nexus_eval.py --model <model-id> --tasks gpqa_diamond
+  uv run python nexus_eval.py --model <model-id> --tasks humaneval,livecodebench --limit 50
+  uv run python nexus_eval.py --model <model-id> --tasks gpqa_diamond --compare-concurrency 1,4
 
 References:
   https://artificialanalysis.ai/methodology/intelligence-benchmarking
@@ -42,8 +42,9 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from exo_tools.client import ExoClient, ExoHttpError
-from exo_tools.harness import (
+from loguru import logger
+from nexus_tools.client import NexusClient, NexusHttpError
+from nexus_tools.harness import (
     add_common_instance_args,
     capture_cluster_snapshot,
     find_existing_instance,
@@ -55,7 +56,6 @@ from exo_tools.harness import (
     wait_for_instance_gone,
     wait_for_instance_ready,
 )
-from loguru import logger
 
 # ---------------------------------------------------------------------------
 # Artificial Analysis constants
@@ -68,7 +68,7 @@ INSTANCE_HEALTH_CHECK_AFTER = (
 
 
 class InstanceFailedError(RuntimeError):
-    """Raised when the exo instance is detected as failed/gone."""
+    """Raised when the nexus instance is detected as failed/gone."""
 
 
 DEFAULT_MAX_TOKENS = 16_384
@@ -605,7 +605,7 @@ async def _call_api(
 
 
 async def _check_instance_health(base_url: str) -> bool:
-    """Return True if the exo instance is still reachable."""
+    """Return True if the nexus instance is still reachable."""
     try:
         async with httpx.AsyncClient() as c:
             resp = await c.get(f"{base_url}/models", timeout=5.0)
@@ -1339,8 +1339,8 @@ def parse_int_list(values: list[str]) -> list[int]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        prog="exo-eval",
-        description="Quality evaluation for exo — matches Artificial Analysis methodology.",
+        prog="nexus-eval",
+        description="Quality evaluation for nexus — matches Artificial Analysis methodology.",
     )
     add_common_instance_args(ap)
 
@@ -1458,7 +1458,7 @@ def main() -> int:
             return 1
 
     # Instance management
-    client = ExoClient(args.host, args.port, timeout_s=args.timeout)
+    client = NexusClient(args.host, args.port, timeout_s=args.timeout)
     instance_id: str | None = None
     created_instance = False
 
@@ -1526,7 +1526,7 @@ def main() -> int:
             state = client.request_json("GET", "/state")
             for old_id in list(state.get("instances", {}).keys()):
                 logger.info(f"Deleting stale instance {old_id}")
-                with contextlib.suppress(ExoHttpError):
+                with contextlib.suppress(NexusHttpError):
                     client.request_json("DELETE", f"/instance/{old_id}")
             if state.get("instances"):
                 time.sleep(2)
@@ -1538,7 +1538,7 @@ def main() -> int:
             wait_for_instance_ready(client, instance_id)
         except (RuntimeError, TimeoutError) as e:
             logger.error(f"Failed to initialize: {e}")
-            with contextlib.suppress(ExoHttpError):
+            with contextlib.suppress(NexusHttpError):
                 client.request_json("DELETE", f"/instance/{instance_id}")
             return 1
         time.sleep(1)
@@ -1735,7 +1735,7 @@ def main() -> int:
             else:
                 try:
                     client.request_json("DELETE", f"/instance/{instance_id}")
-                except ExoHttpError as e:
+                except NexusHttpError as e:
                     if e.status != 404:
                         raise
                 try:

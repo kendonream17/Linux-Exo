@@ -14,22 +14,25 @@ from openai_harmony import (  # pyright: ignore[reportMissingTypeStubs]
     load_harmony_encoding,
 )
 
-from exo.api.types import ToolCallItem
-from exo.shared.types.chunks import (
+from nexus.api.types import ToolCallItem
+from nexus.shared.types.chunks import (
     ErrorChunk,
     GenerationChunk,
     TokenChunk,
     ToolCallChunk,
 )
-from exo.shared.types.common import ModelId
-from exo.shared.types.worker.runner_response import GenerationResponse, ToolCallResponse
-from exo.worker.engines.mlx.types import Model
-from exo.worker.engines.mlx.utils_mlx import (
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.worker.runner_response import (
+    GenerationResponse,
+    ToolCallResponse,
+)
+from nexus.worker.engines.mlx.types import Model
+from nexus.worker.engines.mlx.utils_mlx import (
     detect_thinking_prompt_suffix,
 )
-from exo.worker.engines.mlx.vendor.dsml_encoding import parse_dsml_output
-from exo.worker.runner.bootstrap import logger
-from exo.worker.runner.llm_inference.tool_parsers import ToolParser
+from nexus.worker.engines.mlx.vendor.dsml_encoding import parse_dsml_output
+from nexus.worker.runner.bootstrap import logger
+from nexus.worker.runner.llm_inference.tool_parsers import ToolParser
 
 
 @cache
@@ -229,7 +232,7 @@ def parse_deepseek_v32(
     Thinking tag handling is delegated to parse_thinking_models, which
     wraps this parser in apply_all_parsers.
     """
-    from exo.worker.engines.mlx.vendor.dsml_encoding import (
+    from nexus.worker.engines.mlx.vendor.dsml_encoding import (
         TOOL_CALLS_END,
         TOOL_CALLS_START,
         parse_dsml_output,

@@ -2,13 +2,13 @@ import resource
 
 import loguru
 
-from exo.shared.types.common import BackendName
-from exo.shared.types.events import Event, RunnerStatusUpdated
-from exo.shared.types.tasks import Task, TaskId
-from exo.shared.types.worker.instances import BoundInstance
-from exo.shared.types.worker.runners import RunnerFailed
-from exo.utils.channels import ClosedResourceError, MpReceiver, MpSender
-from exo.worker.engines.base import Builder
+from nexus.shared.types.common import BackendName
+from nexus.shared.types.events import Event, RunnerStatusUpdated
+from nexus.shared.types.tasks import Task, TaskId
+from nexus.shared.types.worker.instances import BoundInstance
+from nexus.shared.types.worker.runners import RunnerFailed
+from nexus.utils.channels import ClosedResourceError, MpReceiver, MpSender
+from nexus.worker.engines.base import Builder
 
 logger: "loguru.Logger" = loguru.logger
 
@@ -28,7 +28,7 @@ def entrypoint(
 
     # Import main after setting global logger - this lets us just import logger from this module
     try:
-        from exo.worker.runner.runner import Runner
+        from nexus.worker.runner.runner import Runner
 
         builder: Builder
 
@@ -40,17 +40,17 @@ def entrypoint(
                     f"Image models currently require backend={BackendName.Mlx.value}; "
                     f"got backend={backend.value}"
                 )
-            from exo.worker.engines.image.builder import MfluxBuilder
+            from nexus.worker.engines.image.builder import MfluxBuilder
 
             builder = MfluxBuilder(
                 event_sender, cancel_receiver, bound_instance.bound_shard
             )
         elif backend == BackendName.Mlx:
-            from exo.worker.engines.mlx.patches import apply_mlx_patches
+            from nexus.worker.engines.mlx.patches import apply_mlx_patches
 
             apply_mlx_patches()
 
-            from exo.worker.engines.mlx.builder import MlxBuilder
+            from nexus.worker.engines.mlx.builder import MlxBuilder
 
             # evil sharing of the event sender
             builder = MlxBuilder(
@@ -59,13 +59,13 @@ def entrypoint(
                 cancel_receiver=cancel_receiver,
             )
         elif backend == BackendName.LlamaCpp:
-            from exo.worker.engines.llama_cpp.builder import LlamaCppBuilder
+            from nexus.worker.engines.llama_cpp.builder import LlamaCppBuilder
 
             builder = LlamaCppBuilder(
                 model_id=bound_instance.bound_shard.model_card.model_id
             )
         elif backend == BackendName.GpuDistributed:
-            from exo.worker.engines.gpu_distributed.builder import (
+            from nexus.worker.engines.gpu_distributed.builder import (
                 GpuDistributedBuilder,
             )
 

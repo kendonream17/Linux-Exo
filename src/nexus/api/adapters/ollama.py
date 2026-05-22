@@ -4,7 +4,7 @@ import json
 from collections.abc import AsyncGenerator
 from typing import Any
 
-from exo.api.types.ollama_api import (
+from nexus.api.types.ollama_api import (
     OllamaChatRequest,
     OllamaChatResponse,
     OllamaDoneReason,
@@ -14,14 +14,14 @@ from exo.api.types.ollama_api import (
     OllamaToolCall,
     OllamaToolFunction,
 )
-from exo.shared.types.chunks import (
+from nexus.shared.types.chunks import (
     ErrorChunk,
     PrefillProgressChunk,
     TokenChunk,
     ToolCallChunk,
 )
-from exo.shared.types.common import CommandId
-from exo.shared.types.text_generation import (
+from nexus.shared.types.common import CommandId
+from nexus.shared.types.text_generation import (
     Base64Image,
     InputMessage,
     InputMessageContent,
@@ -83,7 +83,7 @@ def _get_usage(
 def ollama_request_to_text_generation(
     request: OllamaChatRequest,
 ) -> TextGenerationTaskParams:
-    """Convert Ollama chat request to exo's internal text generation format."""
+    """Convert Ollama chat request to nexus's internal text generation format."""
     instructions: str | None = None
     input_messages: list[InputMessage] = []
     chat_template_messages: list[dict[str, Any]] = []
@@ -334,7 +334,7 @@ async def collect_ollama_chat_response(
 def ollama_generate_request_to_text_generation(
     request: OllamaGenerateRequest,
 ) -> TextGenerationTaskParams:
-    """Convert Ollama generate request to exo's internal text generation format."""
+    """Convert Ollama generate request to nexus's internal text generation format."""
     chat_template_messages: list[dict[str, Any]] = []
     images: list[Base64Image] = []
     if request.system:

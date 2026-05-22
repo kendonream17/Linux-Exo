@@ -1,4 +1,4 @@
-# EXO Linux-First Platform Support
+# Nexus Linux-First Platform Support
 
 This fork is being reoriented around Linux compatibility, with Ubuntu CPU
 inference as the first supported milestone.

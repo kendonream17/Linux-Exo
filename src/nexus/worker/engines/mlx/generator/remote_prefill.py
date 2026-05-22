@@ -5,15 +5,15 @@ from typing import cast
 import mlx.core as mx
 from mlx_lm.models.cache import ArraysCache, KVCache, RotatingKVCache
 
-from exo.worker.disaggregated.protocol import Header, KVChunk
-from exo.worker.disaggregated.server import PrefillRequest
-from exo.worker.engines.mlx.cache import CacheSnapshot, snapshot_ssm_states
-from exo.worker.engines.mlx.disaggregated.client import (
+from nexus.worker.disaggregated.protocol import Header, KVChunk
+from nexus.worker.disaggregated.server import PrefillRequest
+from nexus.worker.engines.mlx.cache import CacheSnapshot, snapshot_ssm_states
+from nexus.worker.engines.mlx.disaggregated.client import (
     ingest_into_mlx_cache,
     remote_prefill_fetch,
 )
-from exo.worker.engines.mlx.types import KVCacheType
-from exo.worker.runner.bootstrap import logger
+from nexus.worker.engines.mlx.types import KVCacheType
+from nexus.worker.runner.bootstrap import logger
 
 
 def remote_prefill(

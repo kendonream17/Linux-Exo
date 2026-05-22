@@ -15,7 +15,7 @@ from mlx_lm.models.cache import RotatingKVCache
 from mlx_lm.sample_utils import make_logits_processors, make_sampler
 from mlx_lm.tokenizer_utils import StreamingDetokenizer, TokenizerWrapper
 
-from exo.api.types import (
+from nexus.api.types import (
     CompletionTokensDetails,
     FinishReason,
     GenerationStats,
@@ -23,40 +23,40 @@ from exo.api.types import (
     TopLogprobItem,
     Usage,
 )
-from exo.shared.types.memory import Memory
-from exo.shared.types.text_generation import TextGenerationTaskParams
-from exo.shared.types.worker.runner_response import GenerationResponse
-from exo.worker.engines.mlx.cache import (
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.text_generation import TextGenerationTaskParams
+from nexus.shared.types.worker.runner_response import GenerationResponse
+from nexus.worker.engines.mlx.cache import (
     CacheSnapshot,
     KVPrefixCache,
     encode_prompt,
     make_kv_cache,
 )
-from exo.worker.engines.mlx.constants import DEFAULT_TOP_LOGPROBS, MAX_TOKENS
-from exo.worker.engines.mlx.generator.generate import (
+from nexus.worker.engines.mlx.constants import DEFAULT_TOP_LOGPROBS, MAX_TOKENS
+from nexus.worker.engines.mlx.generator.generate import (
     ban_token_ids,
     eos_ids_from_tokenizer,
     extract_top_logprobs,
     patch_embed_tokens,
     prefill,
 )
-from exo.worker.engines.mlx.generator.remote_prefill import remote_prefill
-from exo.worker.engines.mlx.patches.opt_batch_gen import (
+from nexus.worker.engines.mlx.generator.remote_prefill import remote_prefill
+from nexus.worker.engines.mlx.patches.opt_batch_gen import (
     set_needs_topk,
     take_ready_topk,
 )
-from exo.worker.engines.mlx.types import KVCacheType, Model
-from exo.worker.engines.mlx.utils_mlx import (
+from nexus.worker.engines.mlx.types import KVCacheType, Model
+from nexus.worker.engines.mlx.utils_mlx import (
     fix_unmatched_think_end_tokens,
     system_prompt_token_count,
 )
-from exo.worker.engines.mlx.vision import (
+from nexus.worker.engines.mlx.vision import (
     MediaRegion,
     VisionProcessor,
     VisionResult,
     prepare_vision,
 )
-from exo.worker.runner.bootstrap import logger
+from nexus.worker.runner.bootstrap import logger
 
 _MIN_PREFIX_HIT_RATIO_TO_UPDATE = 0.5
 REMOTE_PREFILL_MIN_TOKENS = 1000
@@ -91,7 +91,7 @@ class _EngineTask:
 
 
 @dataclass(eq=False)
-class ExoBatchGenerator:
+class NexusBatchGenerator:
     model: Model
     tokenizer: TokenizerWrapper
     group: mx.distributed.Group | None

@@ -1,8 +1,8 @@
 import pytest
 
-from exo.api.adapters import chat_completions
-from exo.api.adapters.chat_completions import chat_request_to_text_generation
-from exo.api.types.api import ChatCompletionRequest
+from nexus.api.adapters import chat_completions
+from nexus.api.adapters.chat_completions import chat_request_to_text_generation
+from nexus.api.types.api import ChatCompletionRequest
 
 
 @pytest.mark.asyncio
@@ -10,7 +10,7 @@ async def test_linux_chat_defaults_disable_thinking_and_use_practical_token_limi
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(chat_completions.sys, "platform", "linux")
-    monkeypatch.delenv("EXO_DEFAULT_MAX_OUTPUT_TOKENS", raising=False)
+    monkeypatch.delenv("NEXUS_DEFAULT_MAX_OUTPUT_TOKENS", raising=False)
     request = ChatCompletionRequest(
         model="mlx-community/Qwen3-0.6B-4bit",
         messages=[{"role": "user", "content": "hello"}],
@@ -28,7 +28,7 @@ async def test_linux_default_token_limit_can_be_overridden(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(chat_completions.sys, "platform", "linux")
-    monkeypatch.setenv("EXO_DEFAULT_MAX_OUTPUT_TOKENS", "2048")
+    monkeypatch.setenv("NEXUS_DEFAULT_MAX_OUTPUT_TOKENS", "2048")
     request = ChatCompletionRequest(
         model="local/my-model",
         messages=[{"role": "user", "content": "hello"}],

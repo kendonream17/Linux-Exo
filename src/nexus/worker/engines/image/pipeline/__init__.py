@@ -1,10 +1,10 @@
-from exo.worker.engines.image.pipeline.block_wrapper import (
+from nexus.worker.engines.image.pipeline.block_wrapper import (
     BlockWrapperMode,
     JointBlockWrapper,
     SingleBlockWrapper,
 )
-from exo.worker.engines.image.pipeline.kv_cache import ImagePatchKVCache
-from exo.worker.engines.image.pipeline.runner import DiffusionRunner
+from nexus.worker.engines.image.pipeline.kv_cache import ImagePatchKVCache
+from nexus.worker.engines.image.pipeline.runner import DiffusionRunner
 
 __all__ = [
     "BlockWrapperMode",

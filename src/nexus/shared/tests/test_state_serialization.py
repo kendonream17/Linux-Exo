@@ -1,7 +1,7 @@
-from exo.shared.types.common import NodeId
-from exo.shared.types.multiaddr import Multiaddr
-from exo.shared.types.state import State
-from exo.shared.types.topology import Connection, SocketConnection
+from nexus.shared.types.common import NodeId
+from nexus.shared.types.multiaddr import Multiaddr
+from nexus.shared.types.state import State
+from nexus.shared.types.topology import Connection, SocketConnection
 
 
 def test_state_serialization_roundtrip() -> None:

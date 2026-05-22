@@ -1,13 +1,13 @@
 //
 //  main.swift
-//  EXO
+//  Nexus
 //
 //  Created by Jake Hillion on 2026-02-03.
 //
 
 import Foundation
 
-/// Command line options for the EXO app
+/// Command line options for the Nexus app
 enum CLICommand {
     case install
     case uninstall
@@ -32,14 +32,14 @@ func parseArguments() -> CLICommand {
 
 /// Print usage information
 func printUsage() {
-    let programName = (CommandLine.arguments.first as NSString?)?.lastPathComponent ?? "EXO"
+    let programName = (CommandLine.arguments.first as NSString?)?.lastPathComponent ?? "Nexus"
     print(
         """
         Usage: \(programName) [OPTIONS]
 
         Options:
-          --install     Install EXO network configuration (requires root)
-          --uninstall   Uninstall EXO network configuration (requires root)
+          --install     Install Nexus network configuration (requires root)
+          --uninstall   Uninstall Nexus network configuration (requires root)
           --help, -h    Show this help message
 
         When run without options, starts the normal GUI application.
@@ -81,5 +81,5 @@ case .uninstall:
 
 case .none:
     // Start normal GUI application
-    EXOApp.main()
+    NexusApp.main()
 }

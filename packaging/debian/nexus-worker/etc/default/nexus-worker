@@ -1,8 +1,8 @@
-# Environment for exo-worker.service.
+# Environment for nexus-worker.service.
 XDG_CONFIG_HOME=/etc
 XDG_DATA_HOME=/var/lib
 XDG_CACHE_HOME=/var/cache
-EXO_DEFAULT_MODELS_DIR=/var/lib/exo/models
-EXO_LIBP2P_PORT=0
-EXO_BOOTSTRAP_PEERS=
-EXO_EXTRA_ARGS=--no-api
+NEXUS_DEFAULT_MODELS_DIR=/var/lib/nexus/models
+NEXUS_LIBP2P_PORT=0
+NEXUS_BOOTSTRAP_PEERS=
+NEXUS_EXTRA_ARGS=--no-api

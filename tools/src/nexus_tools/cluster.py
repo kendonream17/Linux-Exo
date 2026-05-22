@@ -19,7 +19,7 @@ import uuid
 from dataclasses import dataclass, field
 from enum import Enum
 
-from .client import ExoClient
+from .client import NexusClient
 
 
 class Thunderbolt(str, Enum):
@@ -46,10 +46,10 @@ class Chip(str, Enum):
     M4_ULTRA = "M4 Ultra"
 
 
-logger = logging.getLogger("exo_tools.cluster")
+logger = logging.getLogger("nexus_tools.cluster")
 
 # When set, deploy from a GitHub branch/tag instead of local source (rsync).
-_EXO_REF = os.environ.get("EXO_REF")
+_NEXUS_REF = os.environ.get("NEXUS_REF")
 
 
 @dataclass
@@ -59,7 +59,7 @@ class ClusterInfo:
     hosts: list[str]
     namespace: str
     api_endpoints: dict[str, str]  # host -> url
-    api_url: str  # primary endpoint for ExoClient
+    api_url: str  # primary endpoint for NexusClient
 
     primary_host: str = ""
     _host: str = field(init=False, repr=False, default="")
@@ -73,8 +73,8 @@ class ClusterInfo:
         self._host = parts[0]
         self._port = int(parts[1]) if len(parts) > 1 else 52415
 
-    def make_client(self, timeout_s: float = 7200.0) -> ExoClient:
-        return ExoClient(self._host, self._port, timeout_s=timeout_s)
+    def make_client(self, timeout_s: float = 7200.0) -> NexusClient:
+        return NexusClient(self._host, self._port, timeout_s=timeout_s)
 
 
 class EcoSession:
@@ -144,12 +144,12 @@ class EcoSession:
         chip: Chip | None = None,
         min_memory_gb: float | None = None,
         wait: bool = True,
-        ref: str | None = _EXO_REF,
+        ref: str | None = _NEXUS_REF,
         timeout: int = 600,
     ) -> ClusterInfo:
-        """Start and deploy exo on a set of hosts via eco.
+        """Start and deploy nexus on a set of hosts via eco.
 
-        By default, deploys from local source via rsync. Set EXO_REF
+        By default, deploys from local source via rsync. Set NEXUS_REF
         or pass ref= to deploy from a GitHub branch/tag instead (for CI).
         """
         cmd: list[str] = ["eco", "--json", "start", "--deploy"]
@@ -182,7 +182,7 @@ class EcoSession:
         )
 
     def stop(self, hosts: list[str], *, keep: bool = False, timeout: int = 120) -> None:
-        """Stop exo on the given hosts. If keep=True, keep the reservation."""
+        """Stop nexus on the given hosts. If keep=True, keep the reservation."""
         cmd: list[str] = ["eco", "stop"]
         cmd.extend(hosts)
         if keep:
@@ -229,15 +229,15 @@ class EcoSession:
         return result.stdout
 
 
-def make_client(cluster: ClusterInfo, timeout_s: float = 7200.0) -> ExoClient:
-    """Create an ExoClient from a ClusterInfo."""
+def make_client(cluster: ClusterInfo, timeout_s: float = 7200.0) -> NexusClient:
+    """Create an NexusClient from a ClusterInfo."""
     return cluster.make_client(timeout_s=timeout_s)
 
 
-def make_client_from_url(url: str, timeout_s: float = 7200.0) -> ExoClient:
-    """Create an ExoClient from a URL string like 'http://host:port'."""
+def make_client_from_url(url: str, timeout_s: float = 7200.0) -> NexusClient:
+    """Create an NexusClient from a URL string like 'http://host:port'."""
     url_clean = url.replace("http://", "").replace("https://", "")
     parts = url_clean.split(":")
     host = parts[0]
     port = int(parts[1]) if len(parts) > 1 else 52415
-    return ExoClient(host, port, timeout_s=timeout_s)
+    return NexusClient(host, port, timeout_s=timeout_s)

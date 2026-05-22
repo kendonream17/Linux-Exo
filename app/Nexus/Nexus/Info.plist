@@ -3,15 +3,15 @@
 <plist version="1.0">
 <dict>
 	<key>SUFeedURL</key>
-	<string>https://assets.exolabs.net/appcast.xml</string>
-	<key>EXOBuildTag</key>
-	<string>$(EXO_BUILD_TAG)</string>
-	<key>EXOBuildCommit</key>
-	<string>$(EXO_BUILD_COMMIT)</string>
-	<key>EXOBugReportPresignedUrlEndpoint</key>
-	<string>https://reports.exolabs.net/presigned-urls</string>
+	<string>https://www.zaydeindustries.com</string>
+	<key>NEXUSBuildTag</key>
+	<string>$(NEXUS_BUILD_TAG)</string>
+	<key>NEXUSBuildCommit</key>
+	<string>$(NEXUS_BUILD_COMMIT)</string>
+	<key>NEXUSBugReportPresignedUrlEndpoint</key>
+	<string>https://www.zaydeindustries.com</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>EXO needs local network access to discover and connect to other devices in your cluster for distributed AI inference.</string>
+	<string>Nexus needs local network access to discover and connect to other devices in your cluster for distributed AI inference.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_p2p._tcp</string>

@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  EXO
+//  Nexus
 //
 //  Created by Sami Khan on 2025-11-22.
 //
@@ -9,7 +9,7 @@ import AppKit
 import SwiftUI
 
 struct ContentView: View {
-    @EnvironmentObject private var controller: ExoProcessController
+    @EnvironmentObject private var controller: NexusProcessController
     @EnvironmentObject private var stateService: ClusterStateService
     @EnvironmentObject private var networkStatusService: NetworkStatusService
     @EnvironmentObject private var localNetworkChecker: LocalNetworkChecker
@@ -59,7 +59,7 @@ struct ContentView: View {
     }
 
     private var shouldShowLocalNetworkWarning: Bool {
-        // Show warning if local network is not working and EXO is running.
+        // Show warning if local network is not working and Nexus is running.
         // The checker uses a longer timeout on first launch to allow time for
         // the permission prompt, so this correctly handles both:
         // 1. User denied permission on first launch
@@ -80,7 +80,7 @@ struct ContentView: View {
                     .fontWeight(.semibold)
             }
             Text(
-                "Device discovery won't work. To fix:\n1. Quit EXO\n2. Open System Settings → Privacy & Security → Local Network\n3. Toggle EXO off, then back on\n4. Relaunch EXO"
+                "Device discovery won't work. To fix:\n1. Quit Nexus\n2. Open System Settings → Privacy & Security → Local Network\n3. Toggle Nexus off, then back on\n4. Relaunch Nexus"
             )
             .font(.caption2)
             .foregroundColor(.secondary)
@@ -127,7 +127,7 @@ struct ContentView: View {
     private var statusSection: some View {
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("EXO")
+                Text("Nexus")
                     .font(.headline)
                 Text(controller.status.displayText)
                     .font(.caption)
@@ -179,7 +179,7 @@ struct ContentView: View {
                     }
                 }
             } else {
-                Text("Connecting to EXO…")
+                Text("Connecting to Nexus…")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -416,7 +416,7 @@ struct ContentView: View {
         }
     }
 
-    /// Shows TB bridge status for all nodes from exo cluster state
+    /// Shows TB bridge status for all nodes from nexus cluster state
     private var clusterThunderboltBridgeView: some View {
         let bridgeStatuses = stateService.latestSnapshot?.nodeThunderboltBridge ?? [:]
         let localNodeId = stateService.localNodeId
@@ -565,13 +565,13 @@ struct ContentView: View {
 
     private func showUninstallConfirmationAlert() {
         let alert = NSAlert()
-        alert.messageText = "Uninstall EXO"
+        alert.messageText = "Uninstall Nexus"
         alert.informativeText = """
-            This will remove EXO and all its system components:
+            This will remove Nexus and all its system components:
 
             • Network configuration daemon
             • Launch at login registration
-            • EXO network location
+            • Nexus network location
 
             The app will be moved to Trash.
             """
@@ -593,7 +593,7 @@ struct ContentView: View {
     private func performUninstall() {
         uninstallInProgress = true
 
-        // Stop EXO process first
+        // Stop Nexus process first
         controller.cancelPendingLaunch()
         controller.stop()
         stateService.stopPolling()

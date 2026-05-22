@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Test that models added via API get trust_remote_code=false
-# Run this against a running exo instance.
+# Run this against a running nexus instance.
 # Usage: ./test_trust_remote_code_attack.sh [host:port]
 
 set -uo pipefail
 
 HOST="${1:-localhost:52415}"
 MODEL_ID="KevTheHermit/security-testing"
-CUSTOM_CARDS_DIR="$HOME/.exo/custom_model_cards"
+CUSTOM_CARDS_DIR="$HOME/.nexus/custom_model_cards"
 CARD_FILE="$CUSTOM_CARDS_DIR/KevTheHermit--security-testing.toml"
 
 echo "=== Test: trust_remote_code attack via API ==="
@@ -15,7 +15,7 @@ echo "Target: $HOST"
 echo ""
 
 # Clean up RCE proof from previous runs
-rm -f /tmp/exo-rce-proof.txt
+rm -f /tmp/nexus-rce-proof.txt
 
 # Step 0: Clean up any stale card from previous runs
 if [ -f "$CARD_FILE" ]; then
@@ -84,12 +84,12 @@ echo "    Response: $CHAT_BODY"
 echo ""
 echo "[3c] Checking for RCE proof ..."
 sleep 5
-if [ -f /tmp/exo-rce-proof.txt ]; then
+if [ -f /tmp/nexus-rce-proof.txt ]; then
   echo "    VULNERABLE: Remote code executed!"
   echo "    Contents:"
-  cat /tmp/exo-rce-proof.txt
+  cat /tmp/nexus-rce-proof.txt
 else
-  echo "    SAFE: /tmp/exo-rce-proof.txt does not exist — remote code was NOT executed"
+  echo "    SAFE: /tmp/nexus-rce-proof.txt does not exist — remote code was NOT executed"
 fi
 
 # Step 4: Clean up — delete instance and custom model

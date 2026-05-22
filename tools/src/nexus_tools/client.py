@@ -1,5 +1,5 @@
 # type: ignore
-"""HTTP client for the exo API."""
+"""HTTP client for the nexus API."""
 
 from __future__ import annotations
 
@@ -10,13 +10,13 @@ from typing import Any
 from urllib.parse import urlencode
 
 
-class ExoHttpError(RuntimeError):
+class NexusHttpError(RuntimeError):
     def __init__(self, status: int, reason: str, body_preview: str):
         super().__init__(f"HTTP {status} {reason}: {body_preview}")
         self.status = status
 
 
-class ExoClient:
+class NexusClient:
     def __init__(self, host: str, port: int, timeout_s: float = 7200.0):
         self.host = host
         self.port = port
@@ -52,7 +52,7 @@ class ExoClient:
             text = raw.decode("utf-8", errors="replace") if raw else ""
 
             if resp.status >= 400:
-                raise ExoHttpError(resp.status, resp.reason, text[:300])
+                raise NexusHttpError(resp.status, resp.reason, text[:300])
 
             if not text:
                 return None
@@ -81,7 +81,7 @@ class ExoClient:
             resp = conn.getresponse()
             if resp.status >= 400:
                 raw = resp.read().decode("utf-8", errors="replace")
-                raise ExoHttpError(resp.status, resp.reason, raw[:300])
+                raise NexusHttpError(resp.status, resp.reason, raw[:300])
             for line in resp:
                 yield line.decode("utf-8", errors="replace")
         finally:
@@ -90,7 +90,7 @@ class ExoClient:
     def get_state_path(self, path: str) -> Any:
         try:
             return self.request_json("GET", f"/state/{path}")
-        except ExoHttpError as e:
+        except NexusHttpError as e:
             if e.status == 404:
                 return None
             raise

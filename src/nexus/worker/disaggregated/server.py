@@ -7,7 +7,7 @@ from typing import BinaryIO, cast
 import msgspec
 from loguru import logger
 
-from exo.worker.disaggregated.protocol import (
+from nexus.worker.disaggregated.protocol import (
     Header,
     read_frame,
     write_error,

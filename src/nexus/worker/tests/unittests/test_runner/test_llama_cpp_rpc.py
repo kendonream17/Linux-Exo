@@ -1,13 +1,13 @@
 from pathlib import Path
 
-from exo.shared.types.chunks import TokenChunk
-from exo.shared.types.common import CommandId, ModelId
-from exo.shared.types.tasks import TaskId, TextGeneration
-from exo.shared.types.text_generation import InputMessage, InputMessageContent
-from exo.shared.types.worker.instances import InstanceId
-from exo.shared.types.worker.runner_response import FinishedResponse
-from exo.worker.engines.llama_cpp import builder
-from exo.worker.engines.llama_cpp.builder import (
+from nexus.shared.types.chunks import TokenChunk
+from nexus.shared.types.common import CommandId, ModelId
+from nexus.shared.types.tasks import TaskId, TextGeneration
+from nexus.shared.types.text_generation import InputMessage, InputMessageContent
+from nexus.shared.types.worker.instances import InstanceId
+from nexus.shared.types.worker.runner_response import FinishedResponse
+from nexus.worker.engines.llama_cpp import builder
+from nexus.worker.engines.llama_cpp.builder import (
     LlamaCppEngine,
     LlamaCppRpcRuntime,
     _request_from_task,
@@ -15,7 +15,7 @@ from exo.worker.engines.llama_cpp.builder import (
 
 
 def _task() -> TextGeneration:
-    from exo.shared.types.text_generation import TextGenerationTaskParams
+    from nexus.shared.types.text_generation import TextGenerationTaskParams
 
     return TextGeneration(
         task_id=TaskId("task"),
@@ -41,8 +41,8 @@ def test_llama_rpc_runtime_builds_server_command(monkeypatch, tmp_path: Path) ->
     gguf = model_dir / "model.gguf"
     gguf.write_bytes(b"gguf")
     monkeypatch.setattr(builder, "llama_server_binary", lambda: "/bin/llama-server")
-    monkeypatch.setattr("exo.utils.llama_cpp.EXO_MODELS_DIRS", (tmp_path,))
-    monkeypatch.setattr("exo.utils.llama_cpp.EXO_MODELS_READ_ONLY_DIRS", ())
+    monkeypatch.setattr("nexus.utils.llama_cpp.NEXUS_MODELS_DIRS", (tmp_path,))
+    monkeypatch.setattr("nexus.utils.llama_cpp.NEXUS_MODELS_READ_ONLY_DIRS", ())
 
     runtime = LlamaCppRpcRuntime(
         model_id=ModelId("local/model"),

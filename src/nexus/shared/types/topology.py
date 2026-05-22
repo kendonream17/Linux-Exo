@@ -1,9 +1,9 @@
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from exo.shared.types.common import NodeId
-from exo.shared.types.multiaddr import Multiaddr
-from exo.utils.pydantic_ext import FrozenModel
+from nexus.shared.types.common import NodeId
+from nexus.shared.types.multiaddr import Multiaddr
+from nexus.utils.pydantic_ext import FrozenModel
 
 
 @dataclass(frozen=True)

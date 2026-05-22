@@ -10,17 +10,17 @@ import mlx.core as mx
 import pytest
 from mlx_lm.models.cache import KVCache
 
-import exo.worker.engines.mlx.disaggregated.serve as mlx_serve_mod
-from exo.worker.disaggregated.protocol import (
+import nexus.worker.engines.mlx.disaggregated.serve as mlx_serve_mod
+from nexus.worker.disaggregated.protocol import (
     Done,
     Header,
     KVChunk,
     read_header,
     read_message,
 )
-from exo.worker.disaggregated.server import PrefillRequest
-from exo.worker.engines.mlx.cache import KVPrefixCache
-from exo.worker.engines.mlx.disaggregated.adapter import write_cache_to_wire
+from nexus.worker.disaggregated.server import PrefillRequest
+from nexus.worker.engines.mlx.cache import KVPrefixCache
+from nexus.worker.engines.mlx.disaggregated.adapter import write_cache_to_wire
 
 N_HEADS = 2
 HEAD_DIM = 4

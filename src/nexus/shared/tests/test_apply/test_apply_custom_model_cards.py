@@ -1,13 +1,13 @@
-from exo.shared.apply import apply
-from exo.shared.models.model_cards import ModelCard, ModelTask
-from exo.shared.types.common import ModelId
-from exo.shared.types.events import (
+from nexus.shared.apply import apply
+from nexus.shared.models.model_cards import ModelCard, ModelTask
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.events import (
     CustomModelCardAdded,
     CustomModelCardDeleted,
     IndexedEvent,
 )
-from exo.shared.types.memory import Memory
-from exo.shared.types.state import State
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.state import State
 
 
 def _model_card(model_id: ModelId) -> ModelCard:

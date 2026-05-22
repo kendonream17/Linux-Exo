@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
 if TYPE_CHECKING:
-    from exo.worker.engines.mlx.vision import VisionProcessor
+    from nexus.worker.engines.mlx.vision import VisionProcessor
 
 # Monkey-patch for transformers 5.x compatibility
 # Kimi's tokenization_kimi.py imports bytes_to_unicode from the old location
@@ -29,8 +29,8 @@ from mlx_lm.models.cache import KVCache
 from mlx_lm.models.deepseek_v3 import DeepseekV3Model
 from mlx_lm.tokenizer_utils import TokenizerWrapper
 
-from exo.shared.models.model_cards import ModelId
-from exo.worker.engines.mlx.constants import TRUST_REMOTE_CODE
+from nexus.shared.models.model_cards import ModelId
+from nexus.worker.engines.mlx.constants import TRUST_REMOTE_CODE
 
 try:
     from mlx_lm.tokenizer_utils import load_tokenizer
@@ -42,37 +42,40 @@ import mlx.nn as nn
 from mlx_lm.utils import load_model
 from pydantic import RootModel
 
-from exo.download.download_utils import build_model_path
-from exo.shared.types.common import Host
-from exo.shared.types.memory import Memory
-from exo.shared.types.tasks import TaskId, TextGeneration
-from exo.shared.types.text_generation import ChatTemplateValue, TextGenerationTaskParams
-from exo.shared.types.worker.instances import (
+from nexus.download.download_utils import build_model_path
+from nexus.shared.types.common import Host
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.tasks import TaskId, TextGeneration
+from nexus.shared.types.text_generation import (
+    ChatTemplateValue,
+    TextGenerationTaskParams,
+)
+from nexus.shared.types.worker.instances import (
     BoundInstance,
     MlxJacclInstance,
     MlxRingInstance,
 )
-from exo.shared.types.worker.runner_response import ModelLoadingResponse
-from exo.shared.types.worker.shards import (
+from nexus.shared.types.worker.runner_response import ModelLoadingResponse
+from nexus.shared.types.worker.shards import (
     CfgShardMetadata,
     PipelineShardMetadata,
     ShardMetadata,
     TensorShardMetadata,
 )
-from exo.utils.platform.linux import (
+from nexus.utils.platform.linux import (
     ensure_linux_mlx_gpp14_shim,
     linux_cxx_major,
     linux_default_gpp_major,
     linux_mlx_recommended_cxx,
 )
-from exo.worker.engines.mlx.auto_parallel import (
+from nexus.worker.engines.mlx.auto_parallel import (
     get_inner_model,
     get_layers,
     pipeline_auto_parallel,
     tensor_auto_parallel,
 )
-from exo.worker.engines.mlx.types import Model
-from exo.worker.runner.bootstrap import logger
+from nexus.worker.engines.mlx.types import Model
+from nexus.worker.runner.bootstrap import logger
 
 
 def _assert_linux_mlx_jit_compiler_ready() -> None:
@@ -91,7 +94,7 @@ def _assert_linux_mlx_jit_compiler_ready() -> None:
     if cxx_major >= 15:
         recommended = linux_mlx_recommended_cxx()
         hint = (
-            f"Set CXX={recommended} and restart exo."
+            f"Set CXX={recommended} and restart nexus."
             if recommended is not None
             else "Install g++-14 and restart with CXX=g++-14."
         )
@@ -249,7 +252,7 @@ def load_mlx_items(
     vision_config = bound_instance.bound_shard.model_card.vision
 
     if vision_config is not None:
-        from exo.worker.engines.mlx.vision import VisionProcessor
+        from nexus.worker.engines.mlx.vision import VisionProcessor
 
         vision_start_time = time.perf_counter()
         try:
@@ -603,7 +606,7 @@ def render_chat_template(
         formatted_messages = formatted_messages[:-1]
 
     if _needs_dsml_encoding(task_params):
-        from exo.worker.engines.mlx.vendor.dsml_encoding import encode_messages
+        from nexus.worker.engines.mlx.vendor.dsml_encoding import encode_messages
 
         prompt = encode_messages(
             messages=formatted_messages,
@@ -618,7 +621,7 @@ def render_chat_template(
         return prompt
 
     if _needs_v4_encoding(task_params):
-        from exo.worker.engines.mlx.vendor.deepseek_v4_encoding import (
+        from nexus.worker.engines.mlx.vendor.deepseek_v4_encoding import (
             encode_messages as encode_messages_v4,
         )
 

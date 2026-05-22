@@ -1,9 +1,9 @@
-Package: exo-worker
+Package: nexus-worker
 Version: 0.3.70
 Section: python
 Priority: optional
 Architecture: amd64
-Maintainer: Exo Linux Fork <maintainers@example.invalid>
-Depends: exo-common (= 0.3.70), python3, systemd
-Description: Exo Linux inference worker service
+Maintainer: Kendon Ream <kendonream@gmail.com>
+Depends: nexus-common (= 0.3.70), python3, systemd
+Description: Nexus Linux inference worker service
  Worker service that reports Linux CPU/GPU capacity and runs assigned shards.

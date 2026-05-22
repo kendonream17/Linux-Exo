@@ -6,20 +6,20 @@ import anyio
 from anyio import fail_after, to_thread
 from loguru import logger
 
-from exo.api.types import ImageEditsTaskParams
-from exo.download.download_utils import is_read_only_model_dir, resolve_existing_model
-from exo.shared.apply import apply
-from exo.shared.constants import EXO_MAX_INSTANCE_RETRIES
-from exo.shared.models.model_cards import ModelId, card_cache
-from exo.shared.types.chunks import InputImageChunk
-from exo.shared.types.commands import (
+from nexus.api.types import ImageEditsTaskParams
+from nexus.download.download_utils import is_read_only_model_dir, resolve_existing_model
+from nexus.shared.apply import apply
+from nexus.shared.constants import NEXUS_MAX_INSTANCE_RETRIES
+from nexus.shared.models.model_cards import ModelId, card_cache
+from nexus.shared.types.chunks import InputImageChunk
+from nexus.shared.types.commands import (
     DeleteInstance,
     ForwarderCommand,
     ForwarderDownloadCommand,
     StartDownload,
 )
-from exo.shared.types.common import CommandId, NodeId, SystemId
-from exo.shared.types.events import (
+from nexus.shared.types.common import CommandId, NodeId, SystemId
+from nexus.shared.types.events import (
     Event,
     IndexedEvent,
     InputChunkReceived,
@@ -31,9 +31,9 @@ from exo.shared.types.events import (
     TopologyEdgeCreated,
     TopologyEdgeDeleted,
 )
-from exo.shared.types.multiaddr import Multiaddr
-from exo.shared.types.state import State
-from exo.shared.types.tasks import (
+from nexus.shared.types.multiaddr import Multiaddr
+from nexus.shared.types.state import State
+from nexus.shared.types.tasks import (
     CancelTask,
     CreateRunner,
     DownloadModel,
@@ -44,18 +44,18 @@ from exo.shared.types.tasks import (
     TaskStatus,
     TextGeneration,
 )
-from exo.shared.types.text_generation import Base64Image, Base64ImageHash
-from exo.shared.types.topology import Connection, SocketConnection
-from exo.shared.types.worker.downloads import DownloadCompleted
-from exo.shared.types.worker.instances import InstanceId
-from exo.shared.types.worker.runners import RunnerId
-from exo.utils.channels import Receiver, Sender, channel
-from exo.utils.info_gatherer.info_gatherer import GatheredInfo, InfoGatherer
-from exo.utils.info_gatherer.net_profile import check_reachable
-from exo.utils.keyed_backoff import KeyedBackoff
-from exo.utils.task_group import TaskGroup
-from exo.worker.plan import plan
-from exo.worker.runner.supervisor import RunnerSupervisor
+from nexus.shared.types.text_generation import Base64Image, Base64ImageHash
+from nexus.shared.types.topology import Connection, SocketConnection
+from nexus.shared.types.worker.downloads import DownloadCompleted
+from nexus.shared.types.worker.instances import InstanceId
+from nexus.shared.types.worker.runners import RunnerId
+from nexus.utils.channels import Receiver, Sender, channel
+from nexus.utils.info_gatherer.info_gatherer import GatheredInfo, InfoGatherer
+from nexus.utils.info_gatherer.net_profile import check_reachable
+from nexus.utils.keyed_backoff import KeyedBackoff
+from nexus.utils.task_group import TaskGroup
+from nexus.worker.plan import plan
+from nexus.worker.runner.supervisor import RunnerSupervisor
 
 
 class Worker:
@@ -205,9 +205,9 @@ class Worker:
 
             if isinstance(task, CreateRunner):
                 iid = task.instance_id
-                if self._instance_backoff.attempts(iid) >= EXO_MAX_INSTANCE_RETRIES:
+                if self._instance_backoff.attempts(iid) >= NEXUS_MAX_INSTANCE_RETRIES:
                     logger.warning(
-                        f"Instance {iid} exceeded {EXO_MAX_INSTANCE_RETRIES} retries, requesting deletion"
+                        f"Instance {iid} exceeded {NEXUS_MAX_INSTANCE_RETRIES} retries, requesting deletion"
                     )
                     await self.command_sender.send(
                         ForwarderCommand(

@@ -5,9 +5,9 @@ from typing import Literal, Self
 
 import psutil
 
-from exo.shared.types.common import BackendName, Host
-from exo.shared.types.memory import Memory
-from exo.utils.pydantic_ext import FrozenModel
+from nexus.shared.types.common import BackendName, Host
+from nexus.shared.types.memory import Memory
+from nexus.utils.pydantic_ext import FrozenModel
 
 
 class MemoryUsage(FrozenModel):

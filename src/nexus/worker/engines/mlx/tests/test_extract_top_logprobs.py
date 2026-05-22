@@ -5,7 +5,7 @@ from unittest.mock import MagicMock
 import mlx.core as mx
 import pytest
 
-from exo.worker.engines.mlx.generator.generate import extract_top_logprobs
+from nexus.worker.engines.mlx.generator.generate import extract_top_logprobs
 
 
 def _mock_tokenizer() -> MagicMock:

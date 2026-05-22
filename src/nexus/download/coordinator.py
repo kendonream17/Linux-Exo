@@ -7,39 +7,39 @@ import anyio
 from anyio import BrokenResourceError, ClosedResourceError, current_time, to_thread
 from loguru import logger
 
-from exo.download.download_utils import (
+from nexus.download.download_utils import (
     RepoDownloadProgress,
     delete_model,
     is_read_only_model_dir,
     map_repo_download_progress_to_download_progress_data,
     resolve_existing_model,
 )
-from exo.download.shard_downloader import ShardDownloader
-from exo.shared.constants import EXO_DEFAULT_MODELS_DIR, EXO_MODELS_READ_ONLY_DIRS
-from exo.shared.models import model_cards
-from exo.shared.models.model_cards import ModelId
-from exo.shared.types.commands import (
+from nexus.download.shard_downloader import ShardDownloader
+from nexus.shared.constants import NEXUS_DEFAULT_MODELS_DIR, NEXUS_MODELS_READ_ONLY_DIRS
+from nexus.shared.models import model_cards
+from nexus.shared.models.model_cards import ModelId
+from nexus.shared.types.commands import (
     CancelDownload,
     DeleteDownload,
     ForwarderDownloadCommand,
     StartDownload,
 )
-from exo.shared.types.common import NodeId
-from exo.shared.types.events import (
+from nexus.shared.types.common import NodeId
+from nexus.shared.types.events import (
     Event,
     NodeDownloadProgress,
 )
-from exo.shared.types.memory import Memory
-from exo.shared.types.worker.downloads import (
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.worker.downloads import (
     DownloadCompleted,
     DownloadFailed,
     DownloadOngoing,
     DownloadPending,
     DownloadProgress,
 )
-from exo.shared.types.worker.shards import PipelineShardMetadata, ShardMetadata
-from exo.utils.channels import Receiver, Sender
-from exo.utils.task_group import TaskGroup
+from nexus.shared.types.worker.shards import PipelineShardMetadata, ShardMetadata
+from nexus.utils.channels import Receiver, Sender
+from nexus.utils.task_group import TaskGroup
 
 
 @dataclass
@@ -65,7 +65,7 @@ class DownloadCoordinator:
 
     @staticmethod
     def _default_model_dir(model_id: ModelId) -> str:
-        return str(EXO_DEFAULT_MODELS_DIR / model_id.normalize())
+        return str(NEXUS_DEFAULT_MODELS_DIR / model_id.normalize())
 
     def _completed_from_path(
         self,
@@ -422,7 +422,7 @@ class DownloadCoordinator:
                         NodeDownloadProgress(download_progress=status)
                     )
                 # Scan read-only directories for pre-downloaded models
-                if EXO_MODELS_READ_ONLY_DIRS:
+                if NEXUS_MODELS_READ_ONLY_DIRS:
                     for card in await model_cards.card_cache.list_all():
                         mid = card.model_id
                         if mid in self.active_downloads:

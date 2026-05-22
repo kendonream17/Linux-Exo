@@ -5,7 +5,7 @@ import pytest
 from anyio import fail_after
 from loguru import logger
 
-from exo.utils.channels import MpReceiver, MpSender, mp_channel
+from nexus.utils.channels import MpReceiver, MpSender, mp_channel
 
 
 def foo(recv: MpReceiver[str]):

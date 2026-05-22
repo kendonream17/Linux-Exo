@@ -195,7 +195,7 @@
   onDestroy(stopPolling);
 </script>
 
-<div class="min-h-screen bg-exo-dark-gray flex flex-col">
+<div class="min-h-screen bg-nexus-dark-gray flex flex-col">
   <HeaderNav showHome={true} />
 
   <main
@@ -207,20 +207,20 @@
         <h1 class="text-white text-xl md:text-2xl font-semibold tracking-wide mb-2">
           Local Models
         </h1>
-        <p class="text-exo-light-gray/60 text-sm">
+        <p class="text-nexus-light-gray/60 text-sm">
           Download and manage GGUF models stored on this machine.
         </p>
       </div>
       <button
         type="button"
         onclick={fetchModels}
-        class="self-start md:self-auto px-3 py-2 text-xs font-mono uppercase tracking-wider border border-exo-yellow/30 text-exo-yellow rounded hover:bg-exo-yellow/10"
+        class="self-start md:self-auto px-3 py-2 text-xs font-mono uppercase tracking-wider border border-nexus-yellow/30 text-nexus-yellow rounded hover:bg-nexus-yellow/10"
       >
         Refresh
       </button>
     </div>
 
-    <section class="border border-exo-yellow/10 bg-black/20 rounded-lg p-4 mb-8">
+    <section class="border border-nexus-yellow/10 bg-black/20 rounded-lg p-4 mb-8">
       <h2 class="text-sm font-mono uppercase tracking-wider text-white/70 mb-3">
         Import GGUF
       </h2>
@@ -232,7 +232,7 @@
             if (e.key === "Enter") listGgufFiles();
           }}
           placeholder="Hugging Face GGUF repo or URL"
-          class="flex-1 bg-exo-black/60 border border-white/10 rounded px-3 py-2 text-sm font-mono text-white placeholder-white/30 focus:outline-none focus:border-exo-yellow/50"
+          class="flex-1 bg-nexus-black/60 border border-white/10 rounded px-3 py-2 text-sm font-mono text-white placeholder-white/30 focus:outline-none focus:border-nexus-yellow/50"
         />
         <button
           type="button"
@@ -248,7 +248,7 @@
         <div class="flex flex-col md:flex-row gap-2 mt-3">
           <select
             bind:value={selectedFile}
-            class="flex-1 bg-exo-black/60 border border-white/10 rounded px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-exo-yellow/50"
+            class="flex-1 bg-nexus-black/60 border border-white/10 rounded px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-nexus-yellow/50"
           >
             {#each ggufFiles as file}
               <option value={file.filename}>
@@ -260,7 +260,7 @@
             type="button"
             onclick={startDownload}
             disabled={!selectedFile}
-            class="px-4 py-2 text-xs font-mono uppercase tracking-wider bg-exo-yellow/10 text-exo-yellow border border-exo-yellow/30 rounded hover:bg-exo-yellow/20 disabled:opacity-50"
+            class="px-4 py-2 text-xs font-mono uppercase tracking-wider bg-nexus-yellow/10 text-nexus-yellow border border-nexus-yellow/30 rounded hover:bg-nexus-yellow/20 disabled:opacity-50"
           >
             Download
           </button>
@@ -288,7 +288,7 @@
             </div>
             <div class="h-2 bg-white/10 rounded overflow-hidden">
               <div
-                class="h-full bg-exo-yellow transition-all"
+                class="h-full bg-nexus-yellow transition-all"
                 style="width: {job.status === 'completed'
                   ? 100
                   : jobPercentage(job)}%"
@@ -340,7 +340,7 @@
                   <button
                     type="button"
                     onclick={() => copy(model.id, "model id")}
-                    class="px-2 py-1 rounded border border-white/10 text-white/55 hover:text-exo-yellow hover:border-exo-yellow/30 text-xs font-mono"
+                    class="px-2 py-1 rounded border border-white/10 text-white/55 hover:text-nexus-yellow hover:border-nexus-yellow/30 text-xs font-mono"
                   >
                     Copy ID
                   </button>

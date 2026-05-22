@@ -6,13 +6,13 @@ from collections.abc import AsyncGenerator
 from itertools import count
 from typing import Any
 
-from exo.api.adapters.chat_completions import (
+from nexus.api.adapters.chat_completions import (
     default_linux_max_output_tokens,
     extract_base64_from_data_url,
     fetch_image_url,
 )
-from exo.api.types import Usage
-from exo.api.types.openai_responses import (
+from nexus.api.types import Usage
+from nexus.api.types.openai_responses import (
     ApplyPatchCallInputItem,
     ApplyPatchCallOutputInputItem,
     CodeInterpreterCallInputItem,
@@ -69,15 +69,15 @@ from exo.api.types.openai_responses import (
     ToolSearchOutputInputItem,
     WebSearchCallInputItem,
 )
-from exo.shared.logging import logger
-from exo.shared.types.chunks import (
+from nexus.shared.logging import logger
+from nexus.shared.types.chunks import (
     ErrorChunk,
     PrefillProgressChunk,
     TokenChunk,
     ToolCallChunk,
 )
-from exo.shared.types.common import CommandId
-from exo.shared.types.text_generation import (
+from nexus.shared.types.common import CommandId
+from nexus.shared.types.text_generation import (
     Base64Image,
     InputMessage,
     InputMessageContent,

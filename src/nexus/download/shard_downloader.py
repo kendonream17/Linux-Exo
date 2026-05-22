@@ -5,10 +5,10 @@ from datetime import timedelta
 from pathlib import Path
 from typing import AsyncIterator, Callable
 
-from exo.download.download_utils import RepoDownloadProgress
-from exo.shared.models.model_cards import ModelCard, ModelId, ModelTask
-from exo.shared.types.memory import Memory
-from exo.shared.types.worker.shards import (
+from nexus.download.download_utils import RepoDownloadProgress
+from nexus.shared.models.model_cards import ModelCard, ModelId, ModelTask
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.worker.shards import (
     PipelineShardMetadata,
     ShardMetadata,
 )

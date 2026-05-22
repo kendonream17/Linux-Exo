@@ -2,12 +2,12 @@ import json
 from collections.abc import Generator
 from typing import Any, cast
 
-from exo.shared.types.common import ModelId
-from exo.shared.types.worker.runner_response import (
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.worker.runner_response import (
     GenerationResponse,
     ToolCallResponse,
 )
-from exo.worker.engines.mlx.vendor.dsml_encoding import (
+from nexus.worker.engines.mlx.vendor.dsml_encoding import (
     ASSISTANT_TOKEN,
     BOS_TOKEN,
     DSML_TOKEN,
@@ -20,7 +20,7 @@ from exo.worker.engines.mlx.vendor.dsml_encoding import (
     encode_messages,
     parse_dsml_output,
 )
-from exo.worker.runner.llm_inference.model_output_parsers import (
+from nexus.worker.runner.llm_inference.model_output_parsers import (
     parse_deepseek_v4,
     parse_deepseek_v32,
     parse_thinking_models,
@@ -1007,12 +1007,12 @@ class TestMultiTurnThinkingPrompt:
 
 class TestApplyChatTemplateWithToolCalls:
     def test_dsml_encoding_with_tool_calls_in_history(self):
-        from exo.shared.types.text_generation import (
+        from nexus.shared.types.text_generation import (
             InputMessage,
             InputMessageContent,
             TextGenerationTaskParams,
         )
-        from exo.worker.engines.mlx.utils_mlx import apply_chat_template
+        from nexus.worker.engines.mlx.utils_mlx import apply_chat_template
 
         chat_template_messages: list[dict[str, Any]] = [
             {"role": "system", "content": "You are a helpful assistant."},
@@ -1084,7 +1084,7 @@ class TestE2EDeepseekV4ToolCallParsing:
             "parameter",
             ' name="filePath" string="true"',
             ">",
-            "/Users/l2/PycharmProjects/exo",
+            "/Users/l2/PycharmProjects/nexus",
             "</",
             DSML_TOKEN,
             "parameter",
@@ -1113,7 +1113,7 @@ class TestE2EDeepseekV4ToolCallParsing:
         assert len(tool_calls) == 1
         assert tool_calls[0].name == "read"
         args = cast(dict[str, str], json.loads(tool_calls[0].arguments))
-        assert args == {"filePath": "/Users/l2/PycharmProjects/exo"}
+        assert args == {"filePath": "/Users/l2/PycharmProjects/nexus"}
 
     def test_v4_tool_call_after_thinking_block(self):
         """V4 reasoning models start in `<think>` and emit DSML tool calls
@@ -1141,7 +1141,7 @@ class TestE2EDeepseekV4ToolCallParsing:
             "parameter",
             ' name="filePath" string="true"',
             ">",
-            "/Users/l2/PycharmProjects/exo",
+            "/Users/l2/PycharmProjects/nexus",
             "</",
             DSML_TOKEN,
             "parameter",
@@ -1179,4 +1179,4 @@ class TestE2EDeepseekV4ToolCallParsing:
         assert len(tool_calls) == 1
         assert tool_calls[0].name == "read"
         args = cast(dict[str, str], json.loads(tool_calls[0].arguments))
-        assert args == {"filePath": "/Users/l2/PycharmProjects/exo"}
+        assert args == {"filePath": "/Users/l2/PycharmProjects/nexus"}

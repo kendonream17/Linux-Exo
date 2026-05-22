@@ -10,8 +10,8 @@ from typing import Final
 
 import pytest
 
-import exo.utils.pidfile as pidfile
-from exo.utils.pidfile import acquire_exo_pidfile
+import nexus.utils.pidfile as pidfile
+from nexus.utils.pidfile import acquire_nexus_pidfile
 
 _CHILD_ACQUIRE_PIDFILE_SCRIPT: Final = textwrap.dedent(
     """
@@ -19,12 +19,12 @@ _CHILD_ACQUIRE_PIDFILE_SCRIPT: Final = textwrap.dedent(
     from pathlib import Path
     from unittest.mock import patch
 
-    import exo.utils.pidfile as pidfile
-    from exo.utils.pidfile import PidfileLockError, acquire_exo_pidfile
+    import nexus.utils.pidfile as pidfile
+    from nexus.utils.pidfile import PidfileLockError, acquire_nexus_pidfile
 
-    with patch.object(pidfile, "EXO_PID_FILE", Path(sys.argv[1])):
+    with patch.object(pidfile, "NEXUS_PID_FILE", Path(sys.argv[1])):
         try:
-            handle = acquire_exo_pidfile()
+            handle = acquire_nexus_pidfile()
         except PidfileLockError as exception:
             print(str(exception))
             raise SystemExit(73) from exception
@@ -35,7 +35,7 @@ _CHILD_ACQUIRE_PIDFILE_SCRIPT: Final = textwrap.dedent(
 
 
 def _use_pidfile_path(monkeypatch: pytest.MonkeyPatch, path: Path) -> None:
-    monkeypatch.setattr(pidfile, "EXO_PID_FILE", path)
+    monkeypatch.setattr(pidfile, "NEXUS_PID_FILE", path)
 
 
 def _run_child_acquire_pidfile(path: Path) -> subprocess.CompletedProcess[str]:
@@ -47,14 +47,14 @@ def _run_child_acquire_pidfile(path: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
-def test_acquire_exo_pidfile_writes_current_pid_and_removes_on_drop(
+def test_acquire_nexus_pidfile_writes_current_pid_and_removes_on_drop(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    path = tmp_path / "exo.pid"
+    path = tmp_path / "nexus.pid"
     _use_pidfile_path(monkeypatch, path)
 
-    handle = acquire_exo_pidfile()
+    handle = acquire_nexus_pidfile()
     assert path.read_text() == str(os.getpid())
 
     del handle
@@ -63,18 +63,18 @@ def test_acquire_exo_pidfile_writes_current_pid_and_removes_on_drop(
     assert not path.exists()
 
 
-def test_acquire_exo_pidfile_rejects_second_process(
+def test_acquire_nexus_pidfile_rejects_second_process(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    path = tmp_path / "exo.pid"
+    path = tmp_path / "nexus.pid"
     _use_pidfile_path(monkeypatch, path)
 
-    handle = acquire_exo_pidfile()
+    handle = acquire_nexus_pidfile()
     try:
         blocked_child = _run_child_acquire_pidfile(path)
         assert blocked_child.returncode == 73
-        assert "Failed to acquire EXO pidfile" in blocked_child.stdout
+        assert "Failed to acquire Nexus pidfile" in blocked_child.stdout
     finally:
         del handle
         gc.collect()

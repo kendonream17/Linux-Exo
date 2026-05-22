@@ -1,9 +1,9 @@
-Package: exo-common
+Package: nexus-common
 Version: 0.3.70
 Section: python
 Priority: optional
 Architecture: all
-Maintainer: Exo Linux Fork <maintainers@example.invalid>
+Maintainer: Kendon Ream <kendonream@gmail.com>
 Depends: python3, ca-certificates
-Description: shared files for Exo Linux distributed inference
- Shared configuration, data, cache, and log directory ownership for Exo.
+Description: shared files for Nexus Linux distributed inference
+ Shared configuration, data, cache, and log directory ownership for Nexus.

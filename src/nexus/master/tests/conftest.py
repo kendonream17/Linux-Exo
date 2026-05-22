@@ -1,10 +1,10 @@
-from exo.shared.types.multiaddr import Multiaddr
-from exo.shared.types.profiling import (
+from nexus.shared.types.multiaddr import Multiaddr
+from nexus.shared.types.profiling import (
     MemoryUsage,
     NetworkInterfaceInfo,
     NodeNetworkInfo,
 )
-from exo.shared.types.topology import RDMAConnection, SocketConnection
+from nexus.shared.types.topology import RDMAConnection, SocketConnection
 
 
 def create_node_memory(memory: int) -> MemoryUsage:

@@ -1,14 +1,14 @@
-import exo.worker.plan as plan_mod
-from exo.shared.types.tasks import StartWarmup
-from exo.shared.types.worker.instances import BoundInstance
-from exo.shared.types.worker.runners import (
+import nexus.worker.plan as plan_mod
+from nexus.shared.types.tasks import StartWarmup
+from nexus.shared.types.worker.instances import BoundInstance
+from nexus.shared.types.worker.runners import (
     RunnerIdle,
     RunnerLoaded,
     RunnerLoading,
     RunnerWarmingUp,
 )
-from exo.utils.keyed_backoff import KeyedBackoff
-from exo.worker.tests.constants import (
+from nexus.utils.keyed_backoff import KeyedBackoff
+from nexus.worker.tests.constants import (
     INSTANCE_1_ID,
     MODEL_A_ID,
     NODE_A,
@@ -18,7 +18,7 @@ from exo.worker.tests.constants import (
     RUNNER_2_ID,
     RUNNER_3_ID,
 )
-from exo.worker.tests.unittests.conftest import (
+from nexus.worker.tests.unittests.conftest import (
     FakeRunnerSupervisor,
     get_mlx_ring_instance,
     get_pipeline_shard_metadata,

@@ -1,16 +1,16 @@
 from collections.abc import Generator
 
-from exo.api.types import (
+from nexus.api.types import (
     CompletionTokensDetails,
     FinishReason,
     PromptTokensDetails,
     Usage,
 )
-from exo.shared.types.worker.runner_response import (
+from nexus.shared.types.worker.runner_response import (
     GenerationResponse,
     ToolCallResponse,
 )
-from exo.worker.runner.llm_inference.model_output_parsers import (
+from nexus.worker.runner.llm_inference.model_output_parsers import (
     count_reasoning_tokens,
     parse_gpt_oss,
 )

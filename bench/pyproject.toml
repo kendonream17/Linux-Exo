@@ -1,7 +1,9 @@
 [project]
-name = "exo-bench"
+name = "nexus-bench"
 version = "0.1.0"
-description = "Benchmarking tool for exo distributed inference"
+description = "Benchmarking tool for nexus distributed inference"
+authors = [{ name = "Kendon Ream", email = "kendonream@gmail.com" }]
+maintainers = [{ name = "Kendon Ream", email = "kendonream@gmail.com" }]
 requires-python = ">=3.13"
 dependencies = [
   "httpx>=0.27.0",
@@ -17,6 +19,10 @@ dependencies = [
   "human-eval>=1.0.3",
   "numpy>=1.24.0",
 ]
+
+[project.urls]
+Homepage = "https://www.zaydeindustries.com"
+Repository = "https://www.zaydeindustries.com"
 
 [build-system]
 requires = ["hatchling"]

@@ -12,11 +12,11 @@ from _pytest.capture import CaptureFixture
 from anyio import EndOfStream, create_task_group, fail_after
 from pytest import MonkeyPatch
 
-import exo.utils.async_process as async_process
-from exo.utils.async_process import (
+import nexus.utils.async_process as async_process
+from nexus.utils.async_process import (
     AsyncProcess,
 )
-from exo.utils.channels import MpSender, Receiver, mp_channel
+from nexus.utils.channels import MpSender, Receiver, mp_channel
 
 
 def _write_to_stdio(prefix: str, *, stderr_suffix: str) -> None:

@@ -13,7 +13,7 @@ from mlx_lm.generate import (
 from mlx_lm.sample_utils import make_logits_processors, make_sampler
 from mlx_lm.tokenizer_utils import TokenizerWrapper
 
-from exo.api.types import (
+from nexus.api.types import (
     CompletionTokensDetails,
     FinishReason,
     GenerationStats,
@@ -21,17 +21,17 @@ from exo.api.types import (
     TopLogprobItem,
     Usage,
 )
-from exo.shared.types.common import ModelId
-from exo.shared.types.memory import Memory
-from exo.shared.types.text_generation import (
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.text_generation import (
     InputMessage,
     InputMessageContent,
     TextGenerationTaskParams,
 )
-from exo.shared.types.worker.runner_response import (
+from nexus.shared.types.worker.runner_response import (
     GenerationResponse,
 )
-from exo.worker.engines.mlx.auto_parallel import (
+from nexus.worker.engines.mlx.auto_parallel import (
     PipelineFirstLayer,
     PipelineLastLayer,
     clear_prefill_sends,
@@ -39,7 +39,7 @@ from exo.worker.engines.mlx.auto_parallel import (
     set_pipeline_prefill,
     set_pipeline_queue_sends,
 )
-from exo.worker.engines.mlx.cache import (
+from nexus.worker.engines.mlx.cache import (
     CacheSnapshot,
     KVPrefixCache,
     copy_snapshot_entry,
@@ -49,28 +49,28 @@ from exo.worker.engines.mlx.cache import (
     make_kv_cache,
     snapshot_ssm_states,
 )
-from exo.worker.engines.mlx.constants import (
+from nexus.worker.engines.mlx.constants import (
     DEFAULT_TOP_LOGPROBS,
     KV_BITS,
     KV_GROUP_SIZE,
     MAX_TOKENS,
 )
-from exo.worker.engines.mlx.generator.remote_prefill import remote_prefill
-from exo.worker.engines.mlx.types import KVCacheType, Model
-from exo.worker.engines.mlx.utils_mlx import (
+from nexus.worker.engines.mlx.generator.remote_prefill import remote_prefill
+from nexus.worker.engines.mlx.types import KVCacheType, Model
+from nexus.worker.engines.mlx.utils_mlx import (
     apply_chat_template,
     fix_unmatched_think_end_tokens,
     mx_barrier,
     system_prompt_token_count,
 )
-from exo.worker.engines.mlx.vision import (
+from nexus.worker.engines.mlx.vision import (
     MediaRegion,
     VisionProcessor,
     VisionResult,
     get_inner_model,
     prepare_vision,
 )
-from exo.worker.runner.bootstrap import logger
+from nexus.worker.runner.bootstrap import logger
 
 REMOTE_PREFILL_MIN_TOKENS = 1000
 

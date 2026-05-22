@@ -1,9 +1,15 @@
 [project]
-name = "exo-tools"
+name = "nexus-tools"
 version = "0.1.0"
-description = "Shared tooling for interacting with exo clusters"
+description = "Shared tooling for interacting with nexus clusters"
+authors = [{ name = "Kendon Ream", email = "kendonream@gmail.com" }]
+maintainers = [{ name = "Kendon Ream", email = "kendonream@gmail.com" }]
 requires-python = ">=3.13"
 dependencies = ["loguru>=0.7.3"]
+
+[project.urls]
+Homepage = "https://www.zaydeindustries.com"
+Repository = "https://www.zaydeindustries.com"
 
 [build-system]
 requires = ["hatchling"]

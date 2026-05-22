@@ -3,22 +3,22 @@ from typing import cast
 import anyio
 import pytest
 
-from exo.shared.models.model_cards import ModelId
-from exo.shared.types.chunks import ErrorChunk
-from exo.shared.types.common import CommandId, NodeId
-from exo.shared.types.events import ChunkGenerated, Event, RunnerStatusUpdated
-from exo.shared.types.tasks import Task, TaskId, TextGeneration
-from exo.shared.types.text_generation import (
+from nexus.shared.models.model_cards import ModelId
+from nexus.shared.types.chunks import ErrorChunk
+from nexus.shared.types.common import CommandId, NodeId
+from nexus.shared.types.events import ChunkGenerated, Event, RunnerStatusUpdated
+from nexus.shared.types.tasks import Task, TaskId, TextGeneration
+from nexus.shared.types.text_generation import (
     InputMessage,
     InputMessageContent,
     TextGenerationTaskParams,
 )
-from exo.shared.types.worker.instances import BoundInstance, InstanceId
-from exo.shared.types.worker.runners import RunnerFailed, RunnerId
-from exo.utils.async_process import AsyncProcess
-from exo.utils.channels import channel, mp_channel
-from exo.worker.runner.supervisor import RunnerStdioHandler, RunnerSupervisor
-from exo.worker.tests.unittests.conftest import get_bound_mlx_ring_instance
+from nexus.shared.types.worker.instances import BoundInstance, InstanceId
+from nexus.shared.types.worker.runners import RunnerFailed, RunnerId
+from nexus.utils.async_process import AsyncProcess
+from nexus.utils.channels import channel, mp_channel
+from nexus.worker.runner.supervisor import RunnerStdioHandler, RunnerSupervisor
+from nexus.worker.tests.unittests.conftest import get_bound_mlx_ring_instance
 
 
 class _DeadProcess:

@@ -16,9 +16,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "E0140D0E2ED1F79A001F3171"
-               BuildableName = "EXO.app"
-               BlueprintName = "EXO"
-               ReferencedContainer = "container:EXO.xcodeproj">
+               BuildableName = "Nexus.app"
+               BlueprintName = "Nexus"
+               ReferencedContainer = "container:Nexus.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -36,9 +36,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "E0140D1F2ED1F79B001F3171"
-               BuildableName = "EXOTests.xctest"
-               BlueprintName = "EXOTests"
-               ReferencedContainer = "container:EXO.xcodeproj">
+               BuildableName = "NexusTests.xctest"
+               BlueprintName = "NexusTests"
+               ReferencedContainer = "container:Nexus.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -47,9 +47,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "E0140D292ED1F79B001F3171"
-               BuildableName = "EXOUITests.xctest"
-               BlueprintName = "EXOUITests"
-               ReferencedContainer = "container:EXO.xcodeproj">
+               BuildableName = "NexusUITests.xctest"
+               BlueprintName = "NexusUITests"
+               ReferencedContainer = "container:Nexus.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -69,19 +69,19 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "E0140D0E2ED1F79A001F3171"
-            BuildableName = "EXO.app"
-            BlueprintName = "EXO"
-            ReferencedContainer = "container:EXO.xcodeproj">
+            BuildableName = "Nexus.app"
+            BlueprintName = "Nexus"
+            ReferencedContainer = "container:Nexus.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <EnvironmentVariables>
          <EnvironmentVariable
-            key = "EXO_BUG_AWS_ACCESS_KEY_ID"
+            key = "NEXUS_BUG_AWS_ACCESS_KEY_ID"
             value = "YOUR_AWS_ACCESS_KEY_ID"
             isEnabled = "YES">
          </EnvironmentVariable>
          <EnvironmentVariable
-            key = "EXO_BUG_AWS_SECRET_ACCESS_KEY"
+            key = "NEXUS_BUG_AWS_SECRET_ACCESS_KEY"
             value = "YOUR_AWS_SECRET_ACCESS_KEY"
             isEnabled = "YES">
          </EnvironmentVariable>
@@ -98,9 +98,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "E0140D0E2ED1F79A001F3171"
-            BuildableName = "EXO.app"
-            BlueprintName = "EXO"
-            ReferencedContainer = "container:EXO.xcodeproj">
+            BuildableName = "Nexus.app"
+            BlueprintName = "Nexus"
+            ReferencedContainer = "container:Nexus.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -2,10 +2,10 @@ from enum import Enum
 
 from pydantic import field_validator, model_validator
 
-from exo.shared.models.model_cards import ModelTask
-from exo.shared.types.common import BackendName, Host, Id, NodeId, PlacementPolicy
-from exo.shared.types.worker.runners import RunnerId, ShardAssignments, ShardMetadata
-from exo.utils.pydantic_ext import FrozenModel, TaggedModel
+from nexus.shared.models.model_cards import ModelTask
+from nexus.shared.types.common import BackendName, Host, Id, NodeId, PlacementPolicy
+from nexus.shared.types.worker.runners import RunnerId, ShardAssignments, ShardMetadata
+from nexus.utils.pydantic_ext import FrozenModel, TaggedModel
 
 
 class InstanceId(Id):

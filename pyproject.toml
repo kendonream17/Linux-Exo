@@ -1,8 +1,10 @@
 [project]
-name = "exo"
+name = "nexus"
 version = "0.3.70"
-description = "Exo"
+description = "Nexus"
 readme = "README.md"
+authors = [{ name = "Kendon Ream", email = "kendonream@gmail.com" }]
+maintainers = [{ name = "Kendon Ream", email = "kendonream@gmail.com" }]
 requires-python = "==3.13.*"
 dependencies = [
   "aiofiles>=24.1.0",
@@ -15,7 +17,7 @@ dependencies = [
   "huggingface-hub>=1.8.0",
   "psutil>=7.0.0",
   "loguru>=0.7.3",
-  "exo-pyo3-bindings",               # rust bindings
+  "nexus-pyo3-bindings",               # rust bindings
   "anyio==4.11.0",
   "tiktoken>=0.12.0",                # required for kimi k2 tokenizer
   "hypercorn>=0.18.0",
@@ -28,8 +30,12 @@ dependencies = [
   "transformers>=5.6.2",
 ]
 
+[project.urls]
+Homepage = "https://www.zaydeindustries.com"
+Repository = "https://www.zaydeindustries.com"
+
 [project.scripts]
-exo = "exo.main:main"
+nexus = "nexus.main:main"
 
 # dependencies only required for development
 [dependency-groups]
@@ -55,14 +61,14 @@ mlx = [
   "torchaudio==2.10.0; sys_platform == 'linux'",
   "torchvision==0.25.0; sys_platform == 'linux'",
 ]
-mlx-cpu = ["exo[mlx]", "mlx-cpu==0.31.2; sys_platform == 'linux'"]
+mlx-cpu = ["nexus[mlx]", "mlx-cpu==0.31.2; sys_platform == 'linux'"]
 mlx-cuda12 = [
-  "exo[mlx]",
+  "nexus[mlx]",
   "mlx-cuda-12==0.32.0; sys_platform == 'linux'",
   "nvidia-ml-py>=13.595.45",
 ]
 mlx-cuda13 = [
-  "exo[mlx]",
+  "nexus[mlx]",
   "mlx-cuda-13==0.32.0; sys_platform == 'linux'",
   "nvidia-ml-py>=13.595.45",
 ]
@@ -72,10 +78,10 @@ mlx-cuda13 = [
 ###
 
 [tool.uv.workspace]
-members = ["rust/exo_pyo3_bindings", "bench", "tools"]
+members = ["rust/nexus_pyo3_bindings", "bench", "tools"]
 
 [tool.uv.sources]
-exo-pyo3-bindings = { workspace = true }
+nexus-pyo3-bindings = { workspace = true }
 mlx-lm = { git = "https://github.com/rltakashige/mlx-lm", branch = "leo/deepseek-v4" }
 mflux = { git = "https://github.com/evanev7/mflux", branch = "exo2" }
 torch = [
@@ -146,7 +152,7 @@ exclude = [
   "**/.venv",
   "**/venv",
   "**/__pycache__",
-  "**/exo_scripts",
+  "**/nexus_scripts",
   "**/.direnv",
   "**/rust",
   "**/.github",
@@ -154,7 +160,7 @@ exclude = [
 stubPath = ".mlx_typings"
 
 [[tool.basedpyright.executionEnvironments]]
-root = "src/exo/worker/engines/image"
+root = "src/nexus/worker/engines/image"
 reportMissingModuleSource = false
 
 [[tool.basedpyright.executionEnvironments]]
@@ -233,7 +239,7 @@ torchaudio = ["torch"]
 [tool.ruff]
 extend-exclude = [
   "*mlx_typings/**",
-  "rust/exo_pyo3_bindings/**",
+  "rust/nexus_pyo3_bindings/**",
   "bench/vendor/**",
 ]
 
@@ -244,6 +250,6 @@ extend-select = ["I", "N", "B", "A", "PIE", "SIM"]
 pythonpath = "."
 asyncio_mode = "auto"
 markers = ["slow: marks tests as slow (deselected by default)"]
-env = ["EXO_TESTS=1"]
+env = ["NEXUS_TESTS=1"]
 addopts = "-m 'not slow' --ignore=tests"
 filterwarnings = ["ignore:builtin type Swig:DeprecationWarning"]

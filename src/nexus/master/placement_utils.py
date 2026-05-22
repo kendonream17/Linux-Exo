@@ -2,14 +2,14 @@ from collections.abc import Generator, Mapping
 
 from loguru import logger
 
-from exo.shared.models.model_cards import ModelCard
-from exo.shared.topology import Topology
-from exo.shared.types.common import Host, NodeId
-from exo.shared.types.memory import Memory
-from exo.shared.types.profiling import MemoryUsage, NodeNetworkInfo
-from exo.shared.types.topology import Cycle, RDMAConnection, SocketConnection
-from exo.shared.types.worker.runners import RunnerId, ShardAssignments
-from exo.shared.types.worker.shards import (
+from nexus.shared.models.model_cards import ModelCard
+from nexus.shared.topology import Topology
+from nexus.shared.types.common import Host, NodeId
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.profiling import MemoryUsage, NodeNetworkInfo
+from nexus.shared.types.topology import Cycle, RDMAConnection, SocketConnection
+from nexus.shared.types.worker.runners import RunnerId, ShardAssignments
+from nexus.shared.types.worker.shards import (
     CfgShardMetadata,
     PipelineShardMetadata,
     Sharding,

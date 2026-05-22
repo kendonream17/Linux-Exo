@@ -3,7 +3,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from exo.shared.types.common import Id
+from nexus.shared.types.common import Id
 
 
 class StoredImage(BaseModel, frozen=True):

@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 from _pytest.capture import CaptureFixture
-from exo_pyo3_bindings import (
+from nexus_pyo3_bindings import (
     Keypair,
     NetworkingHandle,
     NoPeersSubscribedToTopicError,

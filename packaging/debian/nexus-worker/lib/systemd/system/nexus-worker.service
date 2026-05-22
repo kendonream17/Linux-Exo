@@ -1,16 +1,16 @@
 [Unit]
-Description=Exo inference worker service
+Description=Nexus inference worker service
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-EnvironmentFile=-/etc/default/exo-worker
-WorkingDirectory=/var/lib/exo
-StateDirectory=exo
-CacheDirectory=exo
-LogsDirectory=exo
-ExecStart=/usr/bin/exo --libp2p-port ${EXO_LIBP2P_PORT} --bootstrap-peers ${EXO_BOOTSTRAP_PEERS} ${EXO_EXTRA_ARGS}
+EnvironmentFile=-/etc/default/nexus-worker
+WorkingDirectory=/var/lib/nexus
+StateDirectory=nexus
+CacheDirectory=nexus
+LogsDirectory=nexus
+ExecStart=/usr/bin/nexus --libp2p-port ${NEXUS_LIBP2P_PORT} --bootstrap-peers ${NEXUS_BOOTSTRAP_PEERS} ${NEXUS_EXTRA_ARGS}
 Restart=on-failure
 RestartSec=5
 

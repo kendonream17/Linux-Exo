@@ -1,6 +1,6 @@
-# exo
+# nexus
 
-Linux-only fork of exo focused on running local AI workloads on Ubuntu. The
+Linux-only fork of nexus focused on running local AI workloads on Ubuntu. The
 first compatibility milestone is reliable Ubuntu CPU operation: install from
 source, build the dashboard, start the API, download/load a small
 MLX-compatible model, send a request, and shut down cleanly.
@@ -46,11 +46,10 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 rustup toolchain install nightly
 ```
 
-Clone and enter the repo:
+Get the source from the Nexus project site, then enter the repo:
 
 ```bash
-git clone https://github.com/exo-explore/exo
-cd exo
+cd nexus
 ```
 
 Create the Python environment with the Linux CPU extra:
@@ -69,10 +68,10 @@ npm run build
 cd ..
 ```
 
-Run exo:
+Run nexus:
 
 ```bash
-uv run exo
+uv run nexus
 ```
 
 The API and dashboard are served at:
@@ -84,33 +83,33 @@ http://localhost:52415
 For coordinator/API-only testing without a worker:
 
 ```bash
-uv run exo --no-worker --offline
+uv run nexus --no-worker --offline
 ```
 
 ## Linux File Locations
 
-exo follows the XDG Base Directory Specification on Linux:
+nexus follows the XDG Base Directory Specification on Linux:
 
 | Data | Default |
 | --- | --- |
-| Config | `~/.config/exo/` |
-| Data | `~/.local/share/exo/` |
-| Cache | `~/.cache/exo/` |
-| Logs | `~/.cache/exo/exo_log/` |
-| Models | `~/.local/share/exo/models/` |
-| Custom model cards | `~/.local/share/exo/custom_model_cards/` |
+| Config | `~/.config/nexus/` |
+| Data | `~/.local/share/nexus/` |
+| Cache | `~/.cache/nexus/` |
+| Logs | `~/.cache/nexus/nexus_log/` |
+| Models | `~/.local/share/nexus/models/` |
+| Custom model cards | `~/.local/share/nexus/custom_model_cards/` |
 
 Useful overrides:
 
 | Environment Variable | Purpose |
 | --- | --- |
-| `EXO_HOME` | Put config/data/cache under one home-relative directory |
-| `EXO_DEFAULT_MODELS_DIR` | Primary writable model directory |
-| `EXO_MODELS_DIRS` | Additional writable model directories, colon-separated |
-| `EXO_MODELS_READ_ONLY_DIRS` | Read-only model directories, colon-separated |
-| `EXO_DASHBOARD_DIR` | Override dashboard build directory |
-| `EXO_RESOURCES_DIR` | Override resources directory |
-| `EXO_OFFLINE=true` | Avoid network checks and use local models only |
+| `NEXUS_HOME` | Put config/data/cache under one home-relative directory |
+| `NEXUS_DEFAULT_MODELS_DIR` | Primary writable model directory |
+| `NEXUS_MODELS_DIRS` | Additional writable model directories, colon-separated |
+| `NEXUS_MODELS_READ_ONLY_DIRS` | Read-only model directories, colon-separated |
+| `NEXUS_DASHBOARD_DIR` | Override dashboard build directory |
+| `NEXUS_RESOURCES_DIR` | Override resources directory |
+| `NEXUS_OFFLINE=true` | Avoid network checks and use local models only |
 
 ## Linux Troubleshooting
 
@@ -137,18 +136,18 @@ confirm the environment was synced with `mlx-cpu`. CUDA/Vulkan wheels are not
 part of the first supported milestone.
 
 On Ubuntu hosts with `g++` 15+, MLX CPU JIT may fail during model load/warmup.
-Install `g++-14` and start exo with:
+Install `g++-14` and start nexus with:
 
 ```bash
 sudo apt install -y g++-14
-CXX=g++-14 uv run exo -v
+CXX=g++-14 uv run nexus -v
 ```
 
-Linux CPU startup now defaults to `EXO_SKIP_WARMUP=true` to avoid long warmup
+Linux CPU startup now defaults to `NEXUS_SKIP_WARMUP=true` to avoid long warmup
 stalls. To force warmup:
 
 ```bash
-EXO_SKIP_WARMUP=false CXX=g++-14 uv run exo -v
+NEXUS_SKIP_WARMUP=false CXX=g++-14 uv run nexus -v
 ```
 
 Linux API adapters also default to non-thinking responses and a small token
@@ -182,7 +181,7 @@ Run focused Linux checks:
 ```bash
 uv run ruff check
 uv run basedpyright --pythonplatform Linux
-uv run pytest src/exo/shared src/exo/utils src/exo/api -m "not slow"
+uv run pytest src/nexus/shared src/nexus/utils src/nexus/api -m "not slow"
 ```
 
 Build the frontend:
@@ -197,12 +196,12 @@ The first Linux milestone is accepted when this works on Ubuntu 22.04 and 24.04:
 
 1. `uv sync --extra mlx-cpu --dev`
 2. `npm install && npm run build` inside `dashboard`
-3. `uv run exo`
+3. `uv run nexus`
 4. Create an instance for a small MLX-compatible model
 5. Send one chat completion request
 6. Delete the instance cleanly
 
-Acceptance smoke helper (run while exo is already up):
+Acceptance smoke helper (run while nexus is already up):
 
 ```bash
 uv run python scripts/linux_cpu_acceptance_smoke.py

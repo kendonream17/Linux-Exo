@@ -3,17 +3,24 @@ from typing import final
 
 from pydantic import Field
 
-from exo.shared.models.model_cards import ModelCard
-from exo.shared.topology import Connection
-from exo.shared.types.chunks import Chunk, InputImageChunk
-from exo.shared.types.common import CommandId, Id, ModelId, NodeId, SessionId, SystemId
-from exo.shared.types.instance_link import InstanceLink, InstanceLinkId
-from exo.shared.types.tasks import Task, TaskId, TaskStatus
-from exo.shared.types.worker.downloads import DownloadProgress
-from exo.shared.types.worker.instances import Instance, InstanceId
-from exo.shared.types.worker.runners import RunnerId, RunnerStatus
-from exo.utils.info_gatherer.info_gatherer import GatheredInfo
-from exo.utils.pydantic_ext import FrozenModel, TaggedModel
+from nexus.shared.models.model_cards import ModelCard
+from nexus.shared.topology import Connection
+from nexus.shared.types.chunks import Chunk, InputImageChunk
+from nexus.shared.types.common import (
+    CommandId,
+    Id,
+    ModelId,
+    NodeId,
+    SessionId,
+    SystemId,
+)
+from nexus.shared.types.instance_link import InstanceLink, InstanceLinkId
+from nexus.shared.types.tasks import Task, TaskId, TaskStatus
+from nexus.shared.types.worker.downloads import DownloadProgress
+from nexus.shared.types.worker.instances import Instance, InstanceId
+from nexus.shared.types.worker.runners import RunnerId, RunnerStatus
+from nexus.utils.info_gatherer.info_gatherer import GatheredInfo
+from nexus.utils.pydantic_ext import FrozenModel, TaggedModel
 
 
 class EventId(Id):

@@ -8,42 +8,42 @@ from typing import BinaryIO
 import mlx.core as mx
 from mlx_lm.tokenizer_utils import TokenizerWrapper
 
-from exo.shared.constants import EXO_MAX_CONCURRENT_REQUESTS
-from exo.shared.types.chunks import ErrorChunk, GenerationChunk, PrefillProgressChunk
-from exo.shared.types.common import ModelId
-from exo.shared.types.events import ChunkGenerated, Event
-from exo.shared.types.tasks import (
+from nexus.shared.constants import NEXUS_MAX_CONCURRENT_REQUESTS
+from nexus.shared.types.chunks import ErrorChunk, GenerationChunk, PrefillProgressChunk
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.events import ChunkGenerated, Event
+from nexus.shared.types.tasks import (
     CANCEL_ALL_TASKS,
     GenerationTask,
     TaskId,
     TextGeneration,
 )
-from exo.shared.types.text_generation import TextGenerationTaskParams
-from exo.shared.types.worker.runner_response import (
+from nexus.shared.types.text_generation import TextGenerationTaskParams
+from nexus.shared.types.worker.runner_response import (
     CancelledResponse,
     FinishedResponse,
     GenerationResponse,
 )
-from exo.utils.channels import MpReceiver, MpSender
-from exo.worker.disaggregated.server import PrefillRequest
-from exo.worker.engines.base import Engine
-from exo.worker.engines.mlx.cache import KVPrefixCache
-from exo.worker.engines.mlx.disaggregated.adapter import write_cache_to_wire
-from exo.worker.engines.mlx.disaggregated.serve import run_prefill_for_request
-from exo.worker.engines.mlx.generator.batch_generate import ExoBatchGenerator
-from exo.worker.engines.mlx.generator.generate import (
+from nexus.utils.channels import MpReceiver, MpSender
+from nexus.worker.disaggregated.server import PrefillRequest
+from nexus.worker.engines.base import Engine
+from nexus.worker.engines.mlx.cache import KVPrefixCache
+from nexus.worker.engines.mlx.disaggregated.adapter import write_cache_to_wire
+from nexus.worker.engines.mlx.disaggregated.serve import run_prefill_for_request
+from nexus.worker.engines.mlx.generator.batch_generate import NexusBatchGenerator
+from nexus.worker.engines.mlx.generator.generate import (
     PrefillCancelled,
     mlx_generate,
     warmup_inference,
 )
-from exo.worker.engines.mlx.types import Model
-from exo.worker.engines.mlx.utils_mlx import (
+from nexus.worker.engines.mlx.types import Model
+from nexus.worker.engines.mlx.utils_mlx import (
     apply_chat_template,
     mx_all_gather_tasks,
     mx_any,
 )
-from exo.worker.engines.mlx.vision import VisionProcessor
-from exo.worker.runner.bootstrap import logger
+from nexus.worker.engines.mlx.vision import VisionProcessor
+from nexus.worker.runner.bootstrap import logger
 
 from .model_output_parsers import apply_all_parsers, map_responses_to_chunks
 from .tool_parsers import ToolParser
@@ -64,25 +64,25 @@ class GeneratorQueue[T]:
                 yield self._q.popleft()
 
 
-EXO_RUNNER_MUST_FAIL = "EXO RUNNER MUST FAIL"
-EXO_RUNNER_MUST_OOM = "EXO RUNNER MUST OOM"
-EXO_RUNNER_MUST_TIMEOUT = "EXO RUNNER MUST TIMEOUT"
+NEXUS_RUNNER_MUST_FAIL = "Nexus RUNNER MUST FAIL"
+NEXUS_RUNNER_MUST_OOM = "Nexus RUNNER MUST OOM"
+NEXUS_RUNNER_MUST_TIMEOUT = "Nexus RUNNER MUST TIMEOUT"
 
 
 def _check_for_debug_prompts(task_params: TextGenerationTaskParams) -> None:
     """Check for debug prompt triggers in the input."""
-    from exo.worker.engines.mlx.utils_mlx import mlx_force_oom
+    from nexus.worker.engines.mlx.utils_mlx import mlx_force_oom
 
     if len(task_params.input) == 0:
         return
     prompt = task_params.input[0].content
     if not prompt:
         return
-    if EXO_RUNNER_MUST_FAIL in prompt:
+    if NEXUS_RUNNER_MUST_FAIL in prompt:
         raise Exception("Artificial runner exception - for testing purposes only.")
-    if EXO_RUNNER_MUST_OOM in prompt:
+    if NEXUS_RUNNER_MUST_OOM in prompt:
         mlx_force_oom()
-    if EXO_RUNNER_MUST_TIMEOUT in prompt:
+    if NEXUS_RUNNER_MUST_TIMEOUT in prompt:
         time.sleep(100)
 
 
@@ -336,7 +336,7 @@ class BatchGenerator(Engine):
     _maybe_cancel: list[TextGeneration] = field(default_factory=list, init=False)
     _all_tasks: dict[TaskId, TextGeneration] = field(default_factory=dict, init=False)
     _queue: deque[TextGeneration] = field(default_factory=deque, init=False)
-    _gen: ExoBatchGenerator = field(init=False)
+    _gen: NexusBatchGenerator = field(init=False)
     _active_tasks: dict[
         int,
         tuple[
@@ -347,7 +347,7 @@ class BatchGenerator(Engine):
     ] = field(default_factory=dict, init=False)
 
     def __post_init__(self) -> None:
-        self._gen = ExoBatchGenerator(
+        self._gen = NexusBatchGenerator(
             model=self.model,
             tokenizer=self.tokenizer,
             group=self.group,
@@ -406,7 +406,7 @@ class BatchGenerator(Engine):
             self.agree_on_tasks()
 
         # Submit any queued tasks to the engine
-        while self._queue and len(self._active_tasks) < EXO_MAX_CONCURRENT_REQUESTS:
+        while self._queue and len(self._active_tasks) < NEXUS_MAX_CONCURRENT_REQUESTS:
             task = self._queue.popleft()
             try:
                 uid = self._start_task(task)

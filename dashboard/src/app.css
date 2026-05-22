@@ -4,41 +4,41 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-	/* EXO Brand Colors - Command Center Theme (neutral dark greys) */
-	--exo-black: oklch(0.12 0 0);
-	--exo-dark-gray: oklch(0.16 0 0);
-	--exo-medium-gray: oklch(0.22 0 0);
-	--exo-light-gray: oklch(0.6 0 0);
-	--exo-yellow: oklch(0.85 0.18 85);
-	--exo-yellow-darker: oklch(0.7 0.16 85);
-	--exo-yellow-glow: oklch(0.9 0.2 85);
+	/* Nexus Brand Colors - Command Center Theme (neutral dark greys) */
+	--nexus-black: oklch(0.12 0 0);
+	--nexus-dark-gray: oklch(0.16 0 0);
+	--nexus-medium-gray: oklch(0.22 0 0);
+	--nexus-light-gray: oklch(0.6 0 0);
+	--nexus-yellow: oklch(0.85 0.18 85);
+	--nexus-yellow-darker: oklch(0.7 0.16 85);
+	--nexus-yellow-glow: oklch(0.9 0.2 85);
 	
 	/* Gotham-inspired accent colors */
-	--exo-grid: oklch(0.25 0 0);
-	--exo-scanline: oklch(0.15 0 0);
-	--exo-glow-yellow: 0 0 20px oklch(0.85 0.18 85 / 0.3);
-	--exo-glow-yellow-strong: 0 0 40px oklch(0.85 0.18 85 / 0.5);
+	--nexus-grid: oklch(0.25 0 0);
+	--nexus-scanline: oklch(0.15 0 0);
+	--nexus-glow-yellow: 0 0 20px oklch(0.85 0.18 85 / 0.3);
+	--nexus-glow-yellow-strong: 0 0 40px oklch(0.85 0.18 85 / 0.5);
 	
 	/* Theme Variables */
 	--radius: 0.375rem;
-	--background: var(--exo-black);
+	--background: var(--nexus-black);
 	--foreground: oklch(0.9 0 0);
-	--card: var(--exo-dark-gray);
+	--card: var(--nexus-dark-gray);
 	--card-foreground: oklch(0.9 0 0);
-	--popover: var(--exo-dark-gray);
+	--popover: var(--nexus-dark-gray);
 	--popover-foreground: oklch(0.9 0 0);
-	--primary: var(--exo-yellow);
-	--primary-foreground: var(--exo-black);
-	--secondary: var(--exo-medium-gray);
+	--primary: var(--nexus-yellow);
+	--primary-foreground: var(--nexus-black);
+	--secondary: var(--nexus-medium-gray);
 	--secondary-foreground: oklch(0.9 0 0);
-	--muted: var(--exo-medium-gray);
-	--muted-foreground: var(--exo-light-gray);
-	--accent: var(--exo-medium-gray);
+	--muted: var(--nexus-medium-gray);
+	--muted-foreground: var(--nexus-light-gray);
+	--accent: var(--nexus-medium-gray);
 	--accent-foreground: oklch(0.9 0 0);
 	--destructive: oklch(0.6 0.25 25);
 	--border: oklch(0.22 0 0);
 	--input: oklch(0.22 0 0);
-	--ring: var(--exo-yellow);
+	--ring: var(--nexus-yellow);
 }
 
 @theme inline {
@@ -65,13 +65,13 @@
 	--color-input: var(--input);
 	--color-ring: var(--ring);
 	
-	/* Custom EXO colors */
-	--color-exo-yellow: var(--exo-yellow);
-	--color-exo-yellow-darker: var(--exo-yellow-darker);
-	--color-exo-black: var(--exo-black);
-	--color-exo-dark-gray: var(--exo-dark-gray);
-	--color-exo-medium-gray: var(--exo-medium-gray);
-	--color-exo-light-gray: var(--exo-light-gray);
+	/* Custom Nexus colors */
+	--color-nexus-yellow: var(--nexus-yellow);
+	--color-nexus-yellow-darker: var(--nexus-yellow-darker);
+	--color-nexus-black: var(--nexus-black);
+	--color-nexus-dark-gray: var(--nexus-dark-gray);
+	--color-nexus-medium-gray: var(--nexus-medium-gray);
+	--color-nexus-light-gray: var(--nexus-light-gray);
 }
 
 @layer base {

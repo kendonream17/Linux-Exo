@@ -8,7 +8,7 @@ import mlx.core as mx
 from loguru import logger
 from mlx_lm.models.cache import ArraysCache, KVCache, RotatingKVCache
 
-from exo.worker.disaggregated.protocol import (
+from nexus.worker.disaggregated.protocol import (
     ArraysState,
     Done,
     Header,
@@ -17,8 +17,8 @@ from exo.worker.disaggregated.protocol import (
     read_header,
     read_message,
 )
-from exo.worker.disaggregated.server import PrefillRequest, write_request
-from exo.worker.engines.mlx.disaggregated.adapter import (
+from nexus.worker.disaggregated.server import PrefillRequest, write_request
+from nexus.worker.engines.mlx.disaggregated.adapter import (
     chunk_to_mlx_nhd,
     inject_arrays_cache,
     inject_kv_chunk,

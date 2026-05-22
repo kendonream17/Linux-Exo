@@ -8,8 +8,8 @@ Run with:
 from __future__ import annotations
 
 import pytest
-from exo_tools.cluster import Thunderbolt
-from exo_tools.harness import Comm, Sharding, cleanup_all_instances, place_instance
+from nexus_tools.cluster import Thunderbolt
+from nexus_tools.harness import Comm, Sharding, cleanup_all_instances, place_instance
 
 from .framework import DEFAULT_MODEL, InstanceSpec
 

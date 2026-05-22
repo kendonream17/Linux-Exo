@@ -6,25 +6,25 @@ from typing import AsyncIterator, Callable
 
 from loguru import logger
 
-from exo.download.download_utils import (
+from nexus.download.download_utils import (
     RepoDownloadProgress,
     download_shard,
 )
-from exo.download.shard_downloader import ShardDownloader
-from exo.shared.models import model_cards
-from exo.shared.models.model_cards import (
+from nexus.download.shard_downloader import ShardDownloader
+from nexus.shared.models import model_cards
+from nexus.shared.models.model_cards import (
     ModelCard,
     ModelId,
     ModelTask,
 )
-from exo.shared.types.memory import Memory
-from exo.shared.types.worker.shards import (
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.worker.shards import (
     PipelineShardMetadata,
     ShardMetadata,
 )
 
 
-def exo_shard_downloader(
+def nexus_shard_downloader(
     max_parallel_downloads: int = 8, offline: bool = False
 ) -> ShardDownloader:
     return SingletonShardDownloader(

@@ -20,20 +20,20 @@ from pydantic import (
 )
 from tomlkit.exceptions import TOMLKitError
 
-from exo.shared.constants import (
-    EXO_CUSTOM_MODEL_CARDS_DIR,
-    EXO_ENABLE_IMAGE_MODELS,
-    EXO_MODELS_DIRS,
+from nexus.shared.constants import (
+    NEXUS_CUSTOM_MODEL_CARDS_DIR,
+    NEXUS_ENABLE_IMAGE_MODELS,
+    NEXUS_MODELS_DIRS,
     RESOURCES_DIR,
 )
-from exo.shared.types.common import ModelId
-from exo.shared.types.memory import Memory
-from exo.shared.types.text_generation import ReasoningDialect
-from exo.utils.pydantic_ext import FrozenModel
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.text_generation import ReasoningDialect
+from nexus.utils.pydantic_ext import FrozenModel
 
 # kinda ugly...
 # TODO: load search path from config.toml
-_custom_cards_dir = Path(str(EXO_CUSTOM_MODEL_CARDS_DIR))
+_custom_cards_dir = Path(str(NEXUS_CUSTOM_MODEL_CARDS_DIR))
 _BUILTIN_CARD_DIRS = [
     Path(RESOURCES_DIR) / "inference_model_cards",
     Path(RESOURCES_DIR) / "image_model_cards",
@@ -67,7 +67,7 @@ class _CardCache:
     async def list_all(self) -> list["ModelCard"]:
         if len(self.cc) == 0:
             await self.refresh()
-        if EXO_ENABLE_IMAGE_MODELS:
+        if NEXUS_ENABLE_IMAGE_MODELS:
             return list(self.cc.values())
         return [c for c in self.cc.values() if not _is_image_card(c)]
 
@@ -85,8 +85,8 @@ class _CardCache:
                 pass
 
     async def _load_local_gguf_cards(self) -> None:
-        """Expose GGUF files already placed in Exo model directories as local models."""
-        for configured_root in EXO_MODELS_DIRS:
+        """Expose GGUF files already placed in Nexus model directories as local models."""
+        for configured_root in NEXUS_MODELS_DIRS:
             root = Path(str(configured_root))
             if not await root.exists():
                 continue
@@ -123,7 +123,7 @@ card_cache = _CardCache()
 
 def detect_vision_from_config(model_id: ModelId) -> "VisionCardConfig | None":
     normalized = model_id.normalize()
-    for model_dir in [d / normalized for d in EXO_MODELS_DIRS]:
+    for model_dir in [d / normalized for d in NEXUS_MODELS_DIRS]:
         config_path = model_dir / "config.json"
         if not config_path.exists():
             continue
@@ -140,7 +140,7 @@ def detect_vision_from_config(model_id: ModelId) -> "VisionCardConfig | None":
 
 def _find_local_gguf(model_id: ModelId) -> Path | None:
     normalized = model_id.normalize()
-    for model_dir in [d / normalized for d in EXO_MODELS_DIRS]:
+    for model_dir in [d / normalized for d in NEXUS_MODELS_DIRS]:
         if not model_dir.exists():
             continue
         if gguf := next(iter(sorted(model_dir.rglob("*.gguf"))), None):
@@ -396,7 +396,7 @@ class ConfigData(BaseModel):
 
 async def fetch_config_data(model_id: ModelId) -> ConfigData:
     """Downloads and parses config.json for a model."""
-    from exo.download.download_utils import (
+    from nexus.download.download_utils import (
         download_file_with_retry,
         resolve_model_dir,
     )
@@ -419,11 +419,11 @@ async def fetch_config_data(model_id: ModelId) -> ConfigData:
 
 async def fetch_safetensors_size(model_id: ModelId) -> Memory:
     """Gets model size from safetensors index or falls back to HF API."""
-    from exo.download.download_utils import (
+    from nexus.download.download_utils import (
         download_file_with_retry,
         resolve_model_dir,
     )
-    from exo.shared.types.worker.downloads import ModelSafetensorsIndex
+    from nexus.shared.types.worker.downloads import ModelSafetensorsIndex
 
     target_dir = await resolve_model_dir(model_id)
     index_path = await download_file_with_retry(

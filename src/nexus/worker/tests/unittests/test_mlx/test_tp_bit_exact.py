@@ -1,5 +1,5 @@
 # type: ignore
-"""uv run pytest -v -m "" src/exo/worker/tests/unittests/test_mlx/test_tp_bit_exact.py"""
+"""uv run pytest -v -m "" src/nexus/worker/tests/unittests/test_mlx/test_tp_bit_exact.py"""
 
 import importlib
 import json
@@ -314,7 +314,7 @@ def _build(name):
     import mlx.nn as nn
     from mlx.utils import tree_map_with_path
 
-    import exo.worker.engines.mlx.auto_parallel  # noqa: F401
+    import nexus.worker.engines.mlx.auto_parallel  # noqa: F401
 
     cfg = MODEL_CONFIGS[name]
     module = importlib.import_module(cfg["module"])
@@ -344,7 +344,7 @@ def _run(name, out_path, shard):
         g = mx.distributed.init(backend="ring", strict=True)
     mx_, m = _build(name)
     if shard:
-        from exo.worker.engines.mlx.auto_parallel import tensor_auto_parallel
+        from nexus.worker.engines.mlx.auto_parallel import tensor_auto_parallel
 
         m = tensor_auto_parallel(m, g, on_layer_loaded=None)
         mx_.eval(m.parameters())

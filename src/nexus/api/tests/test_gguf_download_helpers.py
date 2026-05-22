@@ -1,7 +1,7 @@
 import pytest
 
-from exo.api.main import API, _normalize_hf_repo_id, _safe_gguf_model_id
-from exo.api.types.api import DownloadGgufModelParams
+from nexus.api.main import API, _normalize_hf_repo_id, _safe_gguf_model_id
+from nexus.api.types.api import DownloadGgufModelParams
 
 
 @pytest.mark.parametrize(

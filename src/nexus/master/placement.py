@@ -2,7 +2,7 @@ from collections.abc import Mapping
 from copy import deepcopy
 from typing import Sequence
 
-from exo.master.placement_utils import (
+from nexus.master.placement_utils import (
     Cycle,
     filter_cycles_by_memory,
     get_mlx_jaccl_coordinators,
@@ -11,37 +11,37 @@ from exo.master.placement_utils import (
     get_shard_assignments,
     get_smallest_cycles,
 )
-from exo.shared.models.model_cards import ModelId
-from exo.shared.topology import Topology
-from exo.shared.types.commands import (
+from nexus.shared.models.model_cards import ModelId
+from nexus.shared.topology import Topology
+from nexus.shared.types.commands import (
     CancelDownload,
     CreateInstance,
     DeleteInstance,
     DownloadCommand,
     PlaceInstance,
 )
-from exo.shared.types.common import BackendName, NodeId, PlacementPolicy
-from exo.shared.types.events import (
+from nexus.shared.types.common import BackendName, NodeId, PlacementPolicy
+from nexus.shared.types.events import (
     Event,
     InstanceCreated,
     InstanceDeleted,
     TaskStatusUpdated,
 )
-from exo.shared.types.memory import Memory
-from exo.shared.types.profiling import (
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.profiling import (
     MemoryUsage,
     NodeCapabilities,
     NodeNetworkInfo,
 )
-from exo.shared.types.tasks import Task, TaskId, TaskStatus
-from exo.shared.types.worker.downloads import (
+from nexus.shared.types.tasks import Task, TaskId, TaskStatus
+from nexus.shared.types.worker.downloads import (
     DownloadCompleted,
     DownloadFailed,
     DownloadOngoing,
     DownloadPending,
     DownloadProgress,
 )
-from exo.shared.types.worker.instances import (
+from nexus.shared.types.worker.instances import (
     Instance,
     InstanceId,
     InstanceMeta,
@@ -49,9 +49,9 @@ from exo.shared.types.worker.instances import (
     MlxJacclInstance,
     MlxRingInstance,
 )
-from exo.shared.types.worker.runners import RunnerId, ShardAssignments
-from exo.shared.types.worker.shards import PipelineShardMetadata, Sharding
-from exo.utils.ports import random_ephemeral_port
+from nexus.shared.types.worker.runners import RunnerId, ShardAssignments
+from nexus.shared.types.worker.shards import PipelineShardMetadata, Sharding
+from nexus.utils.ports import random_ephemeral_port
 
 
 def add_instance_to_placements(

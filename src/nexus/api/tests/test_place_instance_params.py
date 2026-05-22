@@ -1,5 +1,5 @@
-from exo.api.types.api import PlaceInstanceParams
-from exo.shared.types.common import BackendName, PlacementPolicy
+from nexus.api.types.api import PlaceInstanceParams
+from nexus.shared.types.common import BackendName, PlacementPolicy
 
 
 def test_place_instance_params_accept_backend_policy_fields() -> None:

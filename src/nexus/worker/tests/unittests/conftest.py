@@ -1,17 +1,17 @@
 from dataclasses import dataclass, field
 
-from exo.shared.models.model_cards import ModelCard, ModelId, ModelTask
-from exo.shared.types.common import NodeId
-from exo.shared.types.memory import Memory
-from exo.shared.types.tasks import BaseTask, TaskId
-from exo.shared.types.worker.instances import (
+from nexus.shared.models.model_cards import ModelCard, ModelId, ModelTask
+from nexus.shared.types.common import NodeId
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.tasks import BaseTask, TaskId
+from nexus.shared.types.worker.instances import (
     BoundInstance,
     Instance,
     InstanceId,
     MlxRingInstance,
 )
-from exo.shared.types.worker.runners import RunnerId, RunnerStatus, ShardAssignments
-from exo.shared.types.worker.shards import PipelineShardMetadata, ShardMetadata
+from nexus.shared.types.worker.runners import RunnerId, RunnerStatus, ShardAssignments
+from nexus.shared.types.worker.shards import PipelineShardMetadata, ShardMetadata
 
 
 # Runner supervisor without multiprocessing logic.

@@ -1,11 +1,11 @@
 import pytest
 from anyio import create_task_group, fail_after, move_on_after
 
-from exo.routing.connection_message import ConnectionMessage
-from exo.shared.election import Election, ElectionMessage, ElectionResult
-from exo.shared.types.commands import ForwarderCommand, TestCommand
-from exo.shared.types.common import NodeId, SessionId, SystemId
-from exo.utils.channels import channel
+from nexus.routing.connection_message import ConnectionMessage
+from nexus.shared.election import Election, ElectionMessage, ElectionResult
+from nexus.shared.types.commands import ForwarderCommand, TestCommand
+from nexus.shared.types.common import NodeId, SessionId, SystemId
+from nexus.utils.channels import channel
 
 # ======= #
 # Helpers #
@@ -43,7 +43,7 @@ def em(
 
 @pytest.fixture(autouse=True)
 def fast_election_timeout(monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setattr("exo.shared.election.DEFAULT_ELECTION_TIMEOUT", 0.1)
+    monkeypatch.setattr("nexus.shared.election.DEFAULT_ELECTION_TIMEOUT", 0.1)
 
 
 @pytest.mark.anyio

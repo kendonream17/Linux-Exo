@@ -19,7 +19,7 @@ check-linux:
     uv run basedpyright --pythonplatform Linux
 
 test-linux-core:
-    uv run pytest src/exo/shared src/exo/utils src/exo/api -m "not slow"
+    uv run pytest src/nexus/shared src/nexus/utils src/nexus/api -m "not slow"
 
 sync:
     uv sync --all-packages
@@ -32,7 +32,7 @@ sync-clean:
 
 rust-rebuild:
     PYO3_PYTHON="$(uv run python -c 'import sys; print(sys.executable)')" cargo run --bin stub_gen
-    uv sync --reinstall-package exo_pyo3_bindings
+    uv sync --reinstall-package nexus_pyo3_bindings
 
 build-dashboard:
     #!/usr/bin/env bash
@@ -42,7 +42,7 @@ build-dashboard:
     popd
 
 package: build-dashboard
-    uv run pyinstaller packaging/pyinstaller/exo.spec
+    uv run pyinstaller packaging/pyinstaller/nexus.spec
     rm -rf build
 
 clean:

@@ -3,10 +3,10 @@ from collections.abc import Mapping
 import anyio
 import pytest
 
-from exo.api.types import PowerUsage
-from exo.shared.types.common import NodeId
-from exo.shared.types.profiling import SystemPerformanceProfile
-from exo.utils.power_sampler import PowerSampler
+from nexus.api.types import PowerUsage
+from nexus.shared.types.common import NodeId
+from nexus.shared.types.profiling import SystemPerformanceProfile
+from nexus.utils.power_sampler import PowerSampler
 
 
 def _make_profile(sys_power: float) -> SystemPerformanceProfile:
@@ -114,7 +114,7 @@ async def test_empty_state() -> None:
 def test_trapezoidal_unit_dt_weighting() -> None:
     """Pure unit test on the integration helper. Crafted samples where the
     arithmetic mean is wildly wrong vs the time-weighted result."""
-    from exo.utils.power_sampler import trapezoidal_energy
+    from nexus.utils.power_sampler import trapezoidal_energy
 
     # 5 s window. Power = 10 W for the first 4.9 s, then 100 W for the last 0.1 s.
     # Three samples: t=0 W=10, t=4.9 W=10, t=5.0 W=100.
@@ -135,7 +135,7 @@ def test_trapezoidal_unit_dt_weighting() -> None:
 def test_trapezoidal_unit_single_sample() -> None:
     """One sample: no window to integrate over, so fall back to constant power
     over the elapsed duration."""
-    from exo.utils.power_sampler import trapezoidal_energy
+    from nexus.utils.power_sampler import trapezoidal_energy
 
     samples = [(0.0, _make_profile(42.0))]
     assert trapezoidal_energy(samples, elapsed=3.0) == 42.0 * 3.0

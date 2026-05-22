@@ -10,13 +10,13 @@ import aiofiles.os as aios
 import pytest
 from pydantic import TypeAdapter
 
-from exo.download.download_utils import (
+from nexus.download.download_utils import (
     delete_model,
     fetch_file_list_with_cache,
 )
-from exo.shared.types.common import ModelId
-from exo.shared.types.memory import Memory
-from exo.shared.types.worker.downloads import FileListEntry, RepoFileDownloadProgress
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.worker.downloads import FileListEntry, RepoFileDownloadProgress
 
 
 @pytest.fixture
@@ -32,7 +32,7 @@ class TestFileVerification:
     ) -> None:
         """Test that files with mismatched sizes are re-downloaded."""
         # Import inside test to allow patching
-        from exo.download.download_utils import (
+        from nexus.download.download_utils import (
             _download_file,  # pyright: ignore[reportPrivateUsage]
         )
 
@@ -49,12 +49,12 @@ class TestFileVerification:
 
         with (
             patch(
-                "exo.download.download_utils.file_meta",
+                "nexus.download.download_utils.file_meta",
                 new_callable=AsyncMock,
                 return_value=(remote_size, remote_hash),
             ) as mock_file_meta,
             patch(
-                "exo.download.download_utils.create_http_session"
+                "nexus.download.download_utils.create_http_session"
             ) as mock_session_factory,
         ):
             # Set up mock HTTP response for re-download
@@ -80,7 +80,7 @@ class TestFileVerification:
 
             # Mock calc_hash to return the expected hash
             with patch(
-                "exo.download.download_utils.calc_hash",
+                "nexus.download.download_utils.calc_hash",
                 new_callable=AsyncMock,
                 return_value=remote_hash,
             ):
@@ -93,7 +93,7 @@ class TestFileVerification:
         self, model_id: ModelId, tmp_path: Path
     ) -> None:
         """Test that files with matching sizes are not re-downloaded."""
-        from exo.download.download_utils import (
+        from nexus.download.download_utils import (
             _download_file,  # pyright: ignore[reportPrivateUsage]
         )
 
@@ -111,12 +111,12 @@ class TestFileVerification:
 
         with (
             patch(
-                "exo.download.download_utils.file_meta",
+                "nexus.download.download_utils.file_meta",
                 new_callable=AsyncMock,
                 return_value=(remote_size, remote_hash),
             ) as mock_file_meta,
             patch(
-                "exo.download.download_utils.create_http_session"
+                "nexus.download.download_utils.create_http_session"
             ) as mock_session_factory,
         ):
             result = await _download_file(
@@ -132,7 +132,7 @@ class TestFileVerification:
         self, model_id: ModelId, tmp_path: Path
     ) -> None:
         """Test that local files are used when network is unavailable."""
-        from exo.download.download_utils import (
+        from nexus.download.download_utils import (
             _download_file,  # pyright: ignore[reportPrivateUsage]
         )
 
@@ -146,12 +146,12 @@ class TestFileVerification:
 
         with (
             patch(
-                "exo.download.download_utils.file_meta",
+                "nexus.download.download_utils.file_meta",
                 new_callable=AsyncMock,
                 side_effect=Exception("Network error"),
             ),
             patch(
-                "exo.download.download_utils.create_http_session"
+                "nexus.download.download_utils.create_http_session"
             ) as mock_session_factory,
         ):
             result = await _download_file(
@@ -178,10 +178,10 @@ class TestFileListCache:
         ]
 
         with (
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (models_dir,)),
-            patch("exo.download.download_utils.EXO_DEFAULT_MODELS_DIR", models_dir),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (models_dir,)),
+            patch("nexus.download.download_utils.NEXUS_DEFAULT_MODELS_DIR", models_dir),
             patch(
-                "exo.download.download_utils.fetch_file_list_with_retry",
+                "nexus.download.download_utils.fetch_file_list_with_retry",
                 new_callable=AsyncMock,
                 return_value=file_list,
             ) as mock_fetch,
@@ -225,10 +225,10 @@ class TestFileListCache:
             )
 
         with (
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (models_dir,)),
-            patch("exo.download.download_utils.EXO_DEFAULT_MODELS_DIR", models_dir),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (models_dir,)),
+            patch("nexus.download.download_utils.NEXUS_DEFAULT_MODELS_DIR", models_dir),
             patch(
-                "exo.download.download_utils.fetch_file_list_with_retry",
+                "nexus.download.download_utils.fetch_file_list_with_retry",
                 new_callable=AsyncMock,
                 side_effect=Exception("Network error"),
             ),
@@ -244,10 +244,10 @@ class TestFileListCache:
         models_dir = tmp_path / "models"
 
         with (
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (models_dir,)),
-            patch("exo.download.download_utils.EXO_DEFAULT_MODELS_DIR", models_dir),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (models_dir,)),
+            patch("nexus.download.download_utils.NEXUS_DEFAULT_MODELS_DIR", models_dir),
             patch(
-                "exo.download.download_utils.fetch_file_list_with_retry",
+                "nexus.download.download_utils.fetch_file_list_with_retry",
                 new_callable=AsyncMock,
                 side_effect=Exception("Network error"),
             ),
@@ -278,8 +278,8 @@ class TestModelDeletion:
             await f.write("[]")
 
         with (
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (models_dir,)),
-            patch("exo.download.download_utils.EXO_DEFAULT_MODELS_DIR", models_dir),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (models_dir,)),
+            patch("nexus.download.download_utils.NEXUS_DEFAULT_MODELS_DIR", models_dir),
         ):
             result = await delete_model(model_id)
 
@@ -300,8 +300,8 @@ class TestModelDeletion:
             await f.write("[]")
 
         with (
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (models_dir,)),
-            patch("exo.download.download_utils.EXO_DEFAULT_MODELS_DIR", models_dir),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (models_dir,)),
+            patch("nexus.download.download_utils.NEXUS_DEFAULT_MODELS_DIR", models_dir),
         ):
             result = await delete_model(model_id)
 
@@ -318,8 +318,8 @@ class TestModelDeletion:
         await aios.makedirs(models_dir, exist_ok=True)
 
         with (
-            patch("exo.download.download_utils.EXO_MODELS_DIRS", (models_dir,)),
-            patch("exo.download.download_utils.EXO_DEFAULT_MODELS_DIR", models_dir),
+            patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (models_dir,)),
+            patch("nexus.download.download_utils.NEXUS_DEFAULT_MODELS_DIR", models_dir),
         ):
             result = await delete_model(model_id)
 

@@ -3,8 +3,8 @@ from typing import TypeAlias, final
 
 from pydantic import Field
 
-from exo.shared.models.model_cards import ModelCard
-from exo.utils.pydantic_ext import TaggedModel
+from nexus.shared.models.model_cards import ModelCard
+from nexus.utils.pydantic_ext import TaggedModel
 
 
 class Sharding(str, Enum):

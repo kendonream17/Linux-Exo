@@ -11,24 +11,24 @@ import anyio
 from loguru import logger
 from pydantic import PositiveInt
 
-import exo.routing.topics as topics
-from exo.api.main import API
-from exo.download.coordinator import DownloadCoordinator
-from exo.download.impl_shard_downloader import exo_shard_downloader
-from exo.master.main import Master
-from exo.routing.event_router import EventRouter
-from exo.routing.router import Router, get_node_id_keypair
-from exo.shared.constants import EXO_DEFAULT_MODELS_DIR, EXO_LOG
-from exo.shared.election import Election, ElectionResult
-from exo.shared.logging import logger_cleanup, logger_setup
-from exo.shared.types.common import NodeId, SessionId
-from exo.utils.channels import Receiver, channel
-from exo.utils.daemon import detach_stdio_to_devnull
-from exo.utils.pidfile import PidfileLockError, acquire_exo_pidfile
-from exo.utils.platform.preflight import log_platform_preflight
-from exo.utils.pydantic_ext import FrozenModel
-from exo.utils.task_group import TaskGroup
-from exo.worker.main import Worker
+import nexus.routing.topics as topics
+from nexus.api.main import API
+from nexus.download.coordinator import DownloadCoordinator
+from nexus.download.impl_shard_downloader import nexus_shard_downloader
+from nexus.master.main import Master
+from nexus.routing.event_router import EventRouter
+from nexus.routing.router import Router, get_node_id_keypair
+from nexus.shared.constants import NEXUS_DEFAULT_MODELS_DIR, NEXUS_LOG
+from nexus.shared.election import Election, ElectionResult
+from nexus.shared.logging import logger_cleanup, logger_setup
+from nexus.shared.types.common import NodeId, SessionId
+from nexus.utils.channels import Receiver, channel
+from nexus.utils.daemon import detach_stdio_to_devnull
+from nexus.utils.pidfile import PidfileLockError, acquire_nexus_pidfile
+from nexus.utils.platform.preflight import log_platform_preflight
+from nexus.utils.pydantic_ext import FrozenModel
+from nexus.utils.task_group import TaskGroup
+from nexus.worker.main import Worker
 
 
 @dataclass
@@ -72,14 +72,14 @@ class Node:
 
         logger.info(f"Starting node {node_id}")
 
-        # Errors the very first time exo is run as dir doesn't exist
-        EXO_DEFAULT_MODELS_DIR.mkdir(parents=True, exist_ok=True)
+        # Errors the very first time nexus is run as dir doesn't exist
+        NEXUS_DEFAULT_MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
         # Create DownloadCoordinator (unless --no-downloads)
         if not args.no_downloads:
             download_coordinator = DownloadCoordinator(
                 node_id,
-                exo_shard_downloader(offline=args.offline),
+                nexus_shard_downloader(offline=args.offline),
                 event_sender=event_router.sender(),
                 download_command_receiver=router.receiver(topics.DOWNLOAD_COMMANDS),
                 offline=args.offline,
@@ -125,7 +125,7 @@ class Node:
         er_send, er_recv = channel[ElectionResult]()
         election = Election(
             node_id,
-            # If someone manages to assemble 1 MILLION devices into an exo cluster then. well done. good job champ.
+            # If someone manages to assemble 1 MILLION devices into an nexus cluster then. well done. good job champ.
             seniority=1_000_000 if args.force_master else 0,
             # nb: this DOES feedback right now. i have thoughts on how to address this,
             # but ultimately it seems not worth the complexity
@@ -240,7 +240,7 @@ class Node:
                         await self.download_coordinator.shutdown()
                         self.download_coordinator = DownloadCoordinator(
                             self.node_id,
-                            exo_shard_downloader(offline=self.offline),
+                            nexus_shard_downloader(offline=self.offline),
                             event_sender=self.event_router.sender(),
                             download_command_receiver=self.router.receiver(
                                 topics.DOWNLOAD_COMMANDS
@@ -273,7 +273,7 @@ class Node:
 def main():
     # Exit early if no PID file (not compatible with double-for daemonization yet)
     try:
-        pidfile = acquire_exo_pidfile()
+        pidfile = acquire_nexus_pidfile()
     except PidfileLockError as exception:
         print(exception, file=sys.stderr)
         raise SystemExit(1) from exception
@@ -286,15 +286,15 @@ def main():
     mp.set_start_method("spawn", force=True)
 
     # TODO: Refactor the current verbosity system
-    logger_setup(EXO_LOG, args.verbosity)
+    logger_setup(NEXUS_LOG, args.verbosity)
     if args.no_stdio:
         detach_stdio_to_devnull()
         logger.info("Detached stdio to /dev/null")
 
     logger.info(f"{'=' * 40}")
-    logger.info(f"Starting EXO | pid={os.getpid()}")
+    logger.info(f"Starting Nexus | pid={os.getpid()}")
     logger.info(f"{'=' * 40}")
-    logger.info(f"EXO_LIBP2P_NAMESPACE: {os.getenv('EXO_LIBP2P_NAMESPACE')}")
+    logger.info(f"NEXUS_LIBP2P_NAMESPACE: {os.getenv('NEXUS_LIBP2P_NAMESPACE')}")
     log_platform_preflight()
 
     if args.offline:
@@ -304,15 +304,15 @@ def main():
         logger.info(f"Bootstrap peers: {args.bootstrap_peers}")
 
     if args.no_batch:
-        os.environ["EXO_NO_BATCH"] = "1"
+        os.environ["NEXUS_NO_BATCH"] = "1"
         logger.info("Continuous batching disabled (--no-batch)")
 
     # Set FAST_SYNCH override env var for runner subprocesses
     if args.fast_synch is True:
-        os.environ["EXO_FAST_SYNCH"] = "true"
+        os.environ["NEXUS_FAST_SYNCH"] = "true"
         logger.info("FAST_SYNCH forced ON")
     elif args.fast_synch is False:
-        os.environ["EXO_FAST_SYNCH"] = "false"
+        os.environ["NEXUS_FAST_SYNCH"] = "false"
         logger.info("FAST_SYNCH forced OFF")
 
     node = anyio.run(Node.create, args)
@@ -320,11 +320,11 @@ def main():
         anyio.run(node.run)
     except BaseException as exception:
         logger.opt(exception=exception).critical(
-            "EXO terminated due to unhandled exception"
+            "Nexus terminated due to unhandled exception"
         )
         raise
     finally:
-        logger.info("EXO Shutdown complete")
+        logger.info("Nexus Shutdown complete")
         logger_cleanup()
         del pidfile
 
@@ -337,7 +337,7 @@ class Args(FrozenModel):
     tb_only: bool = False
     no_worker: bool = False
     no_downloads: bool = False
-    offline: bool = os.getenv("EXO_OFFLINE", "false").lower() == "true"
+    offline: bool = os.getenv("NEXUS_OFFLINE", "false").lower() == "true"
     no_batch: bool = False
     fast_synch: bool | None = None  # None = auto, True = force on, False = force off
     no_stdio: bool = False
@@ -346,7 +346,7 @@ class Args(FrozenModel):
 
     @classmethod
     def parse(cls) -> Self:
-        parser = argparse.ArgumentParser(prog="EXO")
+        parser = argparse.ArgumentParser(prog="Nexus")
         default_verbosity = 0
         parser.add_argument(
             "-q",
@@ -392,7 +392,7 @@ class Args(FrozenModel):
         parser.add_argument(
             "--offline",
             action="store_true",
-            default=os.getenv("EXO_OFFLINE", "false").lower() == "true",
+            default=os.getenv("NEXUS_OFFLINE", "false").lower() == "true",
             help="Run in offline/air-gapped mode: skip internet checks, use only pre-staged local models",
         )
         parser.add_argument(
@@ -408,11 +408,11 @@ class Args(FrozenModel):
         parser.add_argument(
             "--bootstrap-peers",
             type=lambda s: [p for p in s.split(",") if p],
-            default=os.getenv("EXO_BOOTSTRAP_PEERS", "").split(",")
-            if os.getenv("EXO_BOOTSTRAP_PEERS")
+            default=os.getenv("NEXUS_BOOTSTRAP_PEERS", "").split(",")
+            if os.getenv("NEXUS_BOOTSTRAP_PEERS")
             else [],
             dest="bootstrap_peers",
-            help="Comma-separated libp2p multiaddrs to dial on startup (env: EXO_BOOTSTRAP_PEERS)",
+            help="Comma-separated libp2p multiaddrs to dial on startup (env: NEXUS_BOOTSTRAP_PEERS)",
         )
         parser.add_argument(
             "--libp2p-port",

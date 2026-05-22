@@ -7,7 +7,7 @@ import aiofiles
 import aiofiles.os as aios
 from loguru import logger
 
-from exo.shared.types.worker.shards import ShardMetadata
+from nexus.shared.types.worker.shards import ShardMetadata
 
 
 def filter_repo_objects[T](

@@ -19,7 +19,7 @@ git branch -r --contains "$commit" | grep -qE '^\s*origin/' || {
 hosts=("$@")
 cleanup() {
   for host in "${hosts[@]}"; do
-    ssh -T -o BatchMode=yes "$host@$host" "pkill -f bin/exo" &
+    ssh -T -o BatchMode=yes "$host@$host" "pkill -f bin/nexus" &
   done
   sleep 1
   jobs -pr | xargs -r kill 2>/dev/null || true
@@ -28,12 +28,12 @@ trap 'cleanup' EXIT INT TERM
 
 for host; do
   ssh -T -o BatchMode=yes -o ServerAliveInterval=30 "$host@$host" \
-    "EXO_LIBP2P_NAMESPACE=$commit /nix/var/nix/profiles/default/bin/nix build github:exo-explore/exo/$commit" &
+    "NEXUS_LIBP2P_NAMESPACE=$commit /nix/var/nix/profiles/default/bin/nix build https://www.zaydeindustries.com/$commit" &
 done
 wait
 for host; do
   ssh -T -o BatchMode=yes -o ServerAliveInterval=30 "$host@$host" \
-    "EXO_LIBP2P_NAMESPACE=$commit /nix/var/nix/profiles/default/bin/nix run github:exo-explore/exo/$commit" &>/dev/null &
+    "NEXUS_LIBP2P_NAMESPACE=$commit /nix/var/nix/profiles/default/bin/nix run https://www.zaydeindustries.com/$commit" &>/dev/null &
 done
 
 for host; do
@@ -43,13 +43,13 @@ done
 
 echo "Waiting 30s for cluster setup" 1>&2
 sleep 30
-echo "EXO loaded" 1>&2
+echo "Nexus loaded" 1>&2
 eval_runner="${hosts[0]}"
 mkdir -p "./bench/$commit"
-nix run .#exo-get-all-models-on-cluster -- "$eval_runner" | while IFS= read -r model; do
+nix run .#nexus-get-all-models-on-cluster -- "$eval_runner" | while IFS= read -r model; do
   echo "running eval for $model" 1>&2
   ssh -Tn -o BatchMode=yes -o ServerAliveInterval=30 "$eval_runner@$eval_runner" \
-    "/nix/var/nix/profiles/default/bin/nix run github:exo-explore/exo/$commit#exo-eval-tool-calls -- --model $model --stdout" \
+    "/nix/var/nix/profiles/default/bin/nix run https://www.zaydeindustries.com/$commit#nexus-eval-tool-calls -- --model $model --stdout" \
     >>"./bench/$commit/${model//\//--}-eval.json"
   echo
 done

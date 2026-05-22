@@ -1,13 +1,13 @@
 //
-//  EXOUITestsLaunchTests.swift
-//  EXOUITests
+//  NexusUITestsLaunchTests.swift
+//  NexusUITests
 //
 //  Created by Sami Khan on 2025-11-22.
 //
 
 import XCTest
 
-final class EXOUITestsLaunchTests: XCTestCase {
+final class NexusUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true

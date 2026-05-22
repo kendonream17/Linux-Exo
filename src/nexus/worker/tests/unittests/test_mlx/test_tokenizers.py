@@ -11,13 +11,13 @@ from pathlib import Path
 
 import pytest
 
-from exo.download.download_utils import (
+from nexus.download.download_utils import (
     download_file_with_retry,
     fetch_file_list_with_cache,
     resolve_model_dir,
 )
-from exo.shared.models.model_cards import ModelCard, ModelId, card_cache
-from exo.worker.engines.mlx.utils_mlx import (
+from nexus.shared.models.model_cards import ModelCard, ModelId, card_cache
+from nexus.worker.engines.mlx.utils_mlx import (
     get_eos_token_ids_for_model,
     load_tokenizer_for_model_id,
 )

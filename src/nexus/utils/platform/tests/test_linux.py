@@ -2,7 +2,7 @@ from pathlib import Path
 
 from pytest import MonkeyPatch
 
-from exo.utils.platform import linux
+from nexus.utils.platform import linux
 
 
 def _missing_executable(_cmd: str) -> None:

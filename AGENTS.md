@@ -4,19 +4,19 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## Project Overview
 
-exo is a distributed AI inference system that connects multiple devices into a cluster. It enables running large language models across multiple machines using MLX as the inference backend and libp2p for peer-to-peer networking.
+nexus is a distributed AI inference system that connects multiple devices into a cluster. It enables running large language models across multiple machines using MLX as the inference backend and libp2p for peer-to-peer networking.
 
 ## Build & Run Commands
 
 ```bash
-# Build the dashboard (required before running exo)
+# Build the dashboard (required before running nexus)
 cd dashboard && npm install && npm run build && cd ..
 
-# Run exo (starts both master and worker with API at http://localhost:52415)
-uv run exo
+# Run nexus (starts both master and worker with API at http://localhost:52415)
+uv run nexus
 
 # Run with verbose logging
-uv run exo -v   # or -vv for more verbose
+uv run nexus -v   # or -vv for more verbose
 
 # Run tests (excludes slow tests by default)
 uv run pytest
@@ -25,10 +25,10 @@ uv run pytest
 uv run pytest -m ""
 
 # Run a specific test file
-uv run pytest src/exo/shared/tests/test_election.py
+uv run pytest src/nexus/shared/tests/test_election.py
 
 # Run a specific test function
-uv run pytest src/exo/shared/tests/test_election.py::test_function_name
+uv run pytest src/nexus/shared/tests/test_election.py::test_function_name
 
 # Type checking (strict mode)
 uv run basedpyright
@@ -68,15 +68,15 @@ If `nix fmt` changes any files, stage them before committing. The CI runs `nix f
 ## Architecture
 
 ### Node Composition
-A single exo `Node` (src/exo/main.py) runs multiple components:
-- **Router**: libp2p-based pub/sub messaging via Rust bindings (exo_pyo3_bindings)
+A single nexus `Node` (src/nexus/main.py) runs multiple components:
+- **Router**: libp2p-based pub/sub messaging via Rust bindings (nexus_pyo3_bindings)
 - **Worker**: Handles inference tasks, downloads models, manages runner processes
 - **Master**: Coordinates cluster state, places model instances across nodes
 - **Election**: Bully algorithm for master election
 - **API**: FastAPI server for OpenAI-compatible chat completions
 
 ### Message Flow
-Components communicate via typed pub/sub topics (src/exo/routing/topics.py):
+Components communicate via typed pub/sub topics (src/nexus/routing/topics.py):
 - `GLOBAL_EVENTS`: Master broadcasts indexed events to all workers
 - `LOCAL_EVENTS`: Workers send events to master for indexing
 - `COMMANDS`: Workers/API send commands to master
@@ -85,12 +85,12 @@ Components communicate via typed pub/sub topics (src/exo/routing/topics.py):
 
 ### Event Sourcing
 The system uses event sourcing for state management:
-- `State` (src/exo/shared/types/state.py): Immutable state object
-- `apply()` (src/exo/shared/apply.py): Pure function that applies events to state
+- `State` (src/nexus/shared/types/state.py): Immutable state object
+- `apply()` (src/nexus/shared/apply.py): Pure function that applies events to state
 - Master indexes events and broadcasts; workers apply indexed events
 
 ### Key Type Hierarchy
-- `src/exo/shared/types/`: Pydantic models for all shared types
+- `src/nexus/shared/types/`: Pydantic models for all shared types
   - `events.py`: Event types (discriminated union)
   - `commands.py`: Command types
   - `tasks.py`: Task types for worker execution
@@ -99,7 +99,7 @@ The system uses event sourcing for state management:
 ### Rust Components
 Rust code in `rust/` provides:
 - `networking`: libp2p networking (gossipsub, peer discovery)
-- `exo_pyo3_bindings`: PyO3 bindings exposing Rust to Python
+- `nexus_pyo3_bindings`: PyO3 bindings exposing Rust to Python
 - `system_custodian`: System-level operations
 
 ### Dashboard
@@ -118,17 +118,17 @@ From .cursorrules:
 
 ## Testing
 
-Tests use pytest-asyncio with `asyncio_mode = "auto"`. Tests are in `tests/` subdirectories alongside the code they test. The `EXO_TESTS=1` env var is set during tests.
+Tests use pytest-asyncio with `asyncio_mode = "auto"`. Tests are in `tests/` subdirectories alongside the code they test. The `NEXUS_TESTS=1` env var is set during tests.
 
 ## Dashboard UI Testing & Screenshots
 
 ### Building and Running the Dashboard
 ```bash
-# Build the dashboard (must be done before running exo)
+# Build the dashboard (must be done before running nexus)
 cd dashboard && npm install && npm run build && cd ..
 
-# Start exo (serves the dashboard at http://localhost:52415)
-uv run exo &
+# Start nexus (serves the dashboard at http://localhost:52415)
+uv run nexus &
 sleep 8  # Wait for server to start
 ```
 
@@ -153,7 +153,7 @@ const { chromium } = require('playwright');
 
   // Inject test data into localStorage if needed (e.g., recent models)
   await page.evaluate(() => {
-    localStorage.setItem('exo-recent-models', JSON.stringify([
+    localStorage.setItem('nexus-recent-models', JSON.stringify([
       { modelId: 'mlx-community/Qwen3-30B-A3B-4bit', launchedAt: Date.now() },
     ]));
   });
@@ -184,7 +184,7 @@ GitHub's API doesn't support direct image upload for PR comments. Workaround:
 
 2. **Post PR comment** referencing the raw image URL (uses permanent commit SHA so images survive deletion):
    ```bash
-   gh pr comment <PR_NUMBER> --body "![Screenshot](https://raw.githubusercontent.com/exo-explore/exo/${COMMIT_SHA}/screenshot.png)"
+   gh pr comment <PR_NUMBER> --body "![Screenshot](https://raw.githubusercontent.com/nexus-explore/nexus/${COMMIT_SHA}/screenshot.png)"
    ```
 
 3. **Remove the images** from the branch:

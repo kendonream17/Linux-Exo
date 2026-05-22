@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from exo.shared.types.events import TestEvent
-from exo.utils.disk_event_log import DiskEventLog
+from nexus.shared.types.events import TestEvent
+from nexus.utils.disk_event_log import DiskEventLog
 
 
 @pytest.fixture

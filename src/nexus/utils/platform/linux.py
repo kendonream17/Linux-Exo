@@ -162,10 +162,10 @@ def ensure_linux_mlx_gpp14_shim() -> str | None:
 
     existing_path = os.environ.get("PATH", "")
     for segment in existing_path.split(":"):
-        if segment.endswith("/exo-linux-shims") and Path(segment, "g++").exists():
+        if segment.endswith("/nexus-linux-shims") and Path(segment, "g++").exists():
             return segment
 
-    shim_dir = Path(tempfile.gettempdir()) / "exo-linux-shims"
+    shim_dir = Path(tempfile.gettempdir()) / "nexus-linux-shims"
     shim_dir.mkdir(parents=True, exist_ok=True)
     shim = shim_dir / "g++"
     shim.write_text(

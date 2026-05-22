@@ -9,24 +9,24 @@ from typing import Any, BinaryIO
 
 import httpx
 
-from exo.shared.types.chunks import Chunk, ErrorChunk, TokenChunk
-from exo.shared.types.common import ModelId
-from exo.shared.types.tasks import GenerationTask, TaskId, TextGeneration
-from exo.shared.types.text_generation import TextGenerationTaskParams
-from exo.shared.types.worker.instances import BoundInstance, LlamaCppRpcInstance
-from exo.shared.types.worker.runner_response import (
+from nexus.shared.types.chunks import Chunk, ErrorChunk, TokenChunk
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.tasks import GenerationTask, TaskId, TextGeneration
+from nexus.shared.types.text_generation import TextGenerationTaskParams
+from nexus.shared.types.worker.instances import BoundInstance, LlamaCppRpcInstance
+from nexus.shared.types.worker.runner_response import (
     CancelledResponse,
     FinishedResponse,
     ModelLoadingResponse,
 )
-from exo.utils.llama_cpp import (
+from nexus.utils.llama_cpp import (
     find_gguf_model,
     llama_server_binary,
     split_extra_args,
 )
-from exo.worker.disaggregated.server import PrefillRequest
-from exo.worker.engines.base import Builder, Engine
-from exo.worker.runner.bootstrap import logger
+from nexus.worker.disaggregated.server import PrefillRequest
+from nexus.worker.engines.base import Builder, Engine
+from nexus.worker.runner.bootstrap import logger
 
 
 def _messages_from_params(params: TextGenerationTaskParams) -> list[dict[str, str]]:
@@ -86,7 +86,7 @@ class LlamaCppRpcRuntime:
         elif self.model_path is None:
             self.startup_error = (
                 "llama_cpp backend requires a local .gguf model file under "
-                "EXO_MODELS_DIRS or EXO_MODELS_READ_ONLY_DIRS"
+                "NEXUS_MODELS_DIRS or NEXUS_MODELS_READ_ONLY_DIRS"
             )
 
     def command(self) -> list[str]:
@@ -103,7 +103,7 @@ class LlamaCppRpcRuntime:
         ]
         if self.rpc_addresses:
             cmd.extend(["--rpc", ",".join(self.rpc_addresses)])
-        cmd.extend(split_extra_args("EXO_LLAMA_CPP_SERVER_EXTRA_ARGS"))
+        cmd.extend(split_extra_args("NEXUS_LLAMA_CPP_SERVER_EXTRA_ARGS"))
         return cmd
 
     def start(self) -> None:
@@ -123,7 +123,7 @@ class LlamaCppRpcRuntime:
             self.startup_error = f"Failed to start llama-server: {exc}"
             return
 
-        timeout = float(os.getenv("EXO_LLAMA_CPP_SERVER_START_TIMEOUT_S", "60"))
+        timeout = float(os.getenv("NEXUS_LLAMA_CPP_SERVER_START_TIMEOUT_S", "60"))
         deadline = time.monotonic() + timeout
         with httpx.Client(timeout=1.0) as client:
             while time.monotonic() < deadline:

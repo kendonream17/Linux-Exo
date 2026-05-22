@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import aiofiles.os as aios
 import pytest
 
-from exo.download.download_utils import (
+from nexus.download.download_utils import (
     HuggingFaceRateLimitError,
     _download_file,  # pyright: ignore[reportPrivateUsage]
     _fetch_file_list,  # pyright: ignore[reportPrivateUsage]
@@ -16,7 +16,7 @@ from exo.download.download_utils import (
     fetch_file_list_with_retry,
     file_meta,
 )
-from exo.shared.types.common import ModelId
+from nexus.shared.types.common import ModelId
 
 # captured from a real HF 429 on 2026-04-30 (header is lowercased by Cloudfront)
 REAL_HF_429_HEADERS_2026_04_30 = {
@@ -65,9 +65,9 @@ class TestFetchFileListRetry:
 
         with (
             patch(
-                "exo.download.download_utils._fetch_file_list", side_effect=fake_fetch
+                "nexus.download.download_utils._fetch_file_list", side_effect=fake_fetch
             ),
-            patch("exo.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
+            patch("nexus.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
         ):
             result = await fetch_file_list_with_retry(ModelId("test/model"))
 
@@ -88,9 +88,9 @@ class TestFetchFileListRetry:
 
         with (
             patch(
-                "exo.download.download_utils._fetch_file_list", side_effect=fake_fetch
+                "nexus.download.download_utils._fetch_file_list", side_effect=fake_fetch
             ),
-            patch("exo.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
+            patch("nexus.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
         ):
             await fetch_file_list_with_retry(ModelId("test/model"))
 
@@ -110,9 +110,9 @@ class TestFetchFileListRetry:
 
         with (
             patch(
-                "exo.download.download_utils._fetch_file_list", side_effect=fake_fetch
+                "nexus.download.download_utils._fetch_file_list", side_effect=fake_fetch
             ),
-            patch("exo.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
+            patch("nexus.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
         ):
             await fetch_file_list_with_retry(ModelId("test/model"))
 
@@ -130,9 +130,9 @@ class TestFetchFileListRetry:
 
         with (
             patch(
-                "exo.download.download_utils._fetch_file_list", side_effect=fake_fetch
+                "nexus.download.download_utils._fetch_file_list", side_effect=fake_fetch
             ),
-            patch("exo.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
+            patch("nexus.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
             pytest.raises(HuggingFaceRateLimitError),
         ):
             await fetch_file_list_with_retry(ModelId("test/model"))
@@ -161,10 +161,10 @@ class TestDownloadFileRetry:
 
         with (
             patch(
-                "exo.download.download_utils._download_file",
+                "nexus.download.download_utils._download_file",
                 side_effect=fake_download,
             ),
-            patch("exo.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
+            patch("nexus.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
         ):
             result = await download_file_with_retry(
                 ModelId("test/model"), "main", "file.bin", target_dir
@@ -188,10 +188,10 @@ class TestDownloadFileRetry:
 
         with (
             patch(
-                "exo.download.download_utils._download_file",
+                "nexus.download.download_utils._download_file",
                 side_effect=fake_download,
             ),
-            patch("exo.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
+            patch("nexus.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
         ):
             await download_file_with_retry(
                 ModelId("test/model"), "main", "file.bin", target_dir
@@ -208,11 +208,11 @@ class TestDownloadFileRetry:
 
         with (
             patch(
-                "exo.download.download_utils._download_file",
+                "nexus.download.download_utils._download_file",
                 new_callable=AsyncMock,
                 side_effect=HuggingFaceRateLimitError("rate limited", retry_after=1.0),
             ),
-            patch("exo.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
+            patch("nexus.download.download_utils.asyncio.sleep", side_effect=fake_sleep),
             pytest.raises(HuggingFaceRateLimitError),
         ):
             await download_file_with_retry(
@@ -271,7 +271,7 @@ class TestRateLimitAtHttpCallSites:
             {"status": 429, "headers": REAL_HF_429_HEADER_DICT}
         )
         with (
-            patch("exo.download.download_utils.create_http_session", mock_factory),
+            patch("nexus.download.download_utils.create_http_session", mock_factory),
             pytest.raises(HuggingFaceRateLimitError) as exc_info,
         ):
             await _fetch_file_list(ModelId("test/model"), "main")
@@ -282,7 +282,7 @@ class TestRateLimitAtHttpCallSites:
             {"status": 429, "headers": REAL_HF_429_HEADER_DICT}, method="head"
         )
         with (
-            patch("exo.download.download_utils.create_http_session", mock_factory),
+            patch("nexus.download.download_utils.create_http_session", mock_factory),
             pytest.raises(HuggingFaceRateLimitError) as exc_info,
         ):
             await file_meta(ModelId("test/model"), "main", "weights.safetensors")
@@ -320,7 +320,7 @@ class TestRateLimitAtHttpCallSites:
         )
 
         with (
-            patch("exo.download.download_utils.create_http_session", mock_factory),
+            patch("nexus.download.download_utils.create_http_session", mock_factory),
             pytest.raises(HuggingFaceRateLimitError) as exc_info,
         ):
             await file_meta(ModelId("test/model"), "main", "weights.safetensors")
@@ -337,12 +337,12 @@ class TestRateLimitAtHttpCallSites:
         #   - the GET then 429s.
         with (
             patch(
-                "exo.download.download_utils.file_meta",
+                "nexus.download.download_utils.file_meta",
                 new_callable=AsyncMock,
                 return_value=(100, "abc123"),
             ),
             patch(
-                "exo.download.download_utils.create_http_session",
+                "nexus.download.download_utils.create_http_session",
                 _make_mock_session_returning(
                     {"status": 429, "headers": REAL_HF_429_HEADER_DICT}
                 ),

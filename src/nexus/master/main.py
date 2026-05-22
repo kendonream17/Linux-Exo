@@ -3,17 +3,17 @@ from datetime import datetime, timedelta, timezone
 import anyio
 from loguru import logger
 
-from exo.master.placement import (
+from nexus.master.placement import (
     add_instance_to_placements,
     cancel_unnecessary_downloads,
     delete_instance,
     get_transition_events,
     place_instance,
 )
-from exo.master.placement_utils import find_ip_prioritised
-from exo.shared.apply import apply
-from exo.shared.constants import EXO_EVENT_LOG_DIR, EXO_TRACING_ENABLED
-from exo.shared.types.commands import (
+from nexus.master.placement_utils import find_ip_prioritised
+from nexus.shared.apply import apply
+from nexus.shared.constants import NEXUS_EVENT_LOG_DIR, NEXUS_TRACING_ENABLED
+from nexus.shared.types.commands import (
     AddCustomModelCard,
     CreateInstance,
     DeleteCustomModelCard,
@@ -32,8 +32,8 @@ from exo.shared.types.commands import (
     TestCommand,
     TextGeneration,
 )
-from exo.shared.types.common import CommandId, NodeId, SessionId, SystemId
-from exo.shared.types.events import (
+from nexus.shared.types.common import CommandId, NodeId, SessionId, SystemId
+from nexus.shared.types.events import (
     CustomModelCardAdded,
     CustomModelCardDeleted,
     Event,
@@ -53,26 +53,26 @@ from exo.shared.types.events import (
     TracesCollected,
     TracesMerged,
 )
-from exo.shared.types.instance_link import InstanceLink
-from exo.shared.types.state import State
-from exo.shared.types.tasks import (
+from nexus.shared.types.instance_link import InstanceLink
+from nexus.shared.types.state import State
+from nexus.shared.types.tasks import (
     ImageEdits as ImageEditsTask,
 )
-from exo.shared.types.tasks import (
+from nexus.shared.types.tasks import (
     ImageGeneration as ImageGenerationTask,
 )
-from exo.shared.types.tasks import (
+from nexus.shared.types.tasks import (
     TaskId,
     TaskStatus,
 )
-from exo.shared.types.tasks import (
+from nexus.shared.types.tasks import (
     TextGeneration as TextGenerationTask,
 )
-from exo.shared.types.worker.instances import InstanceId
-from exo.utils.channels import Receiver, Sender
-from exo.utils.disk_event_log import DiskEventLog
-from exo.utils.event_buffer import MultiSourceBuffer
-from exo.utils.task_group import TaskGroup
+from nexus.shared.types.worker.instances import InstanceId
+from nexus.utils.channels import Receiver, Sender
+from nexus.utils.disk_event_log import DiskEventLog
+from nexus.utils.event_buffer import MultiSourceBuffer
+from nexus.utils.task_group import TaskGroup
 
 
 def _prefill_endpoint_for(state: State, decode_instance_id: InstanceId) -> str | None:
@@ -139,7 +139,7 @@ class Master:
         self.event_sender = event_sender
         self._system_id = SystemId()
         self._multi_buffer = MultiSourceBuffer[SystemId, Event]()
-        self._event_log = DiskEventLog(EXO_EVENT_LOG_DIR / "master")
+        self._event_log = DiskEventLog(NEXUS_EVENT_LOG_DIR / "master")
         self._pending_traces: dict[TaskId, dict[int, list[TraceEventData]]] = {}
         self._expected_ranks: dict[TaskId, set[int]] = {}
 
@@ -277,7 +277,7 @@ class Master:
 
                             self.command_task_mapping[command.command_id] = task_id
 
-                            if EXO_TRACING_ENABLED:
+                            if NEXUS_TRACING_ENABLED:
                                 selected_instance = self.state.instances.get(
                                     selected_instance_id
                                 )
@@ -333,7 +333,7 @@ class Master:
 
                             self.command_task_mapping[command.command_id] = task_id
 
-                            if EXO_TRACING_ENABLED:
+                            if NEXUS_TRACING_ENABLED:
                                 selected_instance = self.state.instances.get(
                                     selected_instance_id
                                 )

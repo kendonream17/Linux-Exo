@@ -6,19 +6,19 @@ from dataclasses import dataclass
 import mlx.core as mx
 from mlx_lm.tokenizer_utils import TokenizerWrapper
 
-from exo.shared.types.common import ModelId
-from exo.shared.types.events import Event
-from exo.shared.types.tasks import TaskId
-from exo.shared.types.worker.instances import BoundInstance
-from exo.shared.types.worker.runner_response import ModelLoadingResponse
-from exo.utils.channels import MpReceiver, MpSender
-from exo.worker.engines.base import Builder, Engine
-from exo.worker.runner.bootstrap import logger
-from exo.worker.runner.llm_inference.batch_generator import (
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.events import Event
+from nexus.shared.types.tasks import TaskId
+from nexus.shared.types.worker.instances import BoundInstance
+from nexus.shared.types.worker.runner_response import ModelLoadingResponse
+from nexus.utils.channels import MpReceiver, MpSender
+from nexus.worker.engines.base import Builder, Engine
+from nexus.worker.runner.bootstrap import logger
+from nexus.worker.runner.llm_inference.batch_generator import (
     BatchGenerator,
     SequentialGenerator,
 )
-from exo.worker.runner.llm_inference.tool_parsers import make_mlx_parser
+from nexus.worker.runner.llm_inference.tool_parsers import make_mlx_parser
 
 from .cache import KVPrefixCache
 from .types import Model
@@ -83,7 +83,7 @@ class MlxBuilder(Builder):
         kv_prefix_cache = KVPrefixCache(self.group)
 
         device_rank = 0 if self.group is None else self.group.rank()
-        if os.environ.get("EXO_NO_BATCH"):
+        if os.environ.get("NEXUS_NO_BATCH"):
             logger.info("using SequentialGenerator (batching disabled)")
             return SequentialGenerator(
                 model=self.inference_model,

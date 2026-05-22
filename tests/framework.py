@@ -1,4 +1,4 @@
-"""Marker-driven test framework for exo integration tests.
+"""Marker-driven test framework for nexus integration tests.
 
 Test authors declare requirements via markers:
 
@@ -11,7 +11,7 @@ Test authors declare requirements via markers:
 
 The `session` fixture reads the markers, deploys the cluster, places the
 instance, and provides a `Session` object. All cluster/instance orchestration
-lives in `exo_tools.harness`; this module is purely the pytest-facing layer.
+lives in `nexus_tools.harness`; this module is purely the pytest-facing layer.
 """
 
 from __future__ import annotations
@@ -20,17 +20,17 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from exo_tools.client import ExoClient
-from exo_tools.cluster import (
+from nexus_tools.client import NexusClient
+from nexus_tools.cluster import (
     Chip,
     ClusterInfo,
     EcoSession,
     Thunderbolt,
     make_client_from_url,
 )
-from exo_tools.harness import Comm, Sharding
+from nexus_tools.harness import Comm, Sharding
 
-from exo.api.types.api import (
+from nexus.api.types.api import (
     ChatCompletionChoice,
     ChatCompletionRequest,
     ChatCompletionResponse,
@@ -103,7 +103,7 @@ class Session:
     _stopped_hosts: set[str] = field(default_factory=set)
 
     @property
-    def client(self) -> ExoClient:
+    def client(self) -> NexusClient:
         for host in self.cluster.hosts:
             if host not in self._stopped_hosts:
                 return make_client_from_url(self.cluster.api_endpoints[host])
@@ -162,7 +162,7 @@ class Session:
         return ChatCompletionResponse.model_validate(raw)
 
     def disconnect_node(self, index: int) -> None:
-        """Stop exo on a node and wait for the cluster to observe the disconnect."""
+        """Stop nexus on a node and wait for the cluster to observe the disconnect."""
         host = self.cluster.hosts[index]
         self.eco.stop([host], keep=True)
         self._stopped_hosts.add(host)

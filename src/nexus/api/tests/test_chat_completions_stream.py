@@ -5,23 +5,23 @@ import json
 from collections.abc import AsyncGenerator
 from typing import Any
 
-from exo.api.adapters.chat_completions import (
+from nexus.api.adapters.chat_completions import (
     collect_chat_response,
     generate_chat_stream,
 )
-from exo.api.types import (
+from nexus.api.types import (
     CompletionTokensDetails,
     PromptTokensDetails,
     ToolCallItem,
     Usage,
 )
-from exo.shared.types.chunks import (
+from nexus.shared.types.chunks import (
     ErrorChunk,
     PrefillProgressChunk,
     TokenChunk,
     ToolCallChunk,
 )
-from exo.shared.types.common import CommandId, ModelId
+from nexus.shared.types.common import CommandId, ModelId
 
 _TEST_MODEL = ModelId("test-model")
 _NULLABLE_DELTA_FIELDS = {"content", "refusal"}

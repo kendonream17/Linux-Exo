@@ -9,13 +9,13 @@ from PyInstaller.utils.hooks import collect_submodules
 
 PROJECT_ROOT = Path.cwd()
 SOURCE_ROOT = PROJECT_ROOT / "src"
-ENTRYPOINT = SOURCE_ROOT / "exo" / "__main__.py"
+ENTRYPOINT = SOURCE_ROOT / "nexus" / "__main__.py"
 DASHBOARD_DIR = PROJECT_ROOT / "dashboard" / "build"
 RESOURCES_DIR = PROJECT_ROOT / "resources"
-EXO_SHARED_MODELS_DIR = SOURCE_ROOT / "exo" / "shared" / "models"
+NEXUS_SHARED_MODELS_DIR = SOURCE_ROOT / "nexus" / "shared" / "models"
 
 if not ENTRYPOINT.is_file():
-    raise SystemExit(f"Unable to locate Exo entrypoint: {ENTRYPOINT}")
+    raise SystemExit(f"Unable to locate Nexus entrypoint: {ENTRYPOINT}")
 
 if not DASHBOARD_DIR.is_dir():
     raise SystemExit(f"Dashboard assets are missing: {DASHBOARD_DIR}")
@@ -23,8 +23,8 @@ if not DASHBOARD_DIR.is_dir():
 if not RESOURCES_DIR.is_dir():
     raise SystemExit(f"Resource assets are missing: {RESOURCES_DIR}")
 
-if not EXO_SHARED_MODELS_DIR.is_dir():
-    raise SystemExit(f"Shared model assets are missing: {EXO_SHARED_MODELS_DIR}")
+if not NEXUS_SHARED_MODELS_DIR.is_dir():
+    raise SystemExit(f"Shared model assets are missing: {NEXUS_SHARED_MODELS_DIR}")
 
 block_cipher = None
 
@@ -66,7 +66,7 @@ DATAS: list[tuple[str, str]] = [
     (str(DASHBOARD_DIR), "dashboard"),
     (str(RESOURCES_DIR), "resources"),
     (str(MLX_LIB_DIR), "mlx/lib"),
-    (str(EXO_SHARED_MODELS_DIR), "exo/shared/models"),
+    (str(NEXUS_SHARED_MODELS_DIR), "nexus/shared/models"),
 ]
 
 if sys.platform == "darwin":
@@ -74,7 +74,7 @@ if sys.platform == "darwin":
     if MACMON_PATH is None:
         raise SystemExit(
             "macmon binary not found in PATH. "
-            "Install the pinned fork used by exo via: "
+            "Install the pinned fork used by nexus via: "
             "cargo install --git https://github.com/vladkens/macmon "
             "--rev a1cd06b6cc0d5e61db24fd8832e74cd992097a7d macmon --force"
         )
@@ -103,7 +103,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="exo",
+    name="nexus",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -123,5 +123,5 @@ coll = COLLECT(
     strip=False,
     upx=False,
     upx_exclude=[],
-    name="exo",
+    name="nexus",
 )

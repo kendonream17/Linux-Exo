@@ -10,13 +10,13 @@ import aiofiles
 import aiofiles.os as aios
 import pytest
 
-from exo.download.download_utils import (
+from nexus.download.download_utils import (
     _download_file,  # pyright: ignore[reportPrivateUsage]
     download_file_with_retry,
     fetch_file_list_with_cache,
 )
-from exo.shared.types.common import ModelId
-from exo.shared.types.worker.downloads import FileListEntry
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.worker.downloads import FileListEntry
 
 
 @pytest.fixture
@@ -29,8 +29,8 @@ async def temp_models_dir(tmp_path: Path) -> AsyncIterator[Path]:
     models_dir = tmp_path / "models"
     await aios.makedirs(models_dir, exist_ok=True)
     with (
-        patch("exo.download.download_utils.EXO_MODELS_DIRS", (models_dir,)),
-        patch("exo.download.download_utils.EXO_DEFAULT_MODELS_DIR", models_dir),
+        patch("nexus.download.download_utils.NEXUS_MODELS_DIRS", (models_dir,)),
+        patch("nexus.download.download_utils.NEXUS_DEFAULT_MODELS_DIR", models_dir),
     ):
         yield models_dir
 
@@ -51,7 +51,7 @@ class TestDownloadFileOffline:
             await f.write(b"model weights data")
 
         with patch(
-            "exo.download.download_utils.file_meta",
+            "nexus.download.download_utils.file_meta",
             new_callable=AsyncMock,
         ) as mock_file_meta:
             result = await _download_file(
@@ -96,7 +96,7 @@ class TestDownloadFileOffline:
             await f.write(b"weights")
 
         with patch(
-            "exo.download.download_utils.file_meta",
+            "nexus.download.download_utils.file_meta",
             new_callable=AsyncMock,
         ) as mock_file_meta:
             result = await _download_file(
@@ -126,7 +126,7 @@ class TestDownloadFileWithRetryOffline:
             await f.write(b'{"model_type": "qwen2"}')
 
         with patch(
-            "exo.download.download_utils.file_meta",
+            "nexus.download.download_utils.file_meta",
             new_callable=AsyncMock,
         ) as mock_file_meta:
             result = await download_file_with_retry(
@@ -180,7 +180,7 @@ class TestFetchFileListOffline:
             )
 
         with patch(
-            "exo.download.download_utils.fetch_file_list_with_retry",
+            "nexus.download.download_utils.fetch_file_list_with_retry",
             new_callable=AsyncMock,
         ) as mock_fetch:
             result = await fetch_file_list_with_cache(
@@ -214,7 +214,7 @@ class TestFetchFileListOffline:
             await f.write(b"x" * 500)
 
         with patch(
-            "exo.download.download_utils.fetch_file_list_with_retry",
+            "nexus.download.download_utils.fetch_file_list_with_retry",
             new_callable=AsyncMock,
         ) as mock_fetch:
             result = await fetch_file_list_with_cache(
@@ -254,7 +254,7 @@ class TestFileListCacheTTL:
             )
 
         with patch(
-            "exo.download.download_utils.fetch_file_list_with_retry",
+            "nexus.download.download_utils.fetch_file_list_with_retry",
             new_callable=AsyncMock,
         ) as mock_fetch:
             result = await fetch_file_list_with_cache(model_id, "main")
@@ -267,7 +267,7 @@ class TestFileListCacheTTL:
     ) -> None:
         from pydantic import TypeAdapter
 
-        from exo.download.download_utils import (
+        from nexus.download.download_utils import (
             _FILE_LIST_CACHE_TTL_SECS,  # pyright: ignore[reportPrivateUsage]
         )
 
@@ -286,7 +286,7 @@ class TestFileListCacheTTL:
 
         fresh_list = [FileListEntry(type="file", path="fresh.bin", size=2)]
         with patch(
-            "exo.download.download_utils.fetch_file_list_with_retry",
+            "nexus.download.download_utils.fetch_file_list_with_retry",
             new_callable=AsyncMock,
             return_value=fresh_list,
         ) as mock_fetch:

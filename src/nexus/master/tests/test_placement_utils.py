@@ -1,6 +1,6 @@
 import pytest
 
-from exo.master.placement_utils import (
+from nexus.master.placement_utils import (
     allocate_layers_proportionally,
     filter_cycles_by_memory,
     get_mlx_jaccl_coordinators,
@@ -9,20 +9,20 @@ from exo.master.placement_utils import (
     get_shard_assignments_for_pipeline_parallel,
     get_smallest_cycles,
 )
-from exo.master.tests.conftest import (
+from nexus.master.tests.conftest import (
     create_node_memory,
     create_socket_connection,
 )
-from exo.shared.models.model_cards import ModelCard, ModelId, ModelTask
-from exo.shared.topology import Topology
-from exo.shared.types.common import NodeId
-from exo.shared.types.memory import Memory
-from exo.shared.types.profiling import (
+from nexus.shared.models.model_cards import ModelCard, ModelId, ModelTask
+from nexus.shared.topology import Topology
+from nexus.shared.types.common import NodeId
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.profiling import (
     NetworkInterfaceInfo,
     NodeNetworkInfo,
 )
-from exo.shared.types.topology import Connection, SocketConnection
-from exo.shared.types.worker.shards import (
+from nexus.shared.types.topology import Connection, SocketConnection
+from nexus.shared.types.worker.shards import (
     CfgShardMetadata,
     PipelineShardMetadata,
     Sharding,

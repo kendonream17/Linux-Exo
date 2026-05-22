@@ -14,16 +14,16 @@ from anyio import (
 )
 from loguru import logger
 
-from exo.shared.constants import EXO_RUNNER_STDERR_LOG, EXO_RUNNER_STDOUT_LOG
-from exo.shared.types.chunks import ErrorChunk
-from exo.shared.types.events import (
+from nexus.shared.constants import NEXUS_RUNNER_STDERR_LOG, NEXUS_RUNNER_STDOUT_LOG
+from nexus.shared.types.chunks import ErrorChunk
+from nexus.shared.types.events import (
     ChunkGenerated,
     Event,
     RunnerStatusUpdated,
     TaskAcknowledged,
     TaskStatusUpdated,
 )
-from exo.shared.types.tasks import (
+from nexus.shared.types.tasks import (
     CANCEL_ALL_TASKS,
     ImageEdits,
     ImageGeneration,
@@ -32,8 +32,8 @@ from exo.shared.types.tasks import (
     TaskStatus,
     TextGeneration,
 )
-from exo.shared.types.worker.instances import BoundInstance
-from exo.shared.types.worker.runners import (
+from nexus.shared.types.worker.instances import BoundInstance
+from nexus.shared.types.worker.runners import (
     RunnerConnecting,
     RunnerFailed,
     RunnerIdle,
@@ -43,12 +43,12 @@ from exo.shared.types.worker.runners import (
     RunnerStatus,
     RunnerWarmingUp,
 )
-from exo.shared.types.worker.shards import ShardMetadata
-from exo.utils.async_process import AsyncProcess
-from exo.utils.channels import MpReceiver, MpSender, Receiver, Sender, mp_channel
-from exo.utils.fs import ensure_parent_directory_exists
-from exo.utils.task_group import TaskGroup
-from exo.worker.runner.bootstrap import entrypoint
+from nexus.shared.types.worker.shards import ShardMetadata
+from nexus.utils.async_process import AsyncProcess
+from nexus.utils.channels import MpReceiver, MpSender, Receiver, Sender, mp_channel
+from nexus.utils.fs import ensure_parent_directory_exists
+from nexus.utils.task_group import TaskGroup
+from nexus.worker.runner.bootstrap import entrypoint
 
 PREFILL_TIMEOUT_SECONDS = 60
 DECODE_TIMEOUT_SECONDS = 5
@@ -69,8 +69,8 @@ class RunnerStdioHandler:
         *,
         stdout_rx: Receiver[bytes],
         stderr_rx: Receiver[bytes],
-        stdout_log_path: PathLike[str] = EXO_RUNNER_STDOUT_LOG,
-        stderr_log_path: PathLike[str] = EXO_RUNNER_STDERR_LOG,
+        stdout_log_path: PathLike[str] = NEXUS_RUNNER_STDOUT_LOG,
+        stderr_log_path: PathLike[str] = NEXUS_RUNNER_STDERR_LOG,
     ) -> Self:
         # these are append only logs used to gather data for log template mining
         #

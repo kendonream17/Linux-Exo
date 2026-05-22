@@ -4,17 +4,17 @@ import mlx.core as mx
 from mlx_lm.sample_utils import make_sampler
 from mlx_lm.tokenizer_utils import TokenizerWrapper
 
-from exo.worker.disaggregated.server import PrefillRequest
-from exo.worker.engines.mlx.cache import (
+from nexus.worker.disaggregated.server import PrefillRequest
+from nexus.worker.engines.mlx.cache import (
     KVPrefixCache,
     cache_length,
     make_kv_cache,
     snapshot_ssm_states,
 )
-from exo.worker.engines.mlx.generator.generate import prefill as mlx_prefill
-from exo.worker.engines.mlx.types import KVCacheType, Model
-from exo.worker.engines.mlx.utils_mlx import fix_unmatched_think_end_tokens
-from exo.worker.runner.bootstrap import logger
+from nexus.worker.engines.mlx.generator.generate import prefill as mlx_prefill
+from nexus.worker.engines.mlx.types import KVCacheType, Model
+from nexus.worker.engines.mlx.utils_mlx import fix_unmatched_think_end_tokens
+from nexus.worker.runner.bootstrap import logger
 
 
 def run_prefill_for_request(

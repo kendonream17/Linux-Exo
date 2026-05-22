@@ -9,13 +9,13 @@ from hypercorn.asyncio import serve  # pyright: ignore[reportUnknownVariableType
 from loguru import logger
 from pydantic import BaseModel
 
-from exo.shared.constants import EXO_DEFAULT_MODELS_DIR
-from exo.shared.models.model_cards import ModelCard, ModelId
-from exo.shared.types.chunks import TokenChunk
-from exo.shared.types.commands import CommandId
-from exo.shared.types.common import Host, NodeId
-from exo.shared.types.events import ChunkGenerated, Event, RunnerStatusUpdated
-from exo.shared.types.tasks import (
+from nexus.shared.constants import NEXUS_DEFAULT_MODELS_DIR
+from nexus.shared.models.model_cards import ModelCard, ModelId
+from nexus.shared.types.chunks import TokenChunk
+from nexus.shared.types.commands import CommandId
+from nexus.shared.types.common import Host, NodeId
+from nexus.shared.types.events import ChunkGenerated, Event, RunnerStatusUpdated
+from nexus.shared.types.tasks import (
     ConnectToGroup,
     LoadModel,
     Shutdown,
@@ -23,24 +23,24 @@ from exo.shared.types.tasks import (
     Task,
     TextGeneration,
 )
-from exo.shared.types.text_generation import InputMessage, TextGenerationTaskParams
-from exo.shared.types.worker.instances import (
+from nexus.shared.types.text_generation import InputMessage, TextGenerationTaskParams
+from nexus.shared.types.worker.instances import (
     BoundInstance,
     Instance,
     InstanceId,
     MlxJacclInstance,
     MlxRingInstance,
 )
-from exo.shared.types.worker.runners import (
+from nexus.shared.types.worker.runners import (
     RunnerFailed,
     RunnerId,
     RunnerShutdown,
     ShardAssignments,
 )
-from exo.shared.types.worker.shards import PipelineShardMetadata, TensorShardMetadata
-from exo.utils.channels import channel, mp_channel
-from exo.utils.info_gatherer.info_gatherer import GatheredInfo, InfoGatherer
-from exo.worker.runner.bootstrap import entrypoint
+from nexus.shared.types.worker.shards import PipelineShardMetadata, TensorShardMetadata
+from nexus.utils.channels import channel, mp_channel
+from nexus.utils.info_gatherer.info_gatherer import GatheredInfo, InfoGatherer
+from nexus.worker.runner.bootstrap import entrypoint
 
 
 class Tests(BaseModel):
@@ -90,7 +90,7 @@ async def tb_detection():
 
 def list_models():
     sent = set[str]()
-    for path in EXO_DEFAULT_MODELS_DIR.rglob("model-*.safetensors"):
+    for path in NEXUS_DEFAULT_MODELS_DIR.rglob("model-*.safetensors"):
         if "--" not in path.parent.name:
             continue
         name = path.parent.name.replace("--", "/")

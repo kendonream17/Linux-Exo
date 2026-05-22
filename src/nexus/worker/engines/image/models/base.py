@@ -8,10 +8,10 @@ from mflux.models.common.latent_creator.latent_creator import Img2Img, LatentCre
 from mflux.utils.image_util import ImageUtil
 from PIL import Image
 
-from exo.worker.engines.image.config import ImageModelConfig
+from nexus.worker.engines.image.config import ImageModelConfig
 
 if TYPE_CHECKING:
-    from exo.worker.engines.image.pipeline.block_wrapper import (
+    from nexus.worker.engines.image.pipeline.block_wrapper import (
         JointBlockWrapper,
         SingleBlockWrapper,
     )

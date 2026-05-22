@@ -2,7 +2,7 @@ import io
 
 import pytest
 
-from exo.worker.disaggregated.protocol import (
+from nexus.worker.disaggregated.protocol import (
     ArraysState,
     Done,
     ErrorMessage,

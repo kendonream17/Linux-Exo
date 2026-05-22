@@ -24,7 +24,7 @@ Biggest distributed single-model blockers:
 - Failure recovery and prefill/cache behavior need Linux runtime tests.
 
 macOS systems to delete:
-`app/EXO`, `packaging/dmg`, `.github/workflows/build-app.yml`, Apple SDK/Metal Nix files, macmon integration, Thunderbolt/rdma_ctl gatherers, macOS dashboard warnings, Xcode/Homebrew docs and just targets.
+`app/Nexus`, `packaging/dmg`, `.github/workflows/build-app.yml`, Apple SDK/Metal Nix files, macmon integration, Thunderbolt/rdma_ctl gatherers, macOS dashboard warnings, Xcode/Homebrew docs and just targets.
 
 Recommended least-work backend path: keep existing MLX ring pipeline sharding for phase 1. It is the only implemented backend that preserves one model split across machines.
 
@@ -32,11 +32,11 @@ Ollama phase 1 suitability: not suitable as the core backend. The code implement
 
 Tinygrad: not present; do not choose first.
 
-llama.cpp: add later only if a shard-aware integration can map to Exo placement/runner semantics. Current GGUF references are not enough.
+llama.cpp: add later only if a shard-aware integration can map to Nexus placement/runner semantics. Current GGUF references are not enough.
 
 PyTorch: mature CUDA foundation but no current sharded runner; defer until MLX-CUDA is proven insufficient.
 
-Recommended package split: `exo-common` for shared/routing/types, `exo-main` for coordinator/API/dashboard/downloads, `exo-worker` for shard runners and CPU/CUDA telemetry.
+Recommended package split: `nexus-common` for shared/routing/types, `nexus-main` for coordinator/API/dashboard/downloads, `nexus-worker` for shard runners and CPU/CUDA telemetry.
 
 Estimated number of tasks: 50 generated now; expect 80-120 total after runtime failures are known.
 
@@ -91,11 +91,11 @@ Human review required:
 - TASK_0022: Audit MLX distributed hostfile generation for Linux sockets
 - TASK_0023: Add Ubuntu test for placement rejecting JACCL
 - TASK_0024: Add two-node MlxRing placement unit test
-- TASK_0029: Create Debian packaging skeleton for exo-common
-- TASK_0030: Create Debian packaging skeleton for exo-main
-- TASK_0031: Create Debian packaging skeleton for exo-worker
-- TASK_0032: Add exo-main systemd unit
-- TASK_0033: Add exo-worker systemd unit
+- TASK_0029: Create Debian packaging skeleton for nexus-common
+- TASK_0030: Create Debian packaging skeleton for nexus-main
+- TASK_0031: Create Debian packaging skeleton for nexus-worker
+- TASK_0032: Add nexus-main systemd unit
+- TASK_0033: Add nexus-worker systemd unit
 - TASK_0036: Add CUDA install doc section
 - TASK_0040: Remove Darwin lockfile by regenerating uv.lock Linux-only
 - TASK_0044: Validate MLX-CUDA import command in docs
@@ -103,7 +103,7 @@ Human review required:
 Definition of done for 100% Ubuntu 22.04+ compatible:
 - No source/docs/CI/package references to macOS/Darwin/Apple/Metal/MPS/CoreML/Xcode/Homebrew/launchd/DMG/app bundles except historical notes outside product docs.
 - Clean source install on Ubuntu 22.04 and 24.04.
-- `exo-main` and `exo-worker` packages install, start, stop, upgrade, and uninstall cleanly.
+- `nexus-main` and `nexus-worker` packages install, start, stop, upgrade, and uninstall cleanly.
 - CPU-only one-node and two-node MlxRing inference pass.
 - NVIDIA CUDA profile reports GPU/VRAM and either runs MLX-CUDA shards or explicitly falls back with documented behavior.
 - OpenAI API works; Ollama compatibility works as API compatibility only.

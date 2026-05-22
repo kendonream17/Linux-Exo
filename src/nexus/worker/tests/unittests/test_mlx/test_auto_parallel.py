@@ -8,13 +8,13 @@ import mlx.core as mx
 import mlx.nn as mlx_nn
 import pytest
 
-from exo.worker.engines.mlx.auto_parallel import (
+from nexus.worker.engines.mlx.auto_parallel import (
     CustomMlxLayer,
     PipelineFirstLayer,
     PipelineLastLayer,
     patch_pipeline_model,
 )
-from exo.worker.tests.unittests.test_mlx.conftest import MockLayer
+from nexus.worker.tests.unittests.test_mlx.conftest import MockLayer
 
 
 def run_pipeline_device(

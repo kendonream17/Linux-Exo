@@ -8,8 +8,8 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field, WrapValidator
 
-from exo.shared.logging import logger
-from exo.shared.types.common import ModelId, TruncatingString
+from nexus.shared.logging import logger
+from nexus.shared.types.common import ModelId, TruncatingString
 
 MessageRole = Literal["user", "assistant", "system", "developer", "tool"]
 ReasoningEffort = Literal["none", "minimal", "low", "medium", "high", "xhigh"]
@@ -135,7 +135,7 @@ class TextGenerationTaskParams(BaseModel, frozen=True):
     prefill_endpoint: str | None = None
 
     def with_card_sampling_defaults(self) -> "TextGenerationTaskParams":
-        from exo.shared.models import model_cards
+        from nexus.shared.models import model_cards
 
         card = model_cards.card_cache.get(self.model)
         if card is None:

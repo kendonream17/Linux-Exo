@@ -11,17 +11,17 @@ from mflux.models.flux.model.flux_transformer.transformer import Transformer
 from mflux.models.flux.variants.kontext.flux_kontext import Flux1Kontext
 from mflux.models.flux.variants.kontext.kontext_util import KontextUtil
 
-from exo.worker.engines.image.config import ImageModelConfig
-from exo.worker.engines.image.models.base import (
+from nexus.worker.engines.image.config import ImageModelConfig
+from nexus.worker.engines.image.models.base import (
     ModelAdapter,
     PromptData,
     RotaryEmbeddings,
 )
-from exo.worker.engines.image.models.flux.wrappers import (
+from nexus.worker.engines.image.models.flux.wrappers import (
     FluxJointBlockWrapper,
     FluxSingleBlockWrapper,
 )
-from exo.worker.engines.image.pipeline.block_wrapper import (
+from nexus.worker.engines.image.pipeline.block_wrapper import (
     JointBlockWrapper,
     SingleBlockWrapper,
 )

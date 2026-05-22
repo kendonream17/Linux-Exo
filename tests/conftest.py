@@ -1,5 +1,5 @@
 # type: ignore
-"""Pytest configuration for marker-driven exo integration tests.
+"""Pytest configuration for marker-driven nexus integration tests.
 
 Test authors declare requirements via markers:
 
@@ -25,8 +25,8 @@ import contextlib
 import json
 
 import pytest
-from exo_tools.cluster import ClusterInfo, EcoSession
-from exo_tools.harness import cleanup_all_instances, place_instance
+from nexus_tools.cluster import ClusterInfo, EcoSession
+from nexus_tools.harness import cleanup_all_instances, place_instance
 
 from .framework import (
     ClusterSpec,

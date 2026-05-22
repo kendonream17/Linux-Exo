@@ -10,18 +10,18 @@ from typing import Generator, Literal
 import mlx.core as mx
 from PIL import Image
 
-from exo.api.types import (
+from nexus.api.types import (
     AdvancedImageParams,
     ImageEditsTaskParams,
     ImageGenerationStats,
     ImageGenerationTaskParams,
     ImageSize,
 )
-from exo.shared.constants import EXO_MAX_CHUNK_SIZE
-from exo.shared.types.chunks import ImageChunk
-from exo.shared.types.common import ModelId
-from exo.shared.types.memory import Memory
-from exo.worker.engines.image.distributed_model import DistributedImageModel
+from nexus.shared.constants import NEXUS_MAX_CHUNK_SIZE
+from nexus.shared.types.chunks import ImageChunk
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.memory import Memory
+from nexus.worker.engines.image.distributed_model import DistributedImageModel
 
 
 def parse_size(size_str: ImageSize) -> tuple[int, int]:
@@ -207,8 +207,8 @@ def _process_image_response(
     encoded_data = base64.b64encode(image_data).decode("utf-8")
     # Extract stats from final ImageGenerationResponse if available
     data_chunks = [
-        encoded_data[i : i + EXO_MAX_CHUNK_SIZE]
-        for i in range(0, len(encoded_data), EXO_MAX_CHUNK_SIZE)
+        encoded_data[i : i + NEXUS_MAX_CHUNK_SIZE]
+        for i in range(0, len(encoded_data), NEXUS_MAX_CHUNK_SIZE)
     ]
     total_chunks = len(data_chunks)
 

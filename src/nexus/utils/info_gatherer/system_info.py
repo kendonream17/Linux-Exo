@@ -2,8 +2,8 @@ import socket
 
 import psutil
 
-from exo.shared.types.profiling import NetworkInterfaceInfo
-from exo.utils.platform.linux import (
+from nexus.shared.types.profiling import NetworkInterfaceInfo
+from nexus.utils.platform.linux import (
     linux_cpu_name,
     linux_distribution_name,
     linux_kernel_version,

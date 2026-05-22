@@ -8,12 +8,12 @@ from anyio import (
 )
 from loguru import logger
 
-from exo.routing.connection_message import ConnectionMessage
-from exo.shared.types.commands import ForwarderCommand
-from exo.shared.types.common import NodeId, SessionId
-from exo.utils.channels import Receiver, Sender
-from exo.utils.pydantic_ext import FrozenModel
-from exo.utils.task_group import TaskGroup
+from nexus.routing.connection_message import ConnectionMessage
+from nexus.shared.types.commands import ForwarderCommand
+from nexus.shared.types.common import NodeId, SessionId
+from nexus.utils.channels import Receiver, Sender
+from nexus.utils.pydantic_ext import FrozenModel
+from nexus.utils.task_group import TaskGroup
 
 DEFAULT_ELECTION_TIMEOUT = 3.0
 
@@ -130,7 +130,7 @@ class Election:
                 logger.debug(f"Election message received: {message}")
                 if message.proposed_session.master_node_id == self.node_id:
                     logger.debug("Dropping message from ourselves")
-                    # Drop messages from us (See exo.routing.router)
+                    # Drop messages from us (See nexus.routing.router)
                     continue
                 # If a new round is starting, we participate
                 if message.clock > self.clock:

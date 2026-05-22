@@ -11,8 +11,8 @@ let
       inherit (pkgs.config) cudaSupport;
       inherit (pkgs) cudaPackages;
       libmlx_source =
-        if (builtins.elem "mlx-cuda13" members.exo or [ ]) then "mlx-cuda-13"
-        else if (builtins.elem "mlx-cuda12" members.exo or [ ]) then "mlx-cuda-12"
+        if (builtins.elem "mlx-cuda13" members.nexus or [ ]) then "mlx-cuda-13"
+        else if (builtins.elem "mlx-cuda12" members.nexus or [ ]) then "mlx-cuda-12"
         else "mlx-cpu";
       python = pkgs.python313;
 
@@ -40,24 +40,24 @@ let
         nccl
       ];
       cudaRoot = pkgs.symlinkJoin {
-        name = "cuda-merged-exo";
+        name = "cuda-merged-nexus";
         paths = builtins.concatMap (p: [ (lib.getBin p) (lib.getLib p) (lib.getDev p) ]) (cudaLibs ++ [ cudaPackages.cuda_nvcc cuda_cccl_compat ]);
       };
-      exoOverlay = final: prev: {
-        # Replace workspace exo_pyo3_bindings with Nix-built wheel.
+      nexusOverlay = final: prev: {
+        # Replace workspace nexus_pyo3_bindings with Nix-built wheel.
         # Preserve passthru so mkVirtualEnv can resolve dependency groups.
         # Copy .pyi stub + py.typed marker so basedpyright can find the types.
-        exo-pyo3-bindings = pkgs.stdenv.mkDerivation {
-          pname = "exo-pyo3-bindings";
+        nexus-pyo3-bindings = pkgs.stdenv.mkDerivation {
+          pname = "nexus-pyo3-bindings";
           version = "0.1.0";
-          src = self'.packages.exo_pyo3_bindings;
+          src = self'.packages.nexus_pyo3_bindings;
           # Install from pre-built wheel
           nativeBuildInputs = [ final.pyprojectWheelHook ];
           dontStrip = true;
-          passthru = prev.exo-pyo3-bindings.passthru or { };
+          passthru = prev.nexus-pyo3-bindings.passthru or { };
           postInstall = ''
-            local siteDir=$out/${final.python.sitePackages}/exo_pyo3_bindings
-            cp ${inputs.self}/rust/exo_pyo3_bindings/exo_pyo3_bindings.pyi $siteDir/
+            local siteDir=$out/${final.python.sitePackages}/nexus_pyo3_bindings
+            cp ${inputs.self}/rust/nexus_pyo3_bindings/nexus_pyo3_bindings.pyi $siteDir/
             touch $siteDir/py.typed
           '';
         };
@@ -127,7 +127,7 @@ let
       editableOverlay = workspace.mkEditablePyprojectOverlay {
         # Use environment variable pointing to editable root directory
         root = "$REPO_ROOT";
-        members = [ "exo" "exo-bench" ];
+        members = [ "nexus" "nexus-bench" ];
       };
       pythonSet = (pkgs.callPackage inputs.pyproject-nix.build.packages {
         inherit python;
@@ -135,7 +135,7 @@ let
         lib.composeManyExtensions [
           inputs.pyproject-build-systems.overlays.default
           pyprojectOverlay
-          exoOverlay
+          nexusOverlay
           buildSystemsOverlay
         ]
       );
@@ -154,8 +154,8 @@ let
               ${lib.optionalString cudaSupport "nixglhost "} ${text}
           '';
           runtimeEnv = {
-            EXO_DASHBOARD_DIR = self'.packages.dashboard;
-            EXO_RESOURCES_DIR = inputs.self + /resources;
+            NEXUS_DASHBOARD_DIR = self'.packages.dashboard;
+            NEXUS_RESOURCES_DIR = inputs.self + /resources;
           };
           runtimeInputs = [
             (venv name)
@@ -163,7 +163,7 @@ let
           ;
           passthru = {
             venv = venv name;
-            evenv = ((pythonSet.overrideScope editableOverlay).mkVirtualEnv "${name}-evenv" (members // { exo = (members.exo or [ ]) ++ [ "dev" ]; })).overrideAttrs (_: {
+            evenv = ((pythonSet.overrideScope editableOverlay).mkVirtualEnv "${name}-evenv" (members // { nexus = (members.nexus or [ ]) ++ [ "dev" ]; })).overrideAttrs (_: {
               venvSkip = [ "lib/python${python.pythonVersion}/site-packages/mlx/share/cmake/*" "lib/python${python.pythonVersion}/site-packages/build_backend.py" ];
             });
           } // lib.optionalAttrs cudaSupport {
@@ -175,7 +175,7 @@ let
     {
       inherit venv;
       mkPythonScript = path: mkApp ''python ${path} "$@"'';
-      exo = mkApp ''exo "$@"'' "exo";
+      nexus = mkApp ''nexus "$@"'' "nexus";
     };
 in
 {
@@ -183,19 +183,19 @@ in
     { self', pkgs, unfreePkgs, lib, ... }:
     let
       inherit (pkgs.stdenv.hostPlatform) isLinux;
-      inherit (mkPythonSet { inherit self' pkgs lib; members = { exo = [ "mlx-cpu" ]; }; }) exo;
+      inherit (mkPythonSet { inherit self' pkgs lib; members = { nexus = [ "mlx-cpu" ]; }; }) nexus;
 
       # Virtual environment with dev dependencies for testing
       testVenv = (mkPythonSet {
         inherit self' pkgs lib; members = {
-        exo = [ "dev" "mlx-cpu" ]; # Include pytest, pytest-asyncio, pytest-env
+        nexus = [ "dev" "mlx-cpu" ]; # Include pytest, pytest-asyncio, pytest-env
       };
-      }).venv "exo-test";
+      }).venv "nexus-test";
 
       mkBenchScript = (mkPythonSet {
         inherit self' pkgs lib; members = {
-        exo = [ "mlx-cpu" ];
-        exo-bench = [ ]; # Include pytest, pytest-asyncio, pytest-env
+        nexus = [ "mlx-cpu" ];
+        nexus-bench = [ ]; # Include pytest, pytest-asyncio, pytest-env
       };
       }).mkPythonScript;
 
@@ -206,22 +206,22 @@ in
       };
       # if someone is particularly interested in cuda12 support in nix, please open an issue.
       # until then, it's more hassle than its worth
-      #cuda12Set = mkPythonSet { inherit self' lib; inherit (unfreePkgs.pkgsCuda.cudaPackages_12) pkgs; members = { exo = [ "mlx-cuda12" ]; }; };
-      cuda13Set = mkPythonSet { inherit self' lib; inherit (unfreePkgs.pkgsCuda.cudaPackages_13) pkgs; members = { exo = [ "mlx-cuda13" ]; }; };
+      #cuda12Set = mkPythonSet { inherit self' lib; inherit (unfreePkgs.pkgsCuda.cudaPackages_12) pkgs; members = { nexus = [ "mlx-cuda12" ]; }; };
+      cuda13Set = mkPythonSet { inherit self' lib; inherit (unfreePkgs.pkgsCuda.cudaPackages_13) pkgs; members = { nexus = [ "mlx-cuda13" ]; }; };
     in
     {
       packages = {
-        inherit exo;
+        inherit nexus;
         # for running tests in ci
-        exo-test-env = testVenv;
-        exo-bench = mkBenchScript "exo-bench" (inputs.self + /bench/exo_bench.py);
-        exo-eval = mkBenchScript "exo-eval" (inputs.self + /bench/exo_eval.py);
-        exo-eval-tool-calls = mkBenchScript "exo-eval-tool-calls" (inputs.self + /bench/eval_tool_calls.py);
-        # used by ./tests/run_exo_on.sh
-        exo-get-all-models-on-cluster = mkSimplePythonScript "exo-get-all-models-on-cluster" (inputs.self + /tests/get_all_models_on_cluster.py);
+        nexus-test-env = testVenv;
+        nexus-bench = mkBenchScript "nexus-bench" (inputs.self + /bench/nexus_bench.py);
+        nexus-eval = mkBenchScript "nexus-eval" (inputs.self + /bench/nexus_eval.py);
+        nexus-eval-tool-calls = mkBenchScript "nexus-eval-tool-calls" (inputs.self + /bench/eval_tool_calls.py);
+        # used by ./tests/run_nexus_on.sh
+        nexus-get-all-models-on-cluster = mkSimplePythonScript "nexus-get-all-models-on-cluster" (inputs.self + /tests/get_all_models_on_cluster.py);
       } // lib.optionalAttrs isLinux {
-        #exo-cuda-12 = cuda12Set.exo;
-        exo-cuda-13 = cuda13Set.exo;
+        #nexus-cuda-12 = cuda12Set.nexus;
+        nexus-cuda-13 = cuda13Set.nexus;
       };
 
       checks = {

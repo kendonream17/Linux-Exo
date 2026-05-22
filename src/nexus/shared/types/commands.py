@@ -1,17 +1,23 @@
 from pydantic import Field
 
-from exo.api.types import (
+from nexus.api.types import (
     ImageEditsTaskParams,
     ImageGenerationTaskParams,
 )
-from exo.shared.models.model_cards import ModelCard, ModelId
-from exo.shared.types.chunks import InputImageChunk
-from exo.shared.types.common import BackendName, CommandId, NodeId, PlacementPolicy, SystemId
-from exo.shared.types.instance_link import InstanceLinkId
-from exo.shared.types.text_generation import TextGenerationTaskParams
-from exo.shared.types.worker.instances import Instance, InstanceId, InstanceMeta
-from exo.shared.types.worker.shards import Sharding, ShardMetadata
-from exo.utils.pydantic_ext import FrozenModel, TaggedModel
+from nexus.shared.models.model_cards import ModelCard, ModelId
+from nexus.shared.types.chunks import InputImageChunk
+from nexus.shared.types.common import (
+    BackendName,
+    CommandId,
+    NodeId,
+    PlacementPolicy,
+    SystemId,
+)
+from nexus.shared.types.instance_link import InstanceLinkId
+from nexus.shared.types.text_generation import TextGenerationTaskParams
+from nexus.shared.types.worker.instances import Instance, InstanceId, InstanceMeta
+from nexus.shared.types.worker.shards import Sharding, ShardMetadata
+from nexus.utils.pydantic_ext import FrozenModel, TaggedModel
 
 
 class BaseCommand(TaggedModel):

@@ -11,7 +11,7 @@ import zstandard
 from loguru import logger
 from pydantic import TypeAdapter
 
-from exo.shared.types.events import Event
+from nexus.shared.types.events import Event
 
 _EVENT_ADAPTER: TypeAdapter[Event] = TypeAdapter(Event)
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "exo/mlx-community/gpt-oss-120b-MXFP4-Q8",
+  "model": "nexus/mlx-community/gpt-oss-120b-MXFP4-Q8",
   "provider": {
-    "exo": {
+    "nexus": {
       "api": "http://localhost:52415/v1",
       "models": {
         "mlx-community/gpt-oss-120b-MXFP4-Q8": {

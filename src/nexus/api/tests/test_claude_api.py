@@ -3,16 +3,16 @@
 import pydantic
 import pytest
 
-from exo.api.adapters.claude import (
+from nexus.api.adapters.claude import (
     claude_request_to_text_generation,
     finish_reason_to_claude_stop_reason,
 )
-from exo.api.types.claude_api import (
+from nexus.api.types.claude_api import (
     ClaudeMessage,
     ClaudeMessagesRequest,
     ClaudeTextBlock,
 )
-from exo.shared.types.common import ModelId
+from nexus.shared.types.common import ModelId
 
 
 class TestFinishReasonToClaudeStopReason:

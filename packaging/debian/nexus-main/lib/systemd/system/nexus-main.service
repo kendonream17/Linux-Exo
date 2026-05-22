@@ -1,16 +1,16 @@
 [Unit]
-Description=Exo coordinator and API service
+Description=Nexus coordinator and API service
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-EnvironmentFile=-/etc/default/exo-main
-WorkingDirectory=/var/lib/exo
-StateDirectory=exo
-CacheDirectory=exo
-LogsDirectory=exo
-ExecStart=/usr/bin/exo --api-port ${EXO_PORT} --libp2p-port ${EXO_LIBP2P_PORT} --bootstrap-peers ${EXO_BOOTSTRAP_PEERS} ${EXO_EXTRA_ARGS}
+EnvironmentFile=-/etc/default/nexus-main
+WorkingDirectory=/var/lib/nexus
+StateDirectory=nexus
+CacheDirectory=nexus
+LogsDirectory=nexus
+ExecStart=/usr/bin/nexus --api-port ${NEXUS_PORT} --libp2p-port ${NEXUS_LIBP2P_PORT} --bootstrap-peers ${NEXUS_BOOTSTRAP_PEERS} ${NEXUS_EXTRA_ARGS}
 Restart=on-failure
 RestartSec=5
 

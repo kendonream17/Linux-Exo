@@ -2,12 +2,12 @@ from datetime import datetime, timezone
 
 import pytest
 
-from exo.shared.apply import apply
-from exo.shared.types.common import BackendName, Host, NodeId
-from exo.shared.types.events import IndexedEvent, NodeGatheredInfo
-from exo.shared.types.profiling import NodeCapabilities
-from exo.shared.types.state import State
-from exo.utils.info_gatherer.info_gatherer import PlatformCapabilities
+from nexus.shared.apply import apply
+from nexus.shared.types.common import BackendName, Host, NodeId
+from nexus.shared.types.events import IndexedEvent, NodeGatheredInfo
+from nexus.shared.types.profiling import NodeCapabilities
+from nexus.shared.types.state import State
+from nexus.utils.info_gatherer.info_gatherer import PlatformCapabilities
 
 
 def test_platform_capabilities_update_node_state():
@@ -40,19 +40,19 @@ def test_platform_capabilities_update_node_state():
 @pytest.mark.asyncio
 async def test_platform_capabilities_include_llama_cpp_runtime(monkeypatch):
     monkeypatch.setattr(
-        "exo.utils.info_gatherer.info_gatherer.llama_server_binary",
+        "nexus.utils.info_gatherer.info_gatherer.llama_server_binary",
         lambda: "/usr/bin/llama-server",
     )
     monkeypatch.setattr(
-        "exo.utils.info_gatherer.info_gatherer.llama_rpc_server_binary",
+        "nexus.utils.info_gatherer.info_gatherer.llama_rpc_server_binary",
         lambda: "/usr/bin/rpc-server",
     )
     monkeypatch.setattr(
-        "exo.utils.info_gatherer.info_gatherer.llama_cpp_available",
+        "nexus.utils.info_gatherer.info_gatherer.llama_cpp_available",
         lambda: True,
     )
     monkeypatch.setattr(
-        "exo.utils.info_gatherer.info_gatherer.linux_nvidia_gpu_available",
+        "nexus.utils.info_gatherer.info_gatherer.linux_nvidia_gpu_available",
         lambda: False,
     )
 

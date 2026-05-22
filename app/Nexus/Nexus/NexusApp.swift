@@ -1,6 +1,6 @@
 //
-//  EXOApp.swift
-//  EXO
+//  NexusApp.swift
+//  Nexus
 //
 //  Created by Sami Khan on 2025-11-22.
 //
@@ -14,8 +14,8 @@ import SwiftUI
 import UserNotifications
 import os.log
 
-struct EXOApp: App {
-    @StateObject private var controller: ExoProcessController
+struct NexusApp: App {
+    @StateObject private var controller: NexusProcessController
     @StateObject private var stateService: ClusterStateService
     @StateObject private var networkStatusService: NetworkStatusService
     @StateObject private var localNetworkChecker: LocalNetworkChecker
@@ -28,7 +28,7 @@ struct EXOApp: App {
     private let ciContext = CIContext(options: nil)
 
     init() {
-        let controller = ExoProcessController()
+        let controller = NexusProcessController()
         let updater = SparkleUpdater(processController: controller)
         terminationObserver = TerminationObserver {
             Task { @MainActor in
@@ -94,7 +94,7 @@ struct EXOApp: App {
             iconImage = baseImage ?? NSImage(named: "menubar-icon") ?? NSImage()
         }
         return Image(nsImage: iconImage)
-            .accessibilityLabel("EXO")
+            .accessibilityLabel("Nexus")
     }
 
     private func resizedMenuBarIcon(named: String, size: CGFloat) -> NSImage? {
@@ -148,25 +148,25 @@ struct EXOApp: App {
             try SMAppService.mainApp.register()
         } catch {
             Logger().error(
-                "Failed to register EXO for launch at login: \(error.localizedDescription)")
+                "Failed to register Nexus for launch at login: \(error.localizedDescription)")
         }
     }
 
 }
 
-/// Helper for managing EXO's launch-at-login registration
+/// Helper for managing Nexus's launch-at-login registration
 enum LaunchAtLoginHelper {
-    private static let logger = Logger(subsystem: "io.exo.EXO", category: "LaunchAtLogin")
+    private static let logger = Logger(subsystem: "com.zaydeindustries.nexus.Nexus", category: "LaunchAtLogin")
 
-    /// Unregisters EXO from launching at login
+    /// Unregisters Nexus from launching at login
     static func disable() {
         guard SMAppService.mainApp.status == .enabled else { return }
         do {
             try SMAppService.mainApp.unregister()
-            logger.info("Unregistered EXO from launch at login")
+            logger.info("Unregistered Nexus from launch at login")
         } catch {
             logger.error(
-                "Failed to unregister EXO from launch at login: \(error.localizedDescription, privacy: .public)"
+                "Failed to unregister Nexus from launch at login: \(error.localizedDescription, privacy: .public)"
             )
         }
     }
@@ -174,12 +174,12 @@ enum LaunchAtLoginHelper {
 
 final class SparkleUpdater: NSObject, ObservableObject {
     private let controller: SPUStandardUpdaterController
-    private let delegateProxy: ExoUpdaterDelegate
-    private let notificationDelegate = ExoNotificationDelegate()
+    private let delegateProxy: NexusUpdaterDelegate
+    private let notificationDelegate = NexusNotificationDelegate()
     private var periodicCheckTask: Task<Void, Never>?
 
-    init(processController: ExoProcessController) {
-        let proxy = ExoUpdaterDelegate(processController: processController)
+    init(processController: NexusProcessController) {
+        let proxy = NexusUpdaterDelegate(processController: processController)
         delegateProxy = proxy
         controller = SPUStandardUpdaterController(
             startingUpdater: true,
@@ -219,17 +219,17 @@ final class SparkleUpdater: NSObject, ObservableObject {
     }
 }
 
-private final class ExoUpdaterDelegate: NSObject, SPUUpdaterDelegate {
-    private weak var processController: ExoProcessController?
+private final class NexusUpdaterDelegate: NSObject, SPUUpdaterDelegate {
+    private weak var processController: NexusProcessController?
 
-    init(processController: ExoProcessController) {
+    init(processController: NexusProcessController) {
         self.processController = processController
     }
 
     nonisolated func updater(_ updater: SPUUpdater, didFindValidUpdate item: SUAppcastItem) {
         showNotification(
             title: "Update available",
-            body: "EXO \(item.displayVersionString) is ready to install."
+            body: "Nexus \(item.displayVersionString) is ready to install."
         )
     }
 
@@ -247,7 +247,7 @@ private final class ExoUpdaterDelegate: NSObject, SPUUpdaterDelegate {
         content.title = title
         content.body = body
         let request = UNNotificationRequest(
-            identifier: "exo-update-\(UUID().uuidString)",
+            identifier: "nexus-update-\(UUID().uuidString)",
             content: content,
             trigger: nil
         )
@@ -255,7 +255,7 @@ private final class ExoUpdaterDelegate: NSObject, SPUUpdaterDelegate {
     }
 }
 
-private final class ExoNotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
+private final class NexusNotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification,

@@ -6,18 +6,18 @@ from anyio import BrokenResourceError, ClosedResourceError
 from anyio.abc import CancelScope
 from loguru import logger
 
-from exo.shared.types.commands import ForwarderCommand, RequestEventLog
-from exo.shared.types.common import SessionId, SystemId
-from exo.shared.types.events import (
+from nexus.shared.types.commands import ForwarderCommand, RequestEventLog
+from nexus.shared.types.common import SessionId, SystemId
+from nexus.shared.types.events import (
     Event,
     EventId,
     GlobalForwarderEvent,
     IndexedEvent,
     LocalForwarderEvent,
 )
-from exo.utils.channels import Receiver, Sender, channel
-from exo.utils.event_buffer import OrderedBuffer
-from exo.utils.task_group import TaskGroup
+from nexus.utils.channels import Receiver, Sender, channel
+from nexus.utils.event_buffer import OrderedBuffer
+from nexus.utils.task_group import TaskGroup
 
 
 @dataclass

@@ -11,7 +11,7 @@ from mlx_lm.models.cache import (
 )
 from mlx_lm.models.deepseek_v4 import DeepseekV4Cache
 
-from exo.worker.disaggregated.protocol import (
+from nexus.worker.disaggregated.protocol import (
     DType,
     Header,
     KVChunk,
@@ -21,8 +21,8 @@ from exo.worker.disaggregated.protocol import (
     write_header,
     write_kv_chunk,
 )
-from exo.worker.engines.mlx.types import KVCacheType
-from exo.worker.runner.bootstrap import logger
+from nexus.worker.engines.mlx.types import KVCacheType
+from nexus.worker.runner.bootstrap import logger
 
 _STR_TO_MX: dict[DType, mx.Dtype] = {
     "bfloat16": mx.bfloat16,

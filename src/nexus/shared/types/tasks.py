@@ -2,16 +2,16 @@ from enum import Enum
 
 from pydantic import Field
 
-from exo.api.types import (
+from nexus.api.types import (
     ImageEditsTaskParams,
     ImageGenerationTaskParams,
 )
-from exo.shared.types.common import CommandId, Id
-from exo.shared.types.text_generation import TextGenerationTaskParams
-from exo.shared.types.worker.instances import BoundInstance, InstanceId
-from exo.shared.types.worker.runners import RunnerId
-from exo.shared.types.worker.shards import ShardMetadata
-from exo.utils.pydantic_ext import TaggedModel
+from nexus.shared.types.common import CommandId, Id
+from nexus.shared.types.text_generation import TextGenerationTaskParams
+from nexus.shared.types.worker.instances import BoundInstance, InstanceId
+from nexus.shared.types.worker.runners import RunnerId
+from nexus.shared.types.worker.shards import ShardMetadata
+from nexus.utils.pydantic_ext import TaggedModel
 
 
 class TaskId(Id):

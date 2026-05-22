@@ -2,15 +2,15 @@ from abc import ABC, abstractmethod
 from collections.abc import Generator, Iterable
 from typing import BinaryIO
 
-from exo.shared.types.chunks import Chunk
-from exo.shared.types.tasks import CANCEL_ALL_TASKS, GenerationTask, TaskId
-from exo.shared.types.worker.instances import BoundInstance
-from exo.shared.types.worker.runner_response import (
+from nexus.shared.types.chunks import Chunk
+from nexus.shared.types.tasks import CANCEL_ALL_TASKS, GenerationTask, TaskId
+from nexus.shared.types.worker.instances import BoundInstance
+from nexus.shared.types.worker.runner_response import (
     CancelledResponse,
     FinishedResponse,
     ModelLoadingResponse,
 )
-from exo.worker.disaggregated.server import PrefillRequest
+from nexus.worker.disaggregated.server import PrefillRequest
 
 
 class Engine(ABC):

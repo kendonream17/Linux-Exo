@@ -15,14 +15,14 @@ from typing import Any, cast
 
 import pytest
 
-from exo.shared.constants import EXO_DEFAULT_MODELS_DIR
-from exo.shared.models.model_cards import ModelCard, ModelTask
-from exo.shared.types.common import ModelId
-from exo.shared.types.memory import Memory
-from exo.shared.types.text_generation import InputMessage, TextGenerationTaskParams
+from nexus.shared.constants import NEXUS_DEFAULT_MODELS_DIR
+from nexus.shared.models.model_cards import ModelCard, ModelTask
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.text_generation import InputMessage, TextGenerationTaskParams
 
 MODEL_ID = "mlx-community/gpt-oss-20b-MXFP4-Q8"
-MODEL_PATH = EXO_DEFAULT_MODELS_DIR / "mlx-community--gpt-oss-20b-MXFP4-Q8"
+MODEL_PATH = NEXUS_DEFAULT_MODELS_DIR / "mlx-community--gpt-oss-20b-MXFP4-Q8"
 TOTAL_LAYERS = 24
 MAX_TOKENS = 10
 SEED = 42
@@ -42,7 +42,7 @@ def _model_card() -> ModelCard:
 
 def _build_prompt(tokenizer: Any, prompt_tokens: int) -> tuple[str, Any]:
     """Build a prompt with the given number of user-content tokens, return (chat_prompt, task)."""
-    from exo.worker.engines.mlx.utils_mlx import apply_chat_template
+    from nexus.worker.engines.mlx.utils_mlx import apply_chat_template
 
     base_text = "The quick brown fox jumps over the lazy dog. "
     base_toks = tokenizer.encode(base_text)
@@ -75,10 +75,10 @@ def _run_single_device(
         import mlx.core as mx
         from mlx_lm.utils import load_model
 
-        from exo.shared.types.worker.shards import PipelineShardMetadata
-        from exo.worker.engines.mlx.cache import encode_prompt
-        from exo.worker.engines.mlx.generator.generate import mlx_generate
-        from exo.worker.engines.mlx.utils_mlx import (
+        from nexus.shared.types.worker.shards import PipelineShardMetadata
+        from nexus.worker.engines.mlx.cache import encode_prompt
+        from nexus.worker.engines.mlx.generator.generate import mlx_generate
+        from nexus.worker.engines.mlx.utils_mlx import (
             build_model_path,
             get_tokenizer,
         )
@@ -157,10 +157,10 @@ def _run_pipeline_device(
     try:
         import mlx.core as mx
 
-        from exo.shared.types.worker.shards import PipelineShardMetadata
-        from exo.worker.engines.mlx.cache import encode_prompt
-        from exo.worker.engines.mlx.generator.generate import mlx_generate
-        from exo.worker.engines.mlx.utils_mlx import shard_and_load
+        from nexus.shared.types.worker.shards import PipelineShardMetadata
+        from nexus.worker.engines.mlx.cache import encode_prompt
+        from nexus.worker.engines.mlx.generator.generate import mlx_generate
+        from nexus.worker.engines.mlx.utils_mlx import shard_and_load
 
         group = mx.distributed.init(backend="ring", strict=True)
 
@@ -190,7 +190,7 @@ def _run_pipeline_device(
             callbacks.append((processed, total))
 
         def distributed_prompt_progress_callback(_group: Any = group) -> None:
-            from exo.worker.engines.mlx.utils_mlx import mx_any
+            from nexus.worker.engines.mlx.utils_mlx import mx_any
 
             mx_any(False, _group)
 

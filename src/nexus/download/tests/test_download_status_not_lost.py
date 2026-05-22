@@ -14,21 +14,21 @@ from pathlib import Path
 from typing import Callable, Literal
 from unittest.mock import patch
 
-from exo.download.coordinator import DownloadCoordinator
-from exo.download.download_utils import RepoDownloadProgress
-from exo.download.impl_shard_downloader import SingletonShardDownloader
-from exo.download.shard_downloader import ShardDownloader
-from exo.shared.models.model_cards import ModelCard, ModelId, ModelTask
-from exo.shared.types.commands import ForwarderDownloadCommand
-from exo.shared.types.common import NodeId
-from exo.shared.types.events import Event, NodeDownloadProgress
-from exo.shared.types.memory import Memory
-from exo.shared.types.worker.downloads import (
+from nexus.download.coordinator import DownloadCoordinator
+from nexus.download.download_utils import RepoDownloadProgress
+from nexus.download.impl_shard_downloader import SingletonShardDownloader
+from nexus.download.shard_downloader import ShardDownloader
+from nexus.shared.models.model_cards import ModelCard, ModelId, ModelTask
+from nexus.shared.types.commands import ForwarderDownloadCommand
+from nexus.shared.types.common import NodeId
+from nexus.shared.types.events import Event, NodeDownloadProgress
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.worker.downloads import (
     DownloadCompleted,
     DownloadPending,
 )
-from exo.shared.types.worker.shards import PipelineShardMetadata, ShardMetadata
-from exo.utils.channels import Receiver, Sender, channel
+from nexus.shared.types.worker.shards import PipelineShardMetadata, ShardMetadata
+from nexus.utils.channels import Receiver, Sender, channel
 
 NODE_ID = NodeId("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa")
 MODEL_ID = ModelId("test-org/test-model")
@@ -206,7 +206,7 @@ async def test_incomplete_model_with_files_present_detected_as_complete() -> Non
 
     # Mock resolve_existing_model to return a valid path (model is on disk)
     with patch(
-        "exo.download.coordinator.resolve_existing_model",
+        "nexus.download.coordinator.resolve_existing_model",
         return_value=MODEL_DIR,
     ):
         coordinator_task = asyncio.create_task(coordinator.run())
@@ -248,7 +248,7 @@ async def test_genuinely_incomplete_model_stays_pending() -> None:
 
     # Mock resolve_existing_model to return None (model not on disk)
     with patch(
-        "exo.download.coordinator.resolve_existing_model",
+        "nexus.download.coordinator.resolve_existing_model",
         return_value=None,
     ):
         coordinator_task = asyncio.create_task(coordinator.run())

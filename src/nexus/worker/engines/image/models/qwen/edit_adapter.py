@@ -10,14 +10,14 @@ from mflux.models.qwen.model.qwen_transformer.qwen_transformer import QwenTransf
 from mflux.models.qwen.variants.edit.qwen_edit_util import QwenEditUtil
 from mflux.models.qwen.variants.edit.qwen_image_edit import QwenImageEdit
 
-from exo.worker.engines.image.config import ImageModelConfig
-from exo.worker.engines.image.models.base import (
+from nexus.worker.engines.image.config import ImageModelConfig
+from nexus.worker.engines.image.models.base import (
     ModelAdapter,
     PromptData,
     RotaryEmbeddings,
 )
-from exo.worker.engines.image.models.qwen.wrappers import QwenJointBlockWrapper
-from exo.worker.engines.image.pipeline.block_wrapper import (
+from nexus.worker.engines.image.models.qwen.wrappers import QwenJointBlockWrapper
+from nexus.worker.engines.image.pipeline.block_wrapper import (
     JointBlockWrapper,
     SingleBlockWrapper,
 )

@@ -15,11 +15,11 @@ ifconfig bridge0 &>/dev/null && {
 # Remove Thunderbolt Bridge from VirtualNetworkInterfaces in preferences.plist
 /usr/libexec/PlistBuddy -c "Delete :VirtualNetworkInterfaces:Bridge:bridge0" "$PREFS" 2>/dev/null || true
 
-networksetup -listlocations | grep -q exo || {
-  networksetup -createlocation exo
+networksetup -listlocations | grep -q nexus || {
+  networksetup -createlocation nexus
 }
 
-networksetup -switchtolocation exo
+networksetup -switchtolocation nexus
 networksetup -listallhardwareports |
   awk -F': ' '/Hardware Port: / {print $2}' |
   while IFS=":" read -r name; do
@@ -28,10 +28,10 @@ networksetup -listallhardwareports |
     "Thunderbolt Bridge") ;;
     "Thunderbolt "*)
       networksetup -listallnetworkservices |
-        grep -q "EXO $name" ||
-        networksetup -createnetworkservice "EXO $name" "$name" 2>/dev/null ||
+        grep -q "Nexus $name" ||
+        networksetup -createnetworkservice "Nexus $name" "$name" 2>/dev/null ||
         continue
-      networksetup -setdhcp "EXO $name"
+      networksetup -setdhcp "Nexus $name"
       ;;
     *)
       networksetup -listallnetworkservices |

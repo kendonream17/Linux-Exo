@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 #
-# EXO Uninstaller Script
+# Nexus Uninstaller Script
 #
-# This script removes all EXO system components that persist after deleting the app.
-# Run with: sudo ./uninstall-exo.sh [--keep-models]
+# This script removes all Nexus system components that persist after deleting the app.
+# Run with: sudo ./uninstall-nexus.sh [--keep-models]
 #
 # Options:
-#   --keep-models   Preserve ~/.exo/models when removing the EXO data directory.
+#   --keep-models   Preserve ~/.nexus/models when removing the Nexus data directory.
 #
 # Components removed:
-# - LaunchDaemon: /Library/LaunchDaemons/io.exo.networksetup.plist
-# - Network script: /Library/Application Support/EXO/
-# - Log files: /var/log/io.exo.networksetup.*
-# - Network location: "exo"
-# - EXO data directory: ~/.exo (or all of ~/.exo except models/ when --keep-models is set)
+# - LaunchDaemon: /Library/LaunchDaemons/com.zaydeindustries.nexus.networksetup.plist
+# - Network script: /Library/Application Support/Nexus/
+# - Log files: /var/log/com.zaydeindustries.nexus.networksetup.*
+# - Network location: "nexus"
+# - Nexus data directory: ~/.nexus (or all of ~/.nexus except models/ when --keep-models is set)
 # - Launch at login registration
 #
 
@@ -26,31 +26,31 @@ for arg in "$@"; do
     KEEP_MODELS=1
     ;;
   -h | --help)
-    echo "Usage: sudo ./uninstall-exo.sh [--keep-models]"
-    echo "  --keep-models   Preserve ~/.exo/models when removing the EXO data directory."
+    echo "Usage: sudo ./uninstall-nexus.sh [--keep-models]"
+    echo "  --keep-models   Preserve ~/.nexus/models when removing the Nexus data directory."
     exit 0
     ;;
   *)
     echo "Unknown argument: $arg" >&2
-    echo "Usage: sudo ./uninstall-exo.sh [--keep-models]" >&2
+    echo "Usage: sudo ./uninstall-nexus.sh [--keep-models]" >&2
     exit 2
     ;;
   esac
 done
 
-LABEL="io.exo.networksetup"
+LABEL="com.zaydeindustries.nexus.networksetup"
 # Current script path. Older installs used a different filename; keep the
 # legacy path here so a fresh uninstall still cleans up upgraded machines.
-CURRENT_SCRIPT_DEST="/Library/Application Support/EXO/disable_bridge.sh"
-LEGACY_SCRIPT_DEST="/Library/Application Support/EXO/disable_bridge_enable_dhcp.sh"
-PLIST_DEST="/Library/LaunchDaemons/io.exo.networksetup.plist"
+CURRENT_SCRIPT_DEST="/Library/Application Support/Nexus/disable_bridge.sh"
+LEGACY_SCRIPT_DEST="/Library/Application Support/Nexus/disable_bridge_enable_dhcp.sh"
+PLIST_DEST="/Library/LaunchDaemons/com.zaydeindustries.nexus.networksetup.plist"
 LOG_OUT="/var/log/${LABEL}.log"
 LOG_ERR="/var/log/${LABEL}.err.log"
-APP_BUNDLE_ID="io.exo.EXO"
+APP_BUNDLE_ID="com.zaydeindustries.nexus.Nexus"
 
 # Resolve the invoking user's home, even when run via sudo.
 USER_HOME="$(eval echo "~${SUDO_USER:-$USER}")"
-EXO_DIR="$USER_HOME/.exo"
+NEXUS_DIR="$USER_HOME/.nexus"
 
 # Colors for output
 RED='\033[0;31m'
@@ -78,7 +78,7 @@ fi
 
 echo ""
 echo "========================================"
-echo "        EXO Uninstaller"
+echo "        Nexus Uninstaller"
 echo "========================================"
 echo ""
 
@@ -113,11 +113,11 @@ if [[ $removed_any_script -eq 0 ]]; then
   echo_warn "Network setup script not found (already removed?)"
 fi
 
-# Remove EXO directory if empty
-if [[ -d "/Library/Application Support/EXO" ]]; then
-  rmdir "/Library/Application Support/EXO" 2>/dev/null &&
-    echo_info "Removed EXO support directory" ||
-    echo_warn "EXO support directory not empty, leaving in place"
+# Remove Nexus directory if empty
+if [[ -d "/Library/Application Support/Nexus" ]]; then
+  rmdir "/Library/Application Support/Nexus" 2>/dev/null &&
+    echo_info "Removed Nexus support directory" ||
+    echo_warn "Nexus support directory not empty, leaving in place"
 fi
 
 # Remove log files
@@ -137,12 +137,12 @@ else
   echo_warn "Automatic network location not found"
 fi
 
-# Delete the exo network location if it exists
-if networksetup -listlocations | grep -q "^exo$"; then
-  networksetup -deletelocation exo 2>/dev/null || true
-  echo_info "Deleted 'exo' network location"
+# Delete the nexus network location if it exists
+if networksetup -listlocations | grep -q "^nexus$"; then
+  networksetup -deletelocation nexus 2>/dev/null || true
+  echo_info "Deleted 'nexus' network location"
 else
-  echo_warn "'exo' network location not found (already removed?)"
+  echo_warn "'nexus' network location not found (already removed?)"
 fi
 
 # Re-enable Thunderbolt Bridge if it exists
@@ -151,59 +151,59 @@ if networksetup -listnetworkservices 2>/dev/null | grep -q "Thunderbolt Bridge";
   echo_info "Re-enabled Thunderbolt Bridge"
 fi
 
-# Remove EXO data directory (~/.exo)
-EXO_DIR_REMOVED=""
-if [[ -d $EXO_DIR ]]; then
-  if [[ $KEEP_MODELS == "1" && -d "$EXO_DIR/models" ]]; then
-    find "$EXO_DIR" -mindepth 1 -maxdepth 1 ! -name models -exec rm -rf {} +
-    EXO_DIR_REMOVED="kept_models"
-    echo_info "Removed ~/.exo (preserved models/)"
+# Remove Nexus data directory (~/.nexus)
+NEXUS_DIR_REMOVED=""
+if [[ -d $NEXUS_DIR ]]; then
+  if [[ $KEEP_MODELS == "1" && -d "$NEXUS_DIR/models" ]]; then
+    find "$NEXUS_DIR" -mindepth 1 -maxdepth 1 ! -name models -exec rm -rf {} +
+    NEXUS_DIR_REMOVED="kept_models"
+    echo_info "Removed ~/.nexus (preserved models/)"
   else
-    rm -rf "$EXO_DIR"
-    EXO_DIR_REMOVED="full"
-    echo_info "Removed ~/.exo"
+    rm -rf "$NEXUS_DIR"
+    NEXUS_DIR_REMOVED="full"
+    echo_info "Removed ~/.nexus"
   fi
 else
-  echo_warn "~/.exo not found (already removed?)"
+  echo_warn "~/.nexus not found (already removed?)"
 fi
 
 # Note about launch at login registration
 # SMAppService-based login items cannot be removed from a shell script.
 # They can only be unregistered from within the app itself or manually via System Settings.
 echo_warn "Launch at login must be removed manually:"
-echo_warn "  System Settings → General → Login Items → Remove EXO"
+echo_warn "  System Settings → General → Login Items → Remove Nexus"
 
-# Check if EXO.app exists in common locations
+# Check if Nexus.app exists in common locations
 APP_FOUND=false
-for app_path in "/Applications/EXO.app" "$HOME/Applications/EXO.app"; do
+for app_path in "/Applications/Nexus.app" "$HOME/Applications/Nexus.app"; do
   if [[ -d $app_path ]]; then
     if [[ $APP_FOUND == false ]]; then
       echo ""
       APP_FOUND=true
     fi
-    echo_warn "EXO.app found at: $app_path"
+    echo_warn "Nexus.app found at: $app_path"
     echo_warn "You may want to move it to Trash manually."
   fi
 done
 
 echo ""
 echo "========================================"
-echo_info "EXO uninstall complete!"
+echo_info "Nexus uninstall complete!"
 echo "========================================"
 echo ""
 echo "The following have been removed:"
 echo "  • Network setup LaunchDaemon"
 echo "  • Network configuration script"
 echo "  • Log files"
-echo "  • 'exo' network location"
-case "$EXO_DIR_REMOVED" in
-full) echo "  • EXO data directory (~/.exo)" ;;
-kept_models) echo "  • EXO data directory (~/.exo, models preserved)" ;;
+echo "  • 'nexus' network location"
+case "$NEXUS_DIR_REMOVED" in
+full) echo "  • Nexus data directory (~/.nexus)" ;;
+kept_models) echo "  • Nexus data directory (~/.nexus, models preserved)" ;;
 esac
 echo ""
 echo "Your network has been restored to use the 'Automatic' location."
 echo "Thunderbolt Bridge has been re-enabled (if present)."
 echo ""
 echo "Manual step required:"
-echo "  Remove EXO from Login Items in System Settings → General → Login Items"
+echo "  Remove Nexus from Login Items in System Settings → General → Login Items"
 echo ""

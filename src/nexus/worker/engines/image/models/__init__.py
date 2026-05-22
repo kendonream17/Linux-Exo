@@ -1,16 +1,16 @@
 from pathlib import Path
 from typing import Any, Callable
 
-from exo.worker.engines.image.config import ImageModelConfig
-from exo.worker.engines.image.models.base import ModelAdapter
-from exo.worker.engines.image.models.flux import (
+from nexus.worker.engines.image.config import ImageModelConfig
+from nexus.worker.engines.image.models.base import ModelAdapter
+from nexus.worker.engines.image.models.flux import (
     FLUX_DEV_CONFIG,
     FLUX_KONTEXT_CONFIG,
     FLUX_SCHNELL_CONFIG,
     FluxKontextModelAdapter,
     FluxModelAdapter,
 )
-from exo.worker.engines.image.models.qwen import (
+from nexus.worker.engines.image.models.qwen import (
     QWEN_IMAGE_CONFIG,
     QWEN_IMAGE_EDIT_CONFIG,
     QwenEditModelAdapter,

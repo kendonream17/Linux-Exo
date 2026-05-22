@@ -5,9 +5,9 @@ from typing import final
 
 import anyio
 
-from exo.api.types import NodePowerStats, PowerUsage
-from exo.shared.types.common import NodeId
-from exo.shared.types.profiling import SystemPerformanceProfile
+from nexus.api.types import NodePowerStats, PowerUsage
+from nexus.shared.types.common import NodeId
+from nexus.shared.types.profiling import SystemPerformanceProfile
 
 
 @final

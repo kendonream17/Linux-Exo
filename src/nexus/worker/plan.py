@@ -2,9 +2,9 @@
 
 from collections.abc import Mapping, Sequence
 
-from exo.shared.types.chunks import InputImageChunk
-from exo.shared.types.common import CommandId, ModelId, NodeId
-from exo.shared.types.tasks import (
+from nexus.shared.types.chunks import InputImageChunk
+from nexus.shared.types.common import CommandId, ModelId, NodeId
+from nexus.shared.types.tasks import (
     CancelTask,
     ConnectToGroup,
     CreateRunner,
@@ -19,15 +19,15 @@ from exo.shared.types.tasks import (
     TaskStatus,
     TextGeneration,
 )
-from exo.shared.types.text_generation import Base64Image, Base64ImageHash
-from exo.shared.types.worker.downloads import (
+from nexus.shared.types.text_generation import Base64Image, Base64ImageHash
+from nexus.shared.types.worker.downloads import (
     DownloadCompleted,
     DownloadFailed,
     DownloadOngoing,
     DownloadProgress,
 )
-from exo.shared.types.worker.instances import BoundInstance, Instance, InstanceId
-from exo.shared.types.worker.runners import (
+from nexus.shared.types.worker.instances import BoundInstance, Instance, InstanceId
+from nexus.shared.types.worker.runners import (
     RunnerConnected,
     RunnerConnecting,
     RunnerFailed,
@@ -40,8 +40,8 @@ from exo.shared.types.worker.runners import (
     RunnerStatus,
     RunnerWarmingUp,
 )
-from exo.utils.keyed_backoff import KeyedBackoff
-from exo.worker.runner.supervisor import RunnerSupervisor
+from nexus.utils.keyed_backoff import KeyedBackoff
+from nexus.worker.runner.supervisor import RunnerSupervisor
 
 
 def plan(

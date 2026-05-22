@@ -334,61 +334,61 @@ Scope: source tree excluding `.git`, `.venv`, `target`, `dashboard/node_modules`
 | README.md | Markdown | docs | docs file, inferred from path and extension. | yes | yes | macOS-affected |
 | RULES.md | Markdown | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
 | TODO.md | Markdown | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
-| app/EXO/EXO.xcodeproj/project.pbxproj | Xcode project | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO.xcodeproj/project.xcworkspace/contents.xcworkspacedata | Other | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved | Other | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO.xcodeproj/xcshareddata/xcschemes/EXO.xcscheme | Other | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO.xcodeproj/xcuserdata/samikhan.xcuserdatad/xcschemes/xcschememanagement.plist | plist/XML | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AccentColor.colorset/Contents.json | JSON | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/1024-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/128-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/16-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/256-mac 1.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/256-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/32-mac 1.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/32-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/512-mac 1.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/512-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/64-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/AppIcon.appiconset/Contents.json | JSON | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/Contents.json | JSON | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/menubar-icon.imageset/Contents.json | JSON | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Assets.xcassets/menubar-icon.imageset/exo-logo-hq-square-transparent-bg.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/ContentView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/EXO.entitlements | Other | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/EXOApp.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/ExoProcessController.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Info.plist | plist/XML | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Models/ClusterState.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Preview Content/Preview Assets.xcassets/Contents.json | JSON | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Services/BugReportService.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Services/ClusterStateService.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Services/LocalNetworkChecker.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Services/NetworkSetupHelper.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Services/NetworkStatusService.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Services/ThunderboltBridgeDetector.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Services/ThunderboltBridgeService.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/ViewModels/InstanceViewModel.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/ViewModels/NodeViewModel.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Views/BugReportWindowController.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Views/FirstLaunchPopout.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Views/InstanceRowView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Views/NodeDetailView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Views/NodeRowView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Views/SettingsView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Views/SettingsWindowController.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/Views/TopologyMiniView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXO/main.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXOTests/EXOTests.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXOUITests/EXOUITests.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/EXOUITests/EXOUITestsLaunchTests.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
-| app/EXO/uninstall-exo.sh | Shell | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus.xcodeproj/project.pbxproj | Xcode project | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus.xcodeproj/project.xcworkspace/contents.xcworkspacedata | Other | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved | Other | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus.xcodeproj/xcshareddata/xcschemes/Nexus.xcscheme | Other | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus.xcodeproj/xcuserdata/samikhan.xcuserdatad/xcschemes/xcschememanagement.plist | plist/XML | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AccentColor.colorset/Contents.json | JSON | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/1024-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/128-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/16-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/256-mac 1.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/256-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/32-mac 1.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/32-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/512-mac 1.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/512-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/64-mac.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/AppIcon.appiconset/Contents.json | JSON | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/Contents.json | JSON | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/menubar-icon.imageset/Contents.json | JSON | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Assets.xcassets/menubar-icon.imageset/nexus-logo-hq-square-transparent-bg.png | Image | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/ContentView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Nexus.entitlements | Other | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/NexusApp.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/NexusProcessController.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Info.plist | plist/XML | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Models/ClusterState.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Preview Content/Preview Assets.xcassets/Contents.json | JSON | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Services/BugReportService.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Services/ClusterStateService.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Services/LocalNetworkChecker.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Services/NetworkSetupHelper.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Services/NetworkStatusService.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Services/ThunderboltBridgeDetector.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Services/ThunderboltBridgeService.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/ViewModels/InstanceViewModel.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/ViewModels/NodeViewModel.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Views/BugReportWindowController.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Views/FirstLaunchPopout.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Views/InstanceRowView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Views/NodeDetailView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Views/NodeRowView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Views/SettingsView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Views/SettingsWindowController.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/Views/TopologyMiniView.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/Nexus/main.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/NexusTests/NexusTests.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/NexusUITests/NexusUITests.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/NexusUITests/NexusUITestsLaunchTests.swift | Swift | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
+| app/Nexus/uninstall-nexus.sh | Shell | macOS app | Native Swift macOS menu bar application and services. | yes | yes | macOS-specific |
 | bench/METHODOLOGY.md | Markdown | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | platform-neutral |
 | bench/bench.toml | TOML | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | platform-neutral |
 | bench/eval_configs/models.toml | TOML | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | Linux-specific |
 | bench/eval_tool_calls.py | Python | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | platform-neutral |
-| bench/exo_bench.py | Python | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | platform-neutral |
-| bench/exo_eval.py | Python | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | platform-neutral |
+| bench/nexus_bench.py | Python | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | platform-neutral |
+| bench/nexus_eval.py | Python | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | platform-neutral |
 | bench/parallel_requests.py | Python | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | platform-neutral |
 | bench/prefill-decode.toml | TOML | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | platform-neutral |
 | bench/prefill_decode_bench.py | Python | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | platform-neutral |
@@ -398,10 +398,10 @@ Scope: source tree excluding `.git`, `.venv`, `target`, `dashboard/node_modules`
 | bench/vendor/__init__.py | Python | benchmarks | benchmarks file, inferred from path and extension. | probably no | no | platform-neutral |
 | bench/vendor/lcb_testing_util.py | Python | benchmarks | benchmarks file, inferred from path and extension. | yes | yes | macOS-affected |
 | dashboard/dashboard.nix | Nix | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
-| dashboard/exo-logo-hq-square-black-bg.jpg | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
-| dashboard/exo-logo-hq-square-black-bg.png | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
-| dashboard/exo-logo-hq-square-black-bg.webp | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
-| dashboard/exo-logo.png | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
+| dashboard/nexus-logo-hq-square-black-bg.jpg | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
+| dashboard/nexus-logo-hq-square-black-bg.png | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
+| dashboard/nexus-logo-hq-square-black-bg.webp | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
+| dashboard/nexus-logo.png | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
 | dashboard/favicon.ico | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
 | dashboard/package-lock.json | JSON | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | macOS-affected |
 | dashboard/package.json | JSON | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
@@ -449,7 +449,7 @@ Scope: source tree excluding `.git`, `.venv`, `target`, `dashboard/node_modules`
 | dashboard/src/routes/integrations/+page.svelte | Svelte | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
 | dashboard/src/routes/traces/+page.svelte | Svelte | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
 | dashboard/src/routes/traces/[taskId]/+page.svelte | Svelte | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
-| dashboard/static/exo-logo.png | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
+| dashboard/static/nexus-logo.png | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
 | dashboard/static/favicon.ico | Image | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
 | dashboard/svelte.config.js | JavaScript | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
 | dashboard/tsconfig.json | JSON | dashboard/frontend | dashboard/frontend file, inferred from path and extension. | yes | yes | platform-neutral |
@@ -460,11 +460,11 @@ Scope: source tree excluding `.git`, `.venv`, `target`, `dashboard/node_modules`
 | docs/benchmarks/jeffgeerling/mac-studio-cluster-ai-full-2-deepseek-3.1-671b.jpeg | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
 | docs/benchmarks/jeffgeerling/mac-studio-cluster-ai-full-3-kimi-k2-thinking.jpeg | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
 | docs/imgs/dashboard-cluster-view.png | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
-| docs/imgs/exo-logo-black-bg.jpg | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
-| docs/imgs/exo-logo-transparent-black-text.png | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
-| docs/imgs/exo-logo-transparent.png | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
-| docs/imgs/exo-rounded.png | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
-| docs/imgs/exo-screenshot.jpg | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
+| docs/imgs/nexus-logo-black-bg.jpg | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
+| docs/imgs/nexus-logo-transparent-black-text.png | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
+| docs/imgs/nexus-logo-transparent.png | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
+| docs/imgs/nexus-rounded.png | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
+| docs/imgs/nexus-screenshot.jpg | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
 | docs/imgs/four-mac-studio-topology.png | Image | docs | docs file, inferred from path and extension. | probably no | no | platform-neutral |
 | docs/imgs/macos-app-one-macbook.png | Image | docs | docs file, inferred from path and extension. | yes | yes | macOS-specific |
 | flake.lock | Lockfile | Nix build config | Nix build config file, inferred from path and extension. | probably no | no | platform-neutral |
@@ -478,7 +478,7 @@ Scope: source tree excluding `.git`, `.venv`, `target`, `dashboard/node_modules`
 | packaging/dmg/background.png | Image | packaging | macOS DMG packaging. | yes | yes | macOS-specific |
 | packaging/dmg/create-dmg.sh | Shell | packaging | macOS DMG packaging. | yes | yes | macOS-specific |
 | packaging/dmg/generate-background.py | Python | packaging | macOS DMG packaging. | yes | yes | macOS-specific |
-| packaging/pyinstaller/exo.spec | Other | packaging | packaging file, inferred from path and extension. | yes | yes | macOS-affected |
+| packaging/pyinstaller/nexus.spec | Other | packaging | packaging file, inferred from path and extension. | yes | yes | macOS-affected |
 | pyproject.toml | TOML | dependency/build config | Python project metadata, dependency extras, uv sources, type/lint/test settings. | yes | yes | macOS-affected |
 | python/parts.nix | Nix | config/misc | config/misc file, inferred from path and extension. | yes | yes | macOS-affected |
 | resources/image_model_cards/exolabs--FLUX.1-Kontext-dev-4bit.toml | TOML | model card/resource data | model card/resource data file, inferred from path and extension. | probably no | no | platform-neutral |
@@ -621,18 +621,18 @@ Scope: source tree excluding `.git`, `.venv`, `target`, `dashboard/node_modules`
 | resources/inference_model_cards/mlx-community--gpt-oss-20b-MXFP4-Q8.toml | TOML | model card/resource data | model card/resource data file, inferred from path and extension. | probably no | no | platform-neutral |
 | resources/inference_model_cards/mlx-community--llama-3.3-70b-instruct-fp16.toml | TOML | model card/resource data | model card/resource data file, inferred from path and extension. | probably no | no | platform-neutral |
 | resources/inference_model_cards/moonshotai--Kimi-K2.6.toml | TOML | model card/resource data | model card/resource data file, inferred from path and extension. | probably no | no | platform-neutral |
-| rust/exo_pyo3_bindings/Cargo.toml | TOML | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
-| rust/exo_pyo3_bindings/README.md | Markdown | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
-| rust/exo_pyo3_bindings/exo_pyo3_bindings.pyi | Other | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | Linux-specific |
-| rust/exo_pyo3_bindings/pyproject.toml | TOML | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
-| rust/exo_pyo3_bindings/src/allow_threading.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
-| rust/exo_pyo3_bindings/src/bin/stub_gen.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
-| rust/exo_pyo3_bindings/src/ident.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
-| rust/exo_pyo3_bindings/src/lib.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
-| rust/exo_pyo3_bindings/src/networking.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
-| rust/exo_pyo3_bindings/src/pidfile.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | Linux-specific |
-| rust/exo_pyo3_bindings/tests/dummy.rs | Rust | tests | tests file, inferred from path and extension. | probably no | yes | platform-neutral |
-| rust/exo_pyo3_bindings/tests/test_python.py | Python | tests | tests file, inferred from path and extension. | probably no | yes | platform-neutral |
+| rust/nexus_pyo3_bindings/Cargo.toml | TOML | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
+| rust/nexus_pyo3_bindings/README.md | Markdown | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
+| rust/nexus_pyo3_bindings/nexus_pyo3_bindings.pyi | Other | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | Linux-specific |
+| rust/nexus_pyo3_bindings/pyproject.toml | TOML | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
+| rust/nexus_pyo3_bindings/src/allow_threading.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
+| rust/nexus_pyo3_bindings/src/bin/stub_gen.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
+| rust/nexus_pyo3_bindings/src/ident.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
+| rust/nexus_pyo3_bindings/src/lib.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
+| rust/nexus_pyo3_bindings/src/networking.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
+| rust/nexus_pyo3_bindings/src/pidfile.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | Linux-specific |
+| rust/nexus_pyo3_bindings/tests/dummy.rs | Rust | tests | tests file, inferred from path and extension. | probably no | yes | platform-neutral |
+| rust/nexus_pyo3_bindings/tests/test_python.py | Python | tests | tests file, inferred from path and extension. | probably no | yes | platform-neutral |
 | rust/networking/Cargo.toml | TOML | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
 | rust/networking/examples/chatroom.rs | Rust | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
 | rust/networking/src/RESEARCH_NOTES.txt | Text | networking code | networking code file, inferred from path and extension. | yes | yes | macOS-affected |
@@ -647,332 +647,332 @@ Scope: source tree excluding `.git`, `.venv`, `target`, `dashboard/node_modules`
 | rust/util/src/wakerdeque.rs | Rust | Rust bindings/utilities | Rust bindings/utilities file, inferred from path and extension. | probably no | no | platform-neutral |
 | scripts/download_model_to_cluster.py | Python | scripts/experiments | scripts/experiments file, inferred from path and extension. | probably no | no | platform-neutral |
 | scripts/fetch_kv_heads.py | Python | scripts/experiments | scripts/experiments file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/__init__.py | Python | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/__main__.py | Python | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/__pycache__/__init__.cpython-313.pyc | Other | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/__pycache__/main.cpython-313.pyc | Other | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/__init__.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/__pycache__/__init__.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/__pycache__/keepalive.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/__pycache__/main.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/adapters/__init__.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/adapters/__pycache__/__init__.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/adapters/__pycache__/chat_completions.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/adapters/__pycache__/claude.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/adapters/__pycache__/ollama.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/adapters/__pycache__/responses.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/adapters/chat_completions.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/adapters/claude.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/adapters/ollama.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/adapters/responses.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/keepalive.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/main.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/api/tests/test_api_error_handling.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/tests/test_cancel_command.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/tests/test_chat_completions_stream.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/tests/test_claude_api.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/tests/test_claude_tool_use.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/tests/test_instance_deleted_stream_cleanup.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/tests/test_openai_responses_api.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/types/__init__.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/types/__pycache__/__init__.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/types/__pycache__/api.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/types/__pycache__/claude_api.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/types/__pycache__/ollama_api.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/types/__pycache__/openai_responses.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/types/api.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/types/claude_api.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/types/ollama_api.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/api/types/openai_responses.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/__pycache__/coordinator.cpython-313.pyc | Other | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/__pycache__/download_utils.cpython-313.pyc | Other | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/__pycache__/huggingface_utils.cpython-313.pyc | Other | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/__pycache__/impl_shard_downloader.cpython-313.pyc | Other | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/__pycache__/shard_downloader.cpython-313.pyc | Other | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/coordinator.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/download_utils.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/huggingface_utils.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/impl_shard_downloader.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/shard_downloader.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/tests/__init__.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/tests/test_cancel_download.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/tests/test_download_status_not_lost.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/tests/test_download_verification.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/tests/test_model_dirs.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/tests/test_offline_mode.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/tests/test_rate_limit_handling.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/tests/test_re_download.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/download/tests/test_safetensors_index.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/main.py | Python | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
-| src/exo/master/__init__.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/master/__pycache__/__init__.cpython-313.pyc | Other | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/master/__pycache__/image_store.cpython-313.pyc | Other | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/master/__pycache__/main.cpython-313.pyc | Other | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/master/__pycache__/placement.cpython-313.pyc | Other | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/master/__pycache__/placement_utils.cpython-313.pyc | Other | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/master/image_store.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/master/main.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/master/placement.py | Python | runtime coordinator/placement code | Model placement and shard assignment logic. | yes | yes | macOS-affected |
-| src/exo/master/placement_utils.py | Python | runtime coordinator/placement code | Model placement and shard assignment logic. | yes | yes | macOS-affected |
-| src/exo/master/tests/conftest.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/master/tests/test_master.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/master/tests/test_placement.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/master/tests/test_placement_utils.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/master/tests/test_topology.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/routing/__init__.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/routing/__pycache__/__init__.cpython-313.pyc | Other | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/routing/__pycache__/connection_message.cpython-313.pyc | Other | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/routing/__pycache__/event_router.cpython-313.pyc | Other | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/routing/__pycache__/router.cpython-313.pyc | Other | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/routing/__pycache__/topics.cpython-313.pyc | Other | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/routing/connection_message.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/routing/event_router.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/routing/router.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/routing/tests/test_event_buffer.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/routing/topics.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/shared/__init__.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/__pycache__/__init__.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/__pycache__/apply.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/__pycache__/constants.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/__pycache__/election.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/__pycache__/logging.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/__pycache__/topology.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/__pycache__/tracing.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/apply.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/shared/constants.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | Linux-specific |
-| src/exo/shared/election.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/logging.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/models/__pycache__/model_cards.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/models/model_cards.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/tests/__init__.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/tests/conftest.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/tests/test_apply/test_apply_custom_model_cards.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/tests/test_apply/test_apply_instance_link.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/tests/test_apply/test_apply_node_download.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/tests/test_apply/test_apply_rdma_gating.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/shared/tests/test_apply/test_apply_runner_deleted.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/tests/test_election.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/tests/test_node_id_persistence.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/shared/tests/test_platform_capabilities.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | Linux-specific |
-| src/exo/shared/tests/test_resolve_reasoning_params.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/tests/test_state_serialization.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/tests/test_xdg_paths.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/shared/topology.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/shared/tracing.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__init__.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/__init__.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/chunks.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/commands.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/common.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/events.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/instance_link.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/memory.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/multiaddr.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/profiling.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/state.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/tasks.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/text_generation.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/thunderbolt.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/__pycache__/topology.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/chunks.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/commands.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/common.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/events.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/instance_link.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/memory.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/multiaddr.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/profiling.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/shared/types/state.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/shared/types/tasks.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/text_generation.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/thunderbolt.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/shared/types/topology.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/__init__.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/__pycache__/__init__.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/__pycache__/downloads.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/__pycache__/instances.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/__pycache__/runner_response.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/__pycache__/runners.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/__pycache__/shards.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/downloads.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/instances.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/runner_response.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/runners.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/shared/types/worker/shards.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/tests/test_linux_smoke.py | Python | tests | tests file, inferred from path and extension. | probably no | yes | platform-neutral |
-| src/exo/utils/__init__.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/__init__.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/async_process.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/banner.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/channels.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/daemon.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/dashboard_path.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/disk_event_log.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/event_buffer.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/fs.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/keyed_backoff.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/phantom.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/pidfile.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/ports.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/power_sampler.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/pydantic_ext.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/__pycache__/task_group.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/async_process.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/banner.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/utils/channels.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/daemon.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/dashboard_path.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/disk_event_log.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/event_buffer.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/fs.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/info_gatherer/__init__.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
-| src/exo/utils/info_gatherer/__pycache__/__init__.cpython-313.pyc | Other | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
-| src/exo/utils/info_gatherer/__pycache__/info_gatherer.cpython-313.pyc | Other | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
-| src/exo/utils/info_gatherer/__pycache__/macmon.cpython-313.pyc | Other | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
-| src/exo/utils/info_gatherer/__pycache__/net_profile.cpython-313.pyc | Other | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
-| src/exo/utils/info_gatherer/__pycache__/system_info.cpython-313.pyc | Other | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
-| src/exo/utils/info_gatherer/info_gatherer.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | macOS-affected |
-| src/exo/utils/info_gatherer/macmon.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
-| src/exo/utils/info_gatherer/net_profile.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
-| src/exo/utils/info_gatherer/system_info.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | macOS-affected |
-| src/exo/utils/info_gatherer/tests/test_tb_parsing.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | macOS-affected |
-| src/exo/utils/keyed_backoff.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/phantom.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/pidfile.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/platform/__init__.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/platform/__pycache__/__init__.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/platform/__pycache__/linux.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/platform/__pycache__/preflight.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/platform/linux.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | Linux-specific |
-| src/exo/utils/platform/macos_legacy.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | macOS-specific |
-| src/exo/utils/platform/preflight.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | Linux-specific |
-| src/exo/utils/platform/tests/test_linux.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | Linux-specific |
-| src/exo/utils/ports.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/power_sampler.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/pydantic_ext.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/reactive.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/task_group.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/tests/conftest.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/tests/test_async_process.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/tests/test_daemon.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/tests/test_event_log.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/tests/test_mp_channel.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/tests/test_pidfile.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/tests/test_power_sampler.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/utils/tests/test_tagged.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/__pycache__/__init__.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/__pycache__/main.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/__pycache__/plan.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/disaggregated/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/disaggregated/__pycache__/__init__.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/disaggregated/__pycache__/protocol.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/disaggregated/__pycache__/server.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/disaggregated/protocol.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/disaggregated/server.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/engines/__init__.py | Python | backend code | backend code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/engines/__pycache__/__init__.cpython-313.pyc | Other | backend code | backend code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/engines/__pycache__/base.cpython-313.pyc | Other | backend code | backend code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/engines/base.py | Python | backend code | backend code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/__init__.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/builder.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/config.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/distributed_model.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/generate.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/__init__.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/base.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/flux/__init__.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/flux/adapter.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/flux/config.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/flux/kontext_adapter.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/flux/wrappers.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/qwen/__init__.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/qwen/adapter.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/qwen/config.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/qwen/edit_adapter.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/models/qwen/wrappers.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/pipeline/__init__.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/pipeline/block_wrapper.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/pipeline/kv_cache.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/image/pipeline/runner.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/__pycache__/__init__.cpython-313.pyc | Other | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/auto_parallel.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/builder.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/cache.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/constants.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/disaggregated/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/disaggregated/adapter.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/disaggregated/client.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/disaggregated/serve.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/disaggregated/tests/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/disaggregated/tests/test_end_to_end.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/disaggregated/tests/test_mlx_adapter.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/disaggregated/tests/test_protocol_roundtrip.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/disaggregated/tests/test_server_drain.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/generator/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/generator/batch_generate.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/generator/generate.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/generator/remote_prefill.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/patches/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/patches/__pycache__/__init__.cpython-313.pyc | Other | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/patches/__pycache__/opt_batch_gen.cpython-313.pyc | Other | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/patches/opt_batch_gen.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/patches/standard_yarn_rope.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/tests/test_batch_generate.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/tests/test_extract_top_logprobs.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/types.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/utils_mlx.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | Linux-specific |
-| src/exo/worker/engines/mlx/vendor/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/vendor/deepseek_v4_encoding.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/vendor/dsml_encoding.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/engines/mlx/vision.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
-| src/exo/worker/main.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/plan.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/__pycache__/__init__.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/__pycache__/bootstrap.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/__pycache__/runner.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/__pycache__/supervisor.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/bootstrap.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/worker/runner/image_models/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/llm_inference/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/llm_inference/batch_generator.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/llm_inference/model_output_parsers.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/llm_inference/tool_parsers.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/runner.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/runner/supervisor.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/TODO.tests | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/constants.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/conftest.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_download/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_image/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_image/test_cancellation.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_mlx/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_mlx/conftest.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_mlx/test_auto_parallel.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_mlx/test_distributed_fix.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_mlx/test_kv_prefix_cache.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_mlx/test_pipeline_prefill_callbacks.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_mlx/test_prefix_cache_architectures.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_mlx/test_tokenizers.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_mlx/test_tp_bit_exact.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | macOS-affected |
-| src/exo/worker/tests/unittests/test_plan/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_plan/test_download_and_loading.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_plan/test_runner_lifecycle.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_plan/test_task_forwarding.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_plan/test_warmup.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_runner/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_runner/test_dsml_e2e.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_runner/test_event_ordering.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_runner/test_finish_reason_sse.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_runner/test_glm_tool_parsing.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_runner/test_parse_gpt_oss.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_runner/test_parse_tool_calls.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_runner/test_runner_supervisor.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
-| src/exo/worker/tests/unittests/test_runner/test_serve_prefill.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/__init__.py | Python | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/__main__.py | Python | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/__pycache__/__init__.cpython-313.pyc | Other | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/__pycache__/main.cpython-313.pyc | Other | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/__init__.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/__pycache__/__init__.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/__pycache__/keepalive.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/__pycache__/main.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/adapters/__init__.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/adapters/__pycache__/__init__.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/adapters/__pycache__/chat_completions.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/adapters/__pycache__/claude.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/adapters/__pycache__/ollama.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/adapters/__pycache__/responses.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/adapters/chat_completions.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/adapters/claude.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/adapters/ollama.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/adapters/responses.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/keepalive.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/main.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/api/tests/test_api_error_handling.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/tests/test_cancel_command.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/tests/test_chat_completions_stream.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/tests/test_claude_api.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/tests/test_claude_tool_use.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/tests/test_instance_deleted_stream_cleanup.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/tests/test_openai_responses_api.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/types/__init__.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/types/__pycache__/__init__.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/types/__pycache__/api.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/types/__pycache__/claude_api.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/types/__pycache__/ollama_api.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/types/__pycache__/openai_responses.cpython-313.pyc | Other | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/types/api.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/types/claude_api.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/types/ollama_api.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/api/types/openai_responses.py | Python | API/runtime code | API/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/__pycache__/coordinator.cpython-313.pyc | Other | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/__pycache__/download_utils.cpython-313.pyc | Other | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/__pycache__/huggingface_utils.cpython-313.pyc | Other | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/__pycache__/impl_shard_downloader.cpython-313.pyc | Other | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/__pycache__/shard_downloader.cpython-313.pyc | Other | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/coordinator.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/download_utils.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/huggingface_utils.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/impl_shard_downloader.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/shard_downloader.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/tests/__init__.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/tests/test_cancel_download.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/tests/test_download_status_not_lost.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/tests/test_download_verification.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/tests/test_model_dirs.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/tests/test_offline_mode.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/tests/test_rate_limit_handling.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/tests/test_re_download.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/download/tests/test_safetensors_index.py | Python | download/runtime code | download/runtime code file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/main.py | Python | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
+| src/nexus/master/__init__.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/master/__pycache__/__init__.cpython-313.pyc | Other | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/master/__pycache__/image_store.cpython-313.pyc | Other | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/master/__pycache__/main.cpython-313.pyc | Other | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/master/__pycache__/placement.cpython-313.pyc | Other | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/master/__pycache__/placement_utils.cpython-313.pyc | Other | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/master/image_store.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/master/main.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/master/placement.py | Python | runtime coordinator/placement code | Model placement and shard assignment logic. | yes | yes | macOS-affected |
+| src/nexus/master/placement_utils.py | Python | runtime coordinator/placement code | Model placement and shard assignment logic. | yes | yes | macOS-affected |
+| src/nexus/master/tests/conftest.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/master/tests/test_master.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/master/tests/test_placement.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/master/tests/test_placement_utils.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/master/tests/test_topology.py | Python | runtime coordinator/placement code | runtime coordinator/placement code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/routing/__init__.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/routing/__pycache__/__init__.cpython-313.pyc | Other | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/routing/__pycache__/connection_message.cpython-313.pyc | Other | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/routing/__pycache__/event_router.cpython-313.pyc | Other | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/routing/__pycache__/router.cpython-313.pyc | Other | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/routing/__pycache__/topics.cpython-313.pyc | Other | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/routing/connection_message.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/routing/event_router.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/routing/router.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/routing/tests/test_event_buffer.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/routing/topics.py | Python | networking code | networking code file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/shared/__init__.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/__pycache__/__init__.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/__pycache__/apply.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/__pycache__/constants.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/__pycache__/election.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/__pycache__/logging.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/__pycache__/topology.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/__pycache__/tracing.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/apply.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/shared/constants.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | Linux-specific |
+| src/nexus/shared/election.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/logging.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/models/__pycache__/model_cards.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/models/model_cards.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/tests/__init__.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/tests/conftest.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/tests/test_apply/test_apply_custom_model_cards.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/tests/test_apply/test_apply_instance_link.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/tests/test_apply/test_apply_node_download.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/tests/test_apply/test_apply_rdma_gating.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/shared/tests/test_apply/test_apply_runner_deleted.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/tests/test_election.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/tests/test_node_id_persistence.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/shared/tests/test_platform_capabilities.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | Linux-specific |
+| src/nexus/shared/tests/test_resolve_reasoning_params.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/tests/test_state_serialization.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/tests/test_xdg_paths.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/shared/topology.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/shared/tracing.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__init__.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/__init__.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/chunks.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/commands.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/common.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/events.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/instance_link.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/memory.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/multiaddr.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/profiling.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/state.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/tasks.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/text_generation.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/thunderbolt.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/__pycache__/topology.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/chunks.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/commands.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/common.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/events.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/instance_link.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/memory.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/multiaddr.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/profiling.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/shared/types/state.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/shared/types/tasks.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/text_generation.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/thunderbolt.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/shared/types/topology.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/__init__.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/__pycache__/__init__.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/__pycache__/downloads.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/__pycache__/instances.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/__pycache__/runner_response.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/__pycache__/runners.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/__pycache__/shards.cpython-313.pyc | Other | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/downloads.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/instances.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/runner_response.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/runners.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/shared/types/worker/shards.py | Python | shared runtime types/state | shared runtime types/state file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/tests/test_linux_smoke.py | Python | tests | tests file, inferred from path and extension. | probably no | yes | platform-neutral |
+| src/nexus/utils/__init__.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/__init__.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/async_process.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/banner.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/channels.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/daemon.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/dashboard_path.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/disk_event_log.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/event_buffer.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/fs.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/keyed_backoff.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/phantom.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/pidfile.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/ports.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/power_sampler.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/pydantic_ext.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/__pycache__/task_group.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/async_process.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/banner.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/utils/channels.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/daemon.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/dashboard_path.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/disk_event_log.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/event_buffer.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/fs.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/info_gatherer/__init__.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
+| src/nexus/utils/info_gatherer/__pycache__/__init__.cpython-313.pyc | Other | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
+| src/nexus/utils/info_gatherer/__pycache__/info_gatherer.cpython-313.pyc | Other | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
+| src/nexus/utils/info_gatherer/__pycache__/macmon.cpython-313.pyc | Other | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
+| src/nexus/utils/info_gatherer/__pycache__/net_profile.cpython-313.pyc | Other | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
+| src/nexus/utils/info_gatherer/__pycache__/system_info.cpython-313.pyc | Other | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
+| src/nexus/utils/info_gatherer/info_gatherer.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | macOS-affected |
+| src/nexus/utils/info_gatherer/macmon.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
+| src/nexus/utils/info_gatherer/net_profile.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | platform-neutral |
+| src/nexus/utils/info_gatherer/system_info.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | macOS-affected |
+| src/nexus/utils/info_gatherer/tests/test_tb_parsing.py | Python | runtime utilities/platform code | Node telemetry, memory, network, Thunderbolt/RDMA/macmon capability reporting. | yes | yes | macOS-affected |
+| src/nexus/utils/keyed_backoff.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/phantom.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/pidfile.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/platform/__init__.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/platform/__pycache__/__init__.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/platform/__pycache__/linux.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/platform/__pycache__/preflight.cpython-313.pyc | Other | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/platform/linux.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | Linux-specific |
+| src/nexus/utils/platform/macos_legacy.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | macOS-specific |
+| src/nexus/utils/platform/preflight.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | Linux-specific |
+| src/nexus/utils/platform/tests/test_linux.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | Linux-specific |
+| src/nexus/utils/ports.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/power_sampler.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/pydantic_ext.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/reactive.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/task_group.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/tests/conftest.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/tests/test_async_process.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/tests/test_daemon.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/tests/test_event_log.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/tests/test_mp_channel.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/tests/test_pidfile.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/tests/test_power_sampler.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/utils/tests/test_tagged.py | Python | runtime utilities/platform code | runtime utilities/platform code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/__pycache__/__init__.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/__pycache__/main.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/__pycache__/plan.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/disaggregated/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/disaggregated/__pycache__/__init__.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/disaggregated/__pycache__/protocol.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/disaggregated/__pycache__/server.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/disaggregated/protocol.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/disaggregated/server.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/__init__.py | Python | backend code | backend code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/__pycache__/__init__.cpython-313.pyc | Other | backend code | backend code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/__pycache__/base.cpython-313.pyc | Other | backend code | backend code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/base.py | Python | backend code | backend code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/__init__.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/builder.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/config.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/distributed_model.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/generate.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/__init__.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/base.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/flux/__init__.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/flux/adapter.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/flux/config.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/flux/kontext_adapter.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/flux/wrappers.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/qwen/__init__.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/qwen/adapter.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/qwen/config.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/qwen/edit_adapter.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/models/qwen/wrappers.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/pipeline/__init__.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/pipeline/block_wrapper.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/pipeline/kv_cache.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/image/pipeline/runner.py | Python | backend code | MLX/mflux image model backend. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/__pycache__/__init__.cpython-313.pyc | Other | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/auto_parallel.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/builder.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/cache.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/constants.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/disaggregated/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/disaggregated/adapter.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/disaggregated/client.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/disaggregated/serve.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/disaggregated/tests/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/disaggregated/tests/test_end_to_end.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/disaggregated/tests/test_mlx_adapter.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/disaggregated/tests/test_protocol_roundtrip.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/disaggregated/tests/test_server_drain.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/generator/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/generator/batch_generate.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/generator/generate.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/generator/remote_prefill.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/patches/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/patches/__pycache__/__init__.cpython-313.pyc | Other | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/patches/__pycache__/opt_batch_gen.cpython-313.pyc | Other | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/patches/opt_batch_gen.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/patches/standard_yarn_rope.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/tests/test_batch_generate.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/tests/test_extract_top_logprobs.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/types.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/utils_mlx.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | Linux-specific |
+| src/nexus/worker/engines/mlx/vendor/__init__.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/vendor/deepseek_v4_encoding.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/vendor/dsml_encoding.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/engines/mlx/vision.py | Python | backend code | MLX text inference, distributed sharding, generation, cache, or patches. | yes | yes | platform-neutral |
+| src/nexus/worker/main.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/plan.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/__pycache__/__init__.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/__pycache__/bootstrap.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/__pycache__/runner.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/__pycache__/supervisor.cpython-313.pyc | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/bootstrap.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/worker/runner/image_models/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/llm_inference/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/llm_inference/batch_generator.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/llm_inference/model_output_parsers.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/llm_inference/tool_parsers.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/runner.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/runner/supervisor.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/TODO.tests | Other | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/constants.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/conftest.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_download/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_image/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_image/test_cancellation.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_mlx/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_mlx/conftest.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_mlx/test_auto_parallel.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_mlx/test_distributed_fix.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_mlx/test_kv_prefix_cache.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_mlx/test_pipeline_prefill_callbacks.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_mlx/test_prefix_cache_architectures.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_mlx/test_tokenizers.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_mlx/test_tp_bit_exact.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | macOS-affected |
+| src/nexus/worker/tests/unittests/test_plan/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_plan/test_download_and_loading.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_plan/test_runner_lifecycle.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_plan/test_task_forwarding.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_plan/test_warmup.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_runner/__init__.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_runner/test_dsml_e2e.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_runner/test_event_ordering.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_runner/test_finish_reason_sse.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_runner/test_glm_tool_parsing.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_runner/test_parse_gpt_oss.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_runner/test_parse_tool_calls.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_runner/test_runner_supervisor.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
+| src/nexus/worker/tests/unittests/test_runner/test_serve_prefill.py | Python | runtime worker code | runtime worker code file, inferred from path and extension. | yes | yes | platform-neutral |
 | tests/__init__.py | Python | tests | tests file, inferred from path and extension. | probably no | yes | platform-neutral |
 | tests/conftest.py | Python | tests | tests file, inferred from path and extension. | yes | yes | macOS-affected |
 | tests/framework.py | Python | tests | tests file, inferred from path and extension. | yes | yes | macOS-affected |
@@ -988,7 +988,7 @@ Scope: source tree excluding `.git`, `.venv`, `target`, `dashboard/node_modules`
 | tmp/old_tests/eval_tool_calls.sh | Shell | scripts/experiments | scripts/experiments file, inferred from path and extension. | probably no | no | platform-neutral |
 | tmp/old_tests/get_all_models_on_cluster.py | Python | scripts/experiments | scripts/experiments file, inferred from path and extension. | probably no | no | platform-neutral |
 | tmp/old_tests/headless_runner.py | Python | scripts/experiments | scripts/experiments file, inferred from path and extension. | yes | yes | macOS-affected |
-| tmp/old_tests/run_exo_on.sh | Shell | scripts/experiments | scripts/experiments file, inferred from path and extension. | probably no | no | platform-neutral |
+| tmp/old_tests/run_nexus_on.sh | Shell | scripts/experiments | scripts/experiments file, inferred from path and extension. | probably no | no | platform-neutral |
 | tmp/old_tests/start_distributed_test.py | Python | scripts/experiments | scripts/experiments file, inferred from path and extension. | yes | yes | macOS-affected |
 | tmp/old_tests/test_vision_cache.py | Python | scripts/experiments | scripts/experiments file, inferred from path and extension. | probably no | no | platform-neutral |
 | tmp/prompt.txt | Text | scripts/experiments | scripts/experiments file, inferred from path and extension. | probably no | no | platform-neutral |
@@ -998,10 +998,10 @@ Scope: source tree excluding `.git`, `.venv`, `target`, `dashboard/node_modules`
 | tmp/set_rdma_network_config.sh | Shell | scripts/experiments | scripts/experiments file, inferred from path and extension. | yes | yes | macOS-affected |
 | tmp/test_trust_remote_code_attack.sh | Shell | scripts/experiments | scripts/experiments file, inferred from path and extension. | probably no | no | platform-neutral |
 | tools/pyproject.toml | TOML | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
-| tools/src/exo_tools/__init__.py | Python | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
-| tools/src/exo_tools/client.py | Python | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
-| tools/src/exo_tools/cluster.py | Python | config/misc | config/misc file, inferred from path and extension. | yes | yes | macOS-affected |
-| tools/src/exo_tools/harness.py | Python | config/misc | config/misc file, inferred from path and extension. | yes | yes | macOS-affected |
+| tools/src/nexus_tools/__init__.py | Python | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
+| tools/src/nexus_tools/client.py | Python | config/misc | config/misc file, inferred from path and extension. | probably no | no | platform-neutral |
+| tools/src/nexus_tools/cluster.py | Python | config/misc | config/misc file, inferred from path and extension. | yes | yes | macOS-affected |
+| tools/src/nexus_tools/harness.py | Python | config/misc | config/misc file, inferred from path and extension. | yes | yes | macOS-affected |
 | uv.lock | Lockfile | dependency/build config | Locked Python dependency graph including platform-specific wheels. | yes | yes | macOS-affected |
 
 ## Counts

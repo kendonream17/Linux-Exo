@@ -1,20 +1,20 @@
 from typing import cast
 
-import exo.worker.plan as plan_mod
-from exo.shared.types.tasks import Task, TaskId, TaskStatus, TextGeneration
-from exo.shared.types.text_generation import (
+import nexus.worker.plan as plan_mod
+from nexus.shared.types.tasks import Task, TaskId, TaskStatus, TextGeneration
+from nexus.shared.types.text_generation import (
     InputMessage,
     InputMessageContent,
     TextGenerationTaskParams,
 )
-from exo.shared.types.worker.instances import BoundInstance, InstanceId
-from exo.shared.types.worker.runners import (
+from nexus.shared.types.worker.instances import BoundInstance, InstanceId
+from nexus.shared.types.worker.runners import (
     RunnerIdle,
     RunnerReady,
     RunnerRunning,
 )
-from exo.utils.keyed_backoff import KeyedBackoff
-from exo.worker.tests.constants import (
+from nexus.utils.keyed_backoff import KeyedBackoff
+from nexus.worker.tests.constants import (
     COMMAND_1_ID,
     INSTANCE_1_ID,
     MODEL_A_ID,
@@ -24,7 +24,7 @@ from exo.worker.tests.constants import (
     RUNNER_2_ID,
     TASK_1_ID,
 )
-from exo.worker.tests.unittests.conftest import (
+from nexus.worker.tests.unittests.conftest import (
     FakeRunnerSupervisor,
     OtherTask,
     get_mlx_ring_instance,

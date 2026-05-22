@@ -3,10 +3,10 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PositiveInt
 
-from exo.shared.types.common import NodeId
-from exo.shared.types.memory import Memory
-from exo.shared.types.worker.shards import ShardMetadata
-from exo.utils.pydantic_ext import FrozenModel, TaggedModel
+from nexus.shared.types.common import NodeId
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.worker.shards import ShardMetadata
+from nexus.utils.pydantic_ext import FrozenModel, TaggedModel
 
 
 class DownloadProgressData(FrozenModel):

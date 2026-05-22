@@ -8,19 +8,19 @@ import pytest
 from mlx_lm.models.cache import KVCache
 from mlx_lm.sample_utils import make_sampler
 
-from exo.shared.types.common import ModelId
-from exo.shared.types.text_generation import InputMessage, TextGenerationTaskParams
-from exo.worker.engines.mlx.cache import (
+from nexus.shared.types.common import ModelId
+from nexus.shared.types.text_generation import InputMessage, TextGenerationTaskParams
+from nexus.worker.engines.mlx.cache import (
     KVPrefixCache,
     cache_length,
     encode_prompt,
     get_prefix_length,
     make_kv_cache,
 )
-from exo.worker.engines.mlx.generator.generate import mlx_generate, prefill
-from exo.worker.engines.mlx.types import Model
-from exo.worker.engines.mlx.utils_mlx import apply_chat_template
-from exo.worker.tests.unittests.test_mlx.conftest import (
+from nexus.worker.engines.mlx.generator.generate import mlx_generate, prefill
+from nexus.worker.engines.mlx.types import Model
+from nexus.worker.engines.mlx.utils_mlx import apply_chat_template
+from nexus.worker.tests.unittests.test_mlx.conftest import (
     DEFAULT_GPT_OSS_CONFIG,
     DEFAULT_GPT_OSS_MODEL_ID,
 )
@@ -109,7 +109,7 @@ class TestKVPrefix:
 def _load_gpt_oss() -> tuple[Model, object]:
     from mlx_lm.utils import load_model
 
-    from exo.worker.engines.mlx.utils_mlx import load_tokenizer_for_model_id
+    from nexus.worker.engines.mlx.utils_mlx import load_tokenizer_for_model_id
 
     model_path = DEFAULT_GPT_OSS_CONFIG.model_path
     model_id = ModelId(DEFAULT_GPT_OSS_MODEL_ID)
@@ -570,7 +570,7 @@ class TestKVPrefixCacheWithModel:
 
         # Simulate memory pressure: return usage above _MEMORY_THRESHOLD (0.9)
         with patch(
-            "exo.worker.engines.mlx.cache.get_memory_used_percentage",
+            "nexus.worker.engines.mlx.cache.get_memory_used_percentage",
             return_value=0.95,
         ):
             # Trigger eviction by adding a new entry

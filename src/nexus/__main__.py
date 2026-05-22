@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from multiprocessing import freeze_support
 from typing import Final
 
-from exo.main import main
+from nexus.main import main
 
 INLINE_CODE_FLAG: Final[str] = "-c"
 

@@ -1,4 +1,4 @@
-from exo.utils import llama_cpp
+from nexus.utils import llama_cpp
 
 
 class FakeProcess:

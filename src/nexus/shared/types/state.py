@@ -5,11 +5,11 @@ from typing import Any, cast
 from pydantic import ConfigDict, Field, field_serializer, field_validator
 from pydantic.alias_generators import to_camel
 
-from exo.shared.models.model_cards import ModelCard
-from exo.shared.topology import Topology, TopologySnapshot
-from exo.shared.types.common import ModelId, NodeId
-from exo.shared.types.instance_link import InstanceLink, InstanceLinkId
-from exo.shared.types.profiling import (
+from nexus.shared.models.model_cards import ModelCard
+from nexus.shared.topology import Topology, TopologySnapshot
+from nexus.shared.types.common import ModelId, NodeId
+from nexus.shared.types.instance_link import InstanceLink, InstanceLinkId
+from nexus.shared.types.profiling import (
     DiskUsage,
     MemoryUsage,
     NodeCapabilities,
@@ -17,11 +17,11 @@ from exo.shared.types.profiling import (
     NodeNetworkInfo,
     SystemPerformanceProfile,
 )
-from exo.shared.types.tasks import Task, TaskId
-from exo.shared.types.worker.downloads import DownloadProgress
-from exo.shared.types.worker.instances import Instance, InstanceId
-from exo.shared.types.worker.runners import RunnerId, RunnerStatus
-from exo.utils.pydantic_ext import FrozenModel
+from nexus.shared.types.tasks import Task, TaskId
+from nexus.shared.types.worker.downloads import DownloadProgress
+from nexus.shared.types.worker.instances import Instance, InstanceId
+from nexus.shared.types.worker.runners import RunnerId, RunnerStatus
+from nexus.utils.pydantic_ext import FrozenModel
 
 
 class State(FrozenModel):

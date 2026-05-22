@@ -24,7 +24,7 @@ from anyio import (
 from anyio.abc import TaskStatus
 from loguru import logger
 
-from exo.utils.channels import Receiver, Sender, channel
+from nexus.utils.channels import Receiver, Sender, channel
 
 _STDOUT_FD = 1
 _STDERR_FD = 2

@@ -5,13 +5,13 @@ from uuid import uuid4
 
 from pydantic import BaseModel, Field, field_validator
 
-from exo.shared.models.model_cards import ModelCard, ModelId
-from exo.shared.types.common import BackendName, CommandId, NodeId, PlacementPolicy
-from exo.shared.types.memory import Memory
-from exo.shared.types.text_generation import ReasoningDialect, ReasoningEffort
-from exo.shared.types.worker.instances import Instance, InstanceId, InstanceMeta
-from exo.shared.types.worker.shards import Sharding, ShardMetadata
-from exo.utils.pydantic_ext import FrozenModel
+from nexus.shared.models.model_cards import ModelCard, ModelId
+from nexus.shared.types.common import BackendName, CommandId, NodeId, PlacementPolicy
+from nexus.shared.types.memory import Memory
+from nexus.shared.types.text_generation import ReasoningDialect, ReasoningEffort
+from nexus.shared.types.worker.instances import Instance, InstanceId, InstanceMeta
+from nexus.shared.types.worker.shards import Sharding, ShardMetadata
+from nexus.utils.pydantic_ext import FrozenModel
 
 FinishReason = Literal[
     "stop", "length", "tool_calls", "content_filter", "function_call", "error"
@@ -33,7 +33,7 @@ class ModelListModel(BaseModel):
     id: str
     object: str = "model"
     created: int = Field(default_factory=lambda: int(time.time()))
-    owned_by: str = "exo"
+    owned_by: str = "nexus"
     # openwebui fields
     hugging_face_id: str = Field(default="")
     name: str = Field(default="")

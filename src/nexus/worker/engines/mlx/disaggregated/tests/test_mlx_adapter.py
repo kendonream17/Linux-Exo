@@ -4,7 +4,7 @@ import mlx.core as mx
 import numpy as np
 from mlx_lm.models.cache import ArraysCache, KVCache, RotatingKVCache
 
-from exo.worker.disaggregated.protocol import (
+from nexus.worker.disaggregated.protocol import (
     ArraysState,
     Done,
     Header,
@@ -15,7 +15,7 @@ from exo.worker.disaggregated.protocol import (
     write_done,
     write_header,
 )
-from exo.worker.engines.mlx.disaggregated.adapter import (
+from nexus.worker.engines.mlx.disaggregated.adapter import (
     array_to_bytes,
     bhsd_to_nhd,
     bytes_to_array,
@@ -27,7 +27,7 @@ from exo.worker.engines.mlx.disaggregated.adapter import (
     send_mlx_kv_cache,
     wire_dtype_from_cache,
 )
-from exo.worker.engines.mlx.disaggregated.client import (
+from nexus.worker.engines.mlx.disaggregated.client import (
     PrefillResult,
     ingest_into_mlx_cache,
 )

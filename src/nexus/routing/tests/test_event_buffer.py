@@ -1,7 +1,7 @@
 import pytest
 
-from exo.shared.types.events import Event, TestEvent
-from exo.utils.event_buffer import OrderedBuffer
+from nexus.shared.types.events import Event, TestEvent
+from nexus.utils.event_buffer import OrderedBuffer
 
 
 def make_indexed_event(idx: int) -> tuple[int, Event]:

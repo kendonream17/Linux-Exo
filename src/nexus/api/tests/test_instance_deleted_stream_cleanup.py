@@ -3,17 +3,17 @@
 
 from unittest.mock import MagicMock
 
-from exo.api.main import API
-from exo.api.types import ImageGenerationTaskParams
-from exo.shared.types.common import CommandId, ModelId
-from exo.shared.types.state import State
-from exo.shared.types.tasks import ImageGeneration, TextGeneration
-from exo.shared.types.text_generation import (
+from nexus.api.main import API
+from nexus.api.types import ImageGenerationTaskParams
+from nexus.shared.types.common import CommandId, ModelId
+from nexus.shared.types.state import State
+from nexus.shared.types.tasks import ImageGeneration, TextGeneration
+from nexus.shared.types.text_generation import (
     InputMessage,
     InputMessageContent,
     TextGenerationTaskParams,
 )
-from exo.shared.types.worker.instances import InstanceId
+from nexus.shared.types.worker.instances import InstanceId
 
 
 def _make_api_with_state(state: State) -> API:

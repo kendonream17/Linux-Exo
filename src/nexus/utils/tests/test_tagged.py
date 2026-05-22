@@ -2,7 +2,7 @@ import anyio
 import pytest
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
-from exo.utils.pydantic_ext import TaggedModel
+from nexus.utils.pydantic_ext import TaggedModel
 
 
 def test_plain_union_prefers_first_member_when_shapes_are_identical():

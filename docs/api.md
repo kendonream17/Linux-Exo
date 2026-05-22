@@ -1,8 +1,8 @@
-# EXO API – Technical Reference
+# Nexus API – Technical Reference
 
-This document describes the REST API exposed by the **EXO** service, as implemented in:
+This document describes the REST API exposed by the **Nexus** service, as implemented in:
 
-`src/exo/master/api.py`
+`src/nexus/master/api.py`
 
 The API is used to manage model instances in the cluster, inspect cluster state, and perform inference using multiple API-compatible interfaces.
 
@@ -377,7 +377,7 @@ Returns 404 if the command is not found or already completed.
 
 ## 5. Ollama API Compatibility
 
-EXO provides Ollama API compatibility for tools like OpenWebUI.
+Nexus provides Ollama API compatibility for tools like OpenWebUI.
 
 ### Ollama Chat
 
@@ -470,7 +470,7 @@ Returns version information for Ollama API compatibility.
 
 ```json
 {
-  "version": "exo v1.0"
+  "version": "nexus v1.0"
 }
 ```
 
@@ -692,14 +692,14 @@ GET     /images/{image_id}
 
 ### API Compatibility
 
-EXO provides multiple API-compatible interfaces:
+Nexus provides multiple API-compatible interfaces:
 
 * **OpenAI Chat Completions API** - Compatible with OpenAI clients and tools
 * **Claude Messages API** - Compatible with Anthropic's Claude API format
 * **OpenAI Responses API** - Compatible with OpenAI's Responses API format
 * **Ollama API** - Compatible with Ollama and tools like OpenWebUI
 
-Existing OpenAI, Claude, or Ollama clients can be pointed to EXO by changing the base URL.
+Existing OpenAI, Claude, or Ollama clients can be pointed to Nexus by changing the base URL.
 
 ### Custom Models
 

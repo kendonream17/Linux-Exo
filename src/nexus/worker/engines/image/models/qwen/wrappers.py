@@ -7,8 +7,8 @@ from mflux.models.qwen.model.qwen_transformer.qwen_transformer_block import (
 )
 from pydantic import BaseModel, ConfigDict
 
-from exo.worker.engines.image.models.base import RotaryEmbeddings
-from exo.worker.engines.image.pipeline.block_wrapper import JointBlockWrapper
+from nexus.worker.engines.image.models.base import RotaryEmbeddings
+from nexus.worker.engines.image.pipeline.block_wrapper import JointBlockWrapper
 
 
 @final

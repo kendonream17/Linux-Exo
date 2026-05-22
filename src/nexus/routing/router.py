@@ -12,7 +12,9 @@ from anyio import (
     move_on_after,
     sleep_forever,
 )
-from exo_pyo3_bindings import (
+from filelock import FileLock
+from loguru import logger
+from nexus_pyo3_bindings import (
     AllQueuesFullError,
     Keypair,
     MessageTooLargeError,
@@ -20,13 +22,11 @@ from exo_pyo3_bindings import (
     NoPeersSubscribedToTopicError,
     PyFromSwarm,
 )
-from filelock import FileLock
-from loguru import logger
 
-from exo.shared.constants import EXO_NODE_ID_KEYPAIR
-from exo.utils.channels import Receiver, Sender, channel
-from exo.utils.pydantic_ext import FrozenModel
-from exo.utils.task_group import TaskGroup
+from nexus.shared.constants import NEXUS_NODE_ID_KEYPAIR
+from nexus.utils.channels import Receiver, Sender, channel
+from nexus.utils.pydantic_ext import FrozenModel
+from nexus.utils.task_group import TaskGroup
 
 from .connection_message import ConnectionMessage
 from .topics import CONNECTION_MESSAGES, PublishPolicy, TypedTopic
@@ -243,7 +243,7 @@ class Router:
 
 
 def get_node_id_keypair(
-    path: str | bytes | PathLike[str] | PathLike[bytes] = EXO_NODE_ID_KEYPAIR,
+    path: str | bytes | PathLike[str] | PathLike[bytes] = NEXUS_NODE_ID_KEYPAIR,
 ) -> Keypair:
     """
     Obtains the :class:`Keypair` associated with this node-ID.

@@ -4,14 +4,14 @@ import sys
 
 from loguru import logger
 
-from exo.shared.constants import (
+from nexus.shared.constants import (
     DASHBOARD_DIR,
-    EXO_CACHE_HOME,
-    EXO_CONFIG_HOME,
-    EXO_DATA_HOME,
-    EXO_DEFAULT_MODELS_DIR,
+    NEXUS_CACHE_HOME,
+    NEXUS_CONFIG_HOME,
+    NEXUS_DATA_HOME,
+    NEXUS_DEFAULT_MODELS_DIR,
 )
-from exo.utils.platform.linux import (
+from nexus.utils.platform.linux import (
     ensure_linux_mlx_gpp14_shim,
     linux_cpu_name,
     linux_default_gpp_major,
@@ -23,10 +23,10 @@ from exo.utils.platform.linux import (
 def log_platform_preflight() -> None:
     logger.info(f"Platform: {sys.platform} ({py_platform.machine()})")
     logger.info(f"Python: {sys.version.split()[0]}")
-    logger.info(f"Config dir: {EXO_CONFIG_HOME}")
-    logger.info(f"Data dir: {EXO_DATA_HOME}")
-    logger.info(f"Cache dir: {EXO_CACHE_HOME}")
-    logger.info(f"Models dir: {EXO_DEFAULT_MODELS_DIR}")
+    logger.info(f"Config dir: {NEXUS_CONFIG_HOME}")
+    logger.info(f"Data dir: {NEXUS_DATA_HOME}")
+    logger.info(f"Cache dir: {NEXUS_CACHE_HOME}")
+    logger.info(f"Models dir: {NEXUS_DEFAULT_MODELS_DIR}")
 
     if sys.platform == "linux":
         logger.info(f"Linux distribution: {linux_distribution_name()}")

@@ -1,6 +1,6 @@
 """Tests for safetensors index file parsing."""
 
-from exo.shared.types.worker.downloads import ModelSafetensorsIndex
+from nexus.shared.types.worker.downloads import ModelSafetensorsIndex
 
 
 def test_safetensors_index_missing_total_size():

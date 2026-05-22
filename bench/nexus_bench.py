@@ -1,6 +1,6 @@
 # type: ignore
 #!/usr/bin/env python3
-"""Tool-calling eval for exo's OpenAI-compatible API.
+"""Tool-calling eval for nexus's OpenAI-compatible API.
 
 Tests whether models correctly:
 - Trigger tool calls when appropriate
@@ -8,7 +8,7 @@ Tests whether models correctly:
 - Handle multi-turn tool use (call -> result -> final answer)
 - Avoid calling tools when unnecessary
 
-Start exo with a model first, then run:
+Start nexus with a model first, then run:
     uv run python tool_call_eval.py --model <model-id>
     uv run python tool_call_eval.py --model <model-id> --host 10.0.0.5 --port 52415
     uv run python tool_call_eval.py --model <model-id> --repeat 3
@@ -30,8 +30,9 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-from exo_tools.client import ExoClient, ExoHttpError
-from exo_tools.harness import (
+from loguru import logger
+from nexus_tools.client import NexusClient, NexusHttpError
+from nexus_tools.harness import (
     add_common_instance_args,
     capture_cluster_snapshot,
     find_existing_instance,
@@ -44,7 +45,6 @@ from exo_tools.harness import (
     wait_for_instance_gone,
     wait_for_instance_ready,
 )
-from loguru import logger
 from transformers import AutoTokenizer
 
 # Monkey-patch for transformers 5.x compatibility
@@ -178,7 +178,7 @@ _SAMPLER_METRICS = ("gpuUsage", "temp", "sysPower", "pcpuUsage", "ecpuUsage")
 
 
 class SystemMetricsSampler:
-    def __init__(self, client: ExoClient, node_ids: list[str], interval_s: float = 1.0):
+    def __init__(self, client: NexusClient, node_ids: list[str], interval_s: float = 1.0):
         self._client = client
         self._node_ids = node_ids
         self._interval_s = interval_s
@@ -270,7 +270,7 @@ def parse_int_list(values: list[str]) -> list[int]:
 
 
 def run_one_completion(
-    client: ExoClient,
+    client: NexusClient,
     model_id: str,
     pp_hint: int,
     tg: int,
@@ -368,8 +368,8 @@ class PromptSizer:
                 )
             except ValueError:
                 # Models without a Jinja chat template (e.g. DeepSeek V4 which
-                # ships its own Python encoder). Use the exo-side V4 encoder.
-                from exo.worker.engines.mlx.deepseek_v4_encoding import (
+                # ships its own Python encoder). Use the nexus-side V4 encoder.
+                from nexus.worker.engines.mlx.deepseek_v4_encoding import (
                     encode_messages as encode_v4,
                 )
 
@@ -424,8 +424,8 @@ class PromptSizer:
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        prog="exo-bench",
-        description="Benchmark exo model throughput across placement previews.",
+        prog="nexus-bench",
+        description="Benchmark nexus model throughput across placement previews.",
     )
     add_common_instance_args(ap)
     ap.add_argument(
@@ -523,20 +523,20 @@ def main() -> int:
     else:
         logger.info(f"pp/tg mode: tandem (zip) - {len(pp_list)} pairs")
 
-    client = ExoClient(args.host, args.port, timeout_s=args.timeout)
+    client = NexusClient(args.host, args.port, timeout_s=args.timeout)
     short_id, full_model_id = resolve_model_short_id(
         client, args.model, force_download=args.force_download
     )
 
     tokenizer = load_tokenizer_for_bench(full_model_id)
     if tokenizer is None:
-        raise RuntimeError("[exo-bench] tokenizer load failed")
+        raise RuntimeError("[nexus-bench] tokenizer load failed")
 
     try:
         prompt_sizer = PromptSizer(tokenizer)
-        logger.debug(f"[exo-bench] loaded tokenizer: {full_model_id} for prompt sizer")
+        logger.debug(f"[nexus-bench] loaded tokenizer: {full_model_id} for prompt sizer")
     except Exception:
-        logger.error("[exo-bench] tokenizer usable but prompt sizing failed")
+        logger.error("[nexus-bench] tokenizer usable but prompt sizing failed")
         raise
 
     # Optionally reuse a running instance for this model
@@ -573,7 +573,7 @@ def main() -> int:
             reverse=True,
         )
 
-        logger.debug(f"exo-bench model: short_id={short_id} full_id={full_model_id}")
+        logger.debug(f"nexus-bench model: short_id={short_id} full_id={full_model_id}")
         logger.info(f"placements: {len(selected)}")
         for p in selected:
             logger.info(
@@ -629,7 +629,7 @@ def main() -> int:
                 state = client.request_json("GET", "/state")
                 for old_id in list(state.get("instances", {}).keys()):
                     logger.info(f"Deleting stale instance {old_id}")
-                    with contextlib.suppress(ExoHttpError):
+                    with contextlib.suppress(NexusHttpError):
                         client.request_json("DELETE", f"/instance/{old_id}")
                 if state.get("instances"):
                     time.sleep(2)
@@ -641,7 +641,7 @@ def main() -> int:
                 wait_for_instance_ready(client, instance_id)
             except (RuntimeError, TimeoutError) as e:
                 logger.error(f"Failed to initialize placement: {e}")
-                with contextlib.suppress(ExoHttpError):
+                with contextlib.suppress(NexusHttpError):
                     client.request_json("DELETE", f"/instance/{instance_id}")
                 continue
 
@@ -659,13 +659,13 @@ def main() -> int:
         if not args.no_system_metrics and preview is not None:
             nids = node_ids_from_instance(instance)
             sampler = SystemMetricsSampler(
-                ExoClient(args.host, args.port, timeout_s=30),
+                NexusClient(args.host, args.port, timeout_s=30),
                 nids,
                 interval_s=args.metrics_interval,
             )
             sampler.start()
 
-        def _do_one(c: ExoClient, pp: int, tg: int) -> tuple[dict[str, Any], int]:
+        def _do_one(c: NexusClient, pp: int, tg: int) -> tuple[dict[str, Any], int]:
             return run_one_completion(
                 c,
                 full_model_id,
@@ -752,7 +752,7 @@ def main() -> int:
                                 _actual_pp: int = actual_pp,
                             ) -> tuple[dict[str, Any], int]:
                                 nonlocal batch_t0
-                                c = ExoClient(
+                                c = NexusClient(
                                     args.host, args.port, timeout_s=args.timeout
                                 )
                                 if _barrier.wait() == 0:
@@ -882,7 +882,7 @@ def main() -> int:
             if created_instance and instance_id is not None:
                 try:
                     client.request_json("DELETE", f"/instance/{instance_id}")
-                except ExoHttpError as e:
+                except NexusHttpError as e:
                     if e.status != 404:
                         raise
                 wait_for_instance_gone(client, instance_id)

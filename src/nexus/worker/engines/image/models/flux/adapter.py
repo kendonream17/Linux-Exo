@@ -9,17 +9,17 @@ from mflux.models.flux.model.flux_text_encoder.prompt_encoder import PromptEncod
 from mflux.models.flux.model.flux_transformer.transformer import Transformer
 from mflux.models.flux.variants.txt2img.flux import Flux1
 
-from exo.worker.engines.image.config import ImageModelConfig
-from exo.worker.engines.image.models.base import (
+from nexus.worker.engines.image.config import ImageModelConfig
+from nexus.worker.engines.image.models.base import (
     ModelAdapter,
     PromptData,
     RotaryEmbeddings,
 )
-from exo.worker.engines.image.models.flux.wrappers import (
+from nexus.worker.engines.image.models.flux.wrappers import (
     FluxJointBlockWrapper,
     FluxSingleBlockWrapper,
 )
-from exo.worker.engines.image.pipeline.block_wrapper import (
+from nexus.worker.engines.image.pipeline.block_wrapper import (
     JointBlockWrapper,
     SingleBlockWrapper,
 )
