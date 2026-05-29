@@ -1,3 +1,4 @@
+# pyright: reportArgumentType=false
 import pytest
 
 from nexus.api.adapters import chat_completions

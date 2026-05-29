@@ -41,6 +41,7 @@ nexus = "nexus.main:main"
 [dependency-groups]
 dev = [
   "basedpyright>=1.29.0",
+  "nexus-tools",
   "pyinstaller>=6.17.0",
   "playwright>=1.52.0",
   "pytest>=8.4.0",
@@ -61,16 +62,28 @@ mlx = [
   "torchaudio==2.10.0; sys_platform == 'linux'",
   "torchvision==0.25.0; sys_platform == 'linux'",
 ]
-mlx-cpu = ["nexus[mlx]", "mlx-cpu==0.31.2; sys_platform == 'linux'"]
+mlx-cpu = [
+  "nexus[mlx]",
+  "mlx-cpu==0.31.2; sys_platform == 'linux'",
+  "torch==2.10.0; sys_platform == 'linux'",
+  "torchaudio==2.10.0; sys_platform == 'linux'",
+  "torchvision==0.25.0; sys_platform == 'linux'",
+]
 mlx-cuda12 = [
   "nexus[mlx]",
   "mlx-cuda-12==0.32.0; sys_platform == 'linux'",
   "nvidia-ml-py>=13.595.45",
+  "torch==2.10.0; sys_platform == 'linux'",
+  "torchaudio==2.10.0; sys_platform == 'linux'",
+  "torchvision==0.25.0; sys_platform == 'linux'",
 ]
 mlx-cuda13 = [
   "nexus[mlx]",
   "mlx-cuda-13==0.32.0; sys_platform == 'linux'",
   "nvidia-ml-py>=13.595.45",
+  "torch==2.10.0; sys_platform == 'linux'",
+  "torchaudio==2.10.0; sys_platform == 'linux'",
+  "torchvision==0.25.0; sys_platform == 'linux'",
 ]
 
 ###
@@ -82,6 +95,7 @@ members = ["rust/nexus_pyo3_bindings", "bench", "tools"]
 
 [tool.uv.sources]
 nexus-pyo3-bindings = { workspace = true }
+nexus-tools = { workspace = true }
 mlx-lm = { git = "https://github.com/rltakashige/mlx-lm", branch = "leo/deepseek-v4" }
 mflux = { git = "https://github.com/evanev7/mflux", branch = "exo2" }
 torch = [
@@ -251,5 +265,5 @@ pythonpath = "."
 asyncio_mode = "auto"
 markers = ["slow: marks tests as slow (deselected by default)"]
 env = ["NEXUS_TESTS=1"]
-addopts = "-m 'not slow' --ignore=tests"
+addopts = "-m 'not slow' --import-mode=importlib --ignore=tests --ignore=tmp"
 filterwarnings = ["ignore:builtin type Swig:DeprecationWarning"]

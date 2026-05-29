@@ -1,3 +1,6 @@
+# pyright: reportMissingParameterType=false, reportUnknownParameterType=false, reportUnknownArgumentType=false, reportUnknownMemberType=false, reportUnknownLambdaType=false
+from pathlib import Path
+
 from nexus.utils import llama_cpp
 
 
@@ -50,3 +53,18 @@ def test_rpc_server_manager_starts_and_stops(monkeypatch) -> None:
 
     manager.stop()
     assert created[0].terminated is True
+
+
+def test_rpc_server_binary_falls_back_to_nexus_build_output(
+    monkeypatch, tmp_path: Path
+) -> None:
+    built_binary = tmp_path / "build" / "bin" / "rpc-server"
+    built_binary.parent.mkdir(parents=True)
+    built_binary.write_text("")
+
+    monkeypatch.delenv("NEXUS_LLAMA_CPP_RPC_SERVER", raising=False)
+    monkeypatch.setattr(llama_cpp.shutil, "which", lambda _name: None)
+    monkeypatch.setattr(llama_cpp, "NEXUS_LLAMA_CPP_RPC_SERVER", tmp_path / "bin" / "rpc-server")
+    monkeypatch.setattr(llama_cpp, "NEXUS_LLAMA_CPP_BUILD_RPC_SERVER", built_binary)
+
+    assert llama_cpp.llama_rpc_server_binary() == str(built_binary)

@@ -300,6 +300,26 @@
       </svg>
       <span class="hidden sm:inline">Integrations</span>
     </a>
+    <a
+      href="/#/model-studio"
+      class="text-xs md:text-sm text-white/70 hover:text-nexus-yellow transition-colors tracking-wider uppercase flex items-center gap-1.5 md:gap-2 cursor-pointer"
+      title="Test and compare local models"
+    >
+      <svg
+        class="w-4 h-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 4h16v12H5.17L4 17.17V4z" />
+        <path d="M8 9h8" />
+        <path d="M8 13h5" />
+      </svg>
+      <span class="hidden sm:inline">Studio</span>
+    </a>
     {#if showAdvanced}
       <a
         href="/#/advanced"

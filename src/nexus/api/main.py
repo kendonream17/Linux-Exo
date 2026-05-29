@@ -2,10 +2,13 @@ import base64
 import contextlib
 import hashlib
 import json
+import os
 import random
 import re
+import shlex
 import shutil
 import socket
+import subprocess
 import time
 from collections.abc import AsyncGenerator, Awaitable, Callable, Iterable
 from datetime import datetime, timezone
@@ -16,8 +19,9 @@ from urllib.parse import urlparse
 from uuid import uuid4
 
 import anyio
+import httpx
 import psutil
-from anyio import BrokenResourceError, ClosedResourceError
+from anyio import BrokenResourceError, ClosedResourceError, to_thread
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
@@ -81,6 +85,7 @@ from nexus.api.types import (
     GgufDownloadJobResponse,
     GgufFileInfo,
     GgufFilesResponse,
+    GgufRuntimeResponse,
     HuggingFaceSearchResult,
     ImageData,
     ImageEditsTaskParams,
@@ -92,12 +97,19 @@ from nexus.api.types import (
     ImageSize,
     InstanceLinkBody,
     InstanceLinkResponse,
+    LegacyGgufFileInfo,
+    LegacyGgufFilesResponse,
+    LlamaCppCommandResponse,
+    LlamaCppStatusResponse,
     ModelList,
     ModelListModel,
     NetworkAddressesResponse,
     PlaceInstanceParams,
     PlacementPreview,
     PlacementPreviewResponse,
+    RegisterGgufModelParams,
+    RunGgufModelParams,
+    RunGgufModelResponse,
     StartDownloadParams,
     StartDownloadResponse,
     ToolCall,
@@ -232,11 +244,38 @@ from nexus.shared.types.worker.shards import Sharding
 from nexus.utils.banner import print_startup_banner
 from nexus.utils.channels import Receiver, Sender, channel
 from nexus.utils.disk_event_log import DiskEventLog
+from nexus.utils.llama_cpp import (
+    NEXUS_LLAMA_CPP_BIN_DIR,
+    NEXUS_LLAMA_CPP_RPC_SERVER,
+    LlamaCppRpcServerManager,
+    llama_cli_binary,
+    llama_rpc_server_binary,
+    llama_server_binary,
+)
 from nexus.utils.power_sampler import PowerSampler
 from nexus.utils.task_group import TaskGroup
 
 _API_EVENT_LOG_DIR = NEXUS_EVENT_LOG_DIR / "api"
 ONBOARDING_COMPLETE_FILE = NEXUS_CACHE_HOME / "onboarding_complete"
+LEGACY_EXO_MODELS_DIR = Path.home() / ".local/share/exo/models"
+LLAMA_CPP_INSTALL_COMMAND = "sudo apt-get install -y llama.cpp"
+LLAMA_CPP_RPC_INSTALL_COMMAND = (
+    "sudo apt-get install -y git cmake build-essential libcurl4-openssl-dev && "
+    "git clone --depth 1 https://github.com/ggml-org/llama.cpp.git "
+    "$HOME/.cache/nexus/llama_cpp/source && "
+    "cmake -S $HOME/.cache/nexus/llama_cpp/source "
+    "-B $HOME/.cache/nexus/llama_cpp/build -DGGML_RPC=ON "
+    "-DCMAKE_BUILD_TYPE=Release && "
+    "cmake --build $HOME/.cache/nexus/llama_cpp/build "
+    "--target rpc-server -j$(nproc)"
+)
+LLAMA_CPP_PRESET_ARGS: dict[str, list[str]] = {
+    "safe_cpu": ["--threads", "4", "--ctx-size", "2048"],
+    "fast_cpu": ["--threads", str(os.cpu_count() or 4), "--ctx-size", "4096"],
+    "large_context": ["--threads", "4", "--ctx-size", "8192"],
+    "low_memory": ["--threads", "2", "--ctx-size", "2048", "--batch-size", "128"],
+    "custom": [],
+}
 
 
 def _normalize_hf_repo_id(value: str) -> str:
@@ -266,11 +305,54 @@ def _safe_gguf_model_id(repo_id: str, filename: str) -> ModelId:
     return ModelId(f"{repo_id}/{safe_stem}")
 
 
+def _safe_local_gguf_model_id(path: Path) -> ModelId:
+    safe_stem = re.sub(r"[^A-Za-z0-9_.-]+", "-", path.stem).strip("-")
+    if not safe_stem:
+        safe_stem = "model"
+    digest = hashlib.sha1(str(path).encode()).hexdigest()[:8]
+    return ModelId(f"local/{safe_stem}-{digest}")
+
+
+def _hf_sibling_filename(sibling: object) -> str | None:
+    filename: object = getattr(sibling, "rfilename", None)
+    return filename if isinstance(filename, str) else None
+
+
+def _hf_sibling_size(sibling: object) -> int | None:
+    size: object = getattr(sibling, "size", None)
+    return size if isinstance(size, int) else None
+
+
+def _hf_model_siblings(info: object) -> Iterable[object]:
+    siblings: object = getattr(info, "siblings", ())
+    return cast(Iterable[object], siblings) if isinstance(siblings, Iterable) else ()
+
+
 def _model_list_model_from_card(card: ModelCard) -> ModelListModel:
     path = None
+    backend = card.backend
+    backend_available = True
+    status = "registered" if card.is_custom else ""
+    status_detail = ""
     if card.family == "gguf":
-        gguf = model_cards._find_local_gguf(card.model_id)
+        backend = "llama_cpp"
+        backend_available = llama_server_binary() is not None
+        gguf = model_cards._find_local_gguf(  # pyright: ignore[reportPrivateUsage]
+            card.model_id
+        )
         path = str(gguf) if gguf is not None else None
+        if path is None:
+            path = card.gguf_path or None
+        path_exists = path is not None and Path(path).exists()
+        if not path_exists:
+            status = "missing_file"
+            status_detail = f"GGUF file not found for {card.model_id}"
+        elif not backend_available:
+            status = "missing_runtime"
+            status_detail = "Install llama.cpp and ensure llama-server is on PATH"
+        else:
+            status = "runnable"
+            status_detail = f"Ready to launch with llama.cpp from {path}"
     return ModelListModel(
         id=card.model_id,
         hugging_face_id=card.model_id,
@@ -288,6 +370,10 @@ def _model_list_model_from_card(card: ModelCard) -> ModelListModel:
         reasoning_dialect=card.reasoning_dialect,
         context_length=card.context_length,
         path=path,
+        backend=backend,
+        backend_available=backend_available,
+        status=status,
+        status_detail=status_detail,
     )
 
 
@@ -338,6 +424,7 @@ class API:
         self.last_completed_election: int = 0
         self.port = port
         self._sent_image_hashes: set[str] = set()
+        self._llama_rpc = LlamaCppRpcServerManager()
 
         self.paused: bool = False
         self.paused_ev: anyio.Event = anyio.Event()
@@ -440,10 +527,20 @@ class API:
         self.app.get("/models")(self.get_models)
         self.app.get("/v1/models")(self.get_models)
         self.app.post("/models/add")(self.add_custom_model)
+        self.app.post("/models/register-gguf")(self.register_gguf_model)
+        self.app.get("/models/legacy-gguf-files")(self.get_legacy_gguf_files)
         self.app.get("/models/gguf-files")(self.get_gguf_files)
         self.app.post("/models/download-gguf")(self.download_gguf_model)
         self.app.get("/models/gguf-downloads/{job_id}")(self.get_gguf_download_job)
+        self.app.get("/models/{model_id:path}/runtime")(self.get_gguf_runtime)
+        self.app.post("/models/{model_id:path}/run")(self.run_gguf_model)
+        self.app.delete("/models/{model_id:path}/run")(self.stop_gguf_model)
         self.app.get("/network/addresses")(self.get_network_addresses)
+        self.app.get("/llama-cpp/status")(self.get_llama_cpp_status)
+        self.app.post("/llama-cpp/install")(self.install_llama_cpp)
+        self.app.post("/llama-cpp/install-rpc")(self.install_llama_cpp_rpc)
+        self.app.post("/llama-cpp/start-rpc")(self.start_llama_cpp_rpc)
+        self.app.post("/llama-cpp/stop-rpc")(self.stop_llama_cpp_rpc)
         self.app.delete("/models/custom/{model_id:path}")(self.delete_custom_model)
         self.app.get("/models/search")(self.search_models)
         self.app.post("/v1/chat/completions", response_model=None)(
@@ -1884,6 +1981,85 @@ class API:
 
         return _model_list_model_from_card(card.model_copy(update={"is_custom": True}))
 
+    async def register_gguf_model(
+        self, payload: RegisterGgufModelParams
+    ) -> ModelListModel:
+        """Register an existing local GGUF file without moving or copying it."""
+        source = Path(payload.path).expanduser()
+        try:
+            resolved_source = source.resolve(strict=True)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail="GGUF file not found") from exc
+
+        if not resolved_source.is_file():
+            raise HTTPException(status_code=400, detail="Path must be a file")
+        if resolved_source.suffix.lower() != ".gguf":
+            raise HTTPException(status_code=400, detail="Path must point to a .gguf file")
+
+        try:
+            with resolved_source.open("rb") as file:
+                file.read(1)
+        except OSError as exc:
+            raise HTTPException(
+                status_code=400, detail=f"GGUF file is not readable: {exc}"
+            ) from exc
+
+        model_id = payload.model_id or _safe_local_gguf_model_id(resolved_source)
+        model_dir = NEXUS_DEFAULT_MODELS_DIR / model_id.normalize()
+        model_dir.mkdir(parents=True, exist_ok=True)
+        linked_path = model_dir / resolved_source.name
+        if linked_path.exists() or linked_path.is_symlink():
+            try:
+                existing_target = linked_path.resolve(strict=True)
+            except FileNotFoundError:
+                linked_path.unlink()
+            else:
+                if existing_target != resolved_source:
+                    raise HTTPException(
+                        status_code=409,
+                        detail=(
+                            f"Model id {model_id} already points to "
+                            f"{existing_target}"
+                        ),
+                    )
+        if not linked_path.exists():
+            linked_path.symlink_to(resolved_source)
+
+        size_bytes = resolved_source.stat().st_size
+        card = model_cards._local_gguf_model_card(  # pyright: ignore[reportPrivateUsage]
+            model_id=model_id,
+            gguf_path=linked_path,
+            size_bytes=size_bytes,
+        )
+        await card.save_to_custom_dir()
+        model_cards.card_cache.cc[card.model_id] = card
+        await self.command_sender.send(
+            ForwarderCommand(
+                origin=self._system_id,
+                command=AddCustomModelCard(model_card=card),
+            )
+        )
+        return _model_list_model_from_card(card)
+
+    async def get_legacy_gguf_files(self) -> LegacyGgufFilesResponse:
+        files: list[LegacyGgufFileInfo] = []
+        if LEGACY_EXO_MODELS_DIR.exists():
+            for path in sorted(LEGACY_EXO_MODELS_DIR.rglob("*.gguf")):
+                if not path.is_file() or ".partial" in path.name:
+                    continue
+                resolved_path = path.resolve()
+                files.append(
+                    LegacyGgufFileInfo(
+                        path=str(resolved_path),
+                        size_bytes=resolved_path.stat().st_size,
+                        suggested_model_id=_safe_local_gguf_model_id(resolved_path),
+                    )
+                )
+        return LegacyGgufFilesResponse(
+            root=str(LEGACY_EXO_MODELS_DIR),
+            files=files,
+        )
+
     async def get_gguf_files(self, repo_id: str = Query(...)) -> GgufFilesResponse:
         """List GGUF files in a Hugging Face repo for the simple local download flow."""
         try:
@@ -1895,24 +2071,26 @@ class API:
             from huggingface_hub import model_info
 
             info = model_info(resolved_repo, files_metadata=True)
+            siblings_iter = _hf_model_siblings(info)
             siblings = sorted(
                 (
-                    sibling
-                    for sibling in info.siblings
-                    if sibling.rfilename.lower().endswith(".gguf")
+                    (filename, _hf_sibling_size(sibling))
+                    for sibling in siblings_iter
+                    if (filename := _hf_sibling_filename(sibling)) is not None
+                    and filename.lower().endswith(".gguf")
                 ),
-                key=lambda sibling: sibling.rfilename.lower(),
+                key=lambda item: item[0].lower(),
             )
             return [
                 GgufFileInfo(
-                    filename=sibling.rfilename,
-                    size_bytes=getattr(sibling, "size", None),
+                    filename=filename,
+                    size_bytes=size_bytes,
                 )
-                for sibling in siblings
+                for filename, size_bytes in siblings
             ]
 
         try:
-            files = await anyio.to_thread.run_sync(_list_files)
+            files = await to_thread.run_sync(_list_files)
         except Exception as exc:
             raise HTTPException(
                 status_code=400, detail=f"Failed to list GGUF files: {exc}"
@@ -1986,6 +2164,8 @@ class API:
             hostname = socket.gethostname()
             for info in socket.getaddrinfo(hostname, self.port, type=socket.SOCK_STREAM):
                 ip = info[4][0]
+                if not isinstance(ip, str):
+                    continue
                 if ":" in ip or ip.startswith("127."):
                     continue
                 origins.add(f"http://{ip}:{self.port}")
@@ -1994,13 +2174,421 @@ class API:
 
         return NetworkAddressesResponse(port=self.port, origins=sorted(origins))
 
+    def _instance_for_model(self, model_id: ModelId) -> tuple[InstanceId, Instance] | None:
+        for instance_id, instance in self.state.instances.items():
+            if instance.shard_assignments.model_id == model_id:
+                return instance_id, instance
+        return None
+
+    @staticmethod
+    def _llama_preset_args(payload: RunGgufModelParams) -> list[str]:
+        return [
+            *LLAMA_CPP_PRESET_ARGS[payload.preset],
+            *shlex.split(payload.custom_args),
+        ]
+
+    async def _gguf_runtime_response(
+        self,
+        model_id: ModelId,
+        payload: RunGgufModelParams | None = None,
+        *,
+        last_launch_error: str = "",
+    ) -> GgufRuntimeResponse:
+        card = await ModelCard.load(model_id)
+        model = _model_list_model_from_card(card)
+        payload = payload or RunGgufModelParams()
+        instance_entry = self._instance_for_model(model_id)
+        instance_id = str(instance_entry[0]) if instance_entry is not None else None
+        server_binary = llama_server_binary()
+        runtime_args = self._llama_preset_args(payload)
+        has_worker = bool(list(self.state.topology.list_nodes()))
+        command = []
+        if server_binary is not None and model.path is not None:
+            command = [
+                server_binary,
+                "-m",
+                model.path,
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "<assigned-port>",
+                *runtime_args,
+            ]
+
+        readiness = model.status or "registered"
+        readiness_detail = model.status_detail or "Registered in Nexus"
+        runnable = readiness == "runnable"
+        if instance_id is not None:
+            readiness = "running"
+            readiness_detail = f"Running as instance {instance_id}"
+            runnable = True
+        elif model.family != "gguf":
+            readiness = "unsupported"
+            readiness_detail = "This workflow only supports GGUF models"
+            runnable = False
+        elif model.path is None or not Path(model.path).exists():
+            readiness = "missing_file"
+            readiness_detail = model.status_detail or "The registered GGUF file is missing"
+            runnable = False
+        elif server_binary is None:
+            readiness = "missing_llama_server"
+            readiness_detail = "Install llama.cpp so llama-server is available"
+            runnable = False
+        elif not has_worker:
+            readiness = "no_worker"
+            readiness_detail = (
+                "No Nexus worker is connected. Start Nexus without --no-worker to "
+                "launch local GGUF models."
+            )
+            runnable = False
+
+        return GgufRuntimeResponse(
+            model=model,
+            instance_id=instance_id,
+            running=instance_id is not None,
+            runnable=runnable,
+            readiness=readiness,
+            readiness_detail=readiness_detail,
+            llama_server_path=server_binary,
+            rpc_server_path=llama_rpc_server_binary(),
+            command=command,
+            preset=payload.preset,
+            preset_args=LLAMA_CPP_PRESET_ARGS[payload.preset],
+            custom_args=payload.custom_args,
+            last_launch_error=last_launch_error,
+        )
+
+    async def get_gguf_runtime(
+        self, model_id: ModelId, preset: str = "safe_cpu", custom_args: str = ""
+    ) -> GgufRuntimeResponse:
+        try:
+            payload = RunGgufModelParams.model_validate(
+                {"preset": preset, "custom_args": custom_args}
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return await self._gguf_runtime_response(model_id, payload)
+
+    async def run_gguf_model(
+        self, model_id: ModelId, payload: RunGgufModelParams
+    ) -> RunGgufModelResponse:
+        runtime = await self._gguf_runtime_response(model_id, payload)
+        if runtime.running:
+            return RunGgufModelResponse(
+                ok=True,
+                message=f"{model_id} is already running.",
+                runtime=runtime,
+            )
+        if not runtime.runnable:
+            return RunGgufModelResponse(
+                ok=False,
+                message=runtime.readiness_detail,
+                runtime=runtime,
+            )
+
+        try:
+            instance = await self.get_placement(
+                model_id=model_id,
+                sharding=Sharding.Pipeline,
+                instance_meta=InstanceMeta.MlxRing,
+                min_nodes=1,
+                backend_preference=BackendName.LlamaCpp,
+                placement_policy=PlacementPolicy.Compatibility,
+            )
+        except HTTPException as exc:
+            runtime = await self._gguf_runtime_response(
+                model_id, payload, last_launch_error=str(exc.detail)
+            )
+            return RunGgufModelResponse(
+                ok=False,
+                message=f"Failed to place llama.cpp instance: {exc.detail}",
+                runtime=runtime,
+            )
+
+        if not isinstance(instance, LlamaCppRpcInstance):
+            runtime = await self._gguf_runtime_response(
+                model_id,
+                payload,
+                last_launch_error="Placement did not return a llama.cpp instance",
+            )
+            return RunGgufModelResponse(
+                ok=False,
+                message="Placement did not return a llama.cpp instance.",
+                runtime=runtime,
+            )
+
+        instance = instance.model_copy(
+            update={"llama_server_extra_args": self._llama_preset_args(payload)}
+        )
+        command = CreateInstance(instance=instance)
+        await self._send(command)
+        runtime = await self._gguf_runtime_response(model_id, payload)
+        runtime = runtime.model_copy(
+            update={
+                "instance_id": str(instance.instance_id),
+                "running": True,
+                "readiness": "launching",
+                "readiness_detail": f"Launch command queued for {model_id}",
+            }
+        )
+        return RunGgufModelResponse(
+            ok=True,
+            message=f"Launch command queued for {model_id}.",
+            command_id=command.command_id,
+            runtime=runtime,
+        )
+
+    async def stop_gguf_model(self, model_id: ModelId) -> RunGgufModelResponse:
+        instance_entry = self._instance_for_model(model_id)
+        runtime = await self._gguf_runtime_response(model_id)
+        if instance_entry is None:
+            return RunGgufModelResponse(
+                ok=True,
+                message=f"{model_id} is not running.",
+                runtime=runtime,
+            )
+        instance_id, _instance = instance_entry
+        command = DeleteInstance(instance_id=instance_id)
+        await self._send(command)
+        runtime = runtime.model_copy(
+            update={
+                "running": False,
+                "readiness": "registered",
+                "readiness_detail": f"Stop command queued for {model_id}",
+            }
+        )
+        return RunGgufModelResponse(
+            ok=True,
+            message=f"Stop command queued for {model_id}.",
+            command_id=command.command_id,
+            runtime=runtime,
+        )
+
+    def get_llama_cpp_status(self) -> LlamaCppStatusResponse:
+        endpoint = self._llama_rpc.endpoint
+        if endpoint is None:
+            for caps in self.state.node_capabilities.values():
+                if caps.llama_rpc_endpoint is not None:
+                    endpoint = caps.llama_rpc_endpoint
+                    break
+        rpc_endpoint = f"{endpoint.ip}:{endpoint.port}" if endpoint is not None else None
+        rpc_running = self._llama_rpc.running or rpc_endpoint is not None
+        return LlamaCppStatusResponse(
+            llama_server_path=llama_server_binary(),
+            llama_cli_path=llama_cli_binary(),
+            rpc_server_path=llama_rpc_server_binary(),
+            rpc_running=rpc_running,
+            rpc_endpoint=rpc_endpoint,
+            rpc_cache_enabled=self._llama_rpc.cache_enabled,
+            error=self._llama_rpc.error,
+            apt_available=shutil.which("apt-get") is not None
+            or shutil.which("apt") is not None,
+            install_command=LLAMA_CPP_INSTALL_COMMAND,
+            rpc_install_command=LLAMA_CPP_RPC_INSTALL_COMMAND,
+        )
+
+    async def install_llama_cpp(self) -> LlamaCppCommandResponse:
+        if shutil.which("apt-get") is None:
+            return LlamaCppCommandResponse(
+                ok=False,
+                message="Unsupported package manager. Install llama.cpp manually.",
+                status=self.get_llama_cpp_status(),
+            )
+        if shutil.which("sudo") is None:
+            return LlamaCppCommandResponse(
+                ok=False,
+                message="sudo not found. Run the manual install command as root.",
+                status=self.get_llama_cpp_status(),
+            )
+
+        command = ["sudo", "-n", "apt-get", "install", "-y", "llama.cpp"]
+
+        def _run_install() -> subprocess.CompletedProcess[str]:
+            return subprocess.run(
+                command,
+                capture_output=True,
+                text=True,
+                timeout=300,
+                check=False,
+            )
+
+        try:
+            result = await to_thread.run_sync(_run_install)
+        except subprocess.TimeoutExpired as exc:
+            return LlamaCppCommandResponse(
+                ok=False,
+                message="Timed out installing llama.cpp.",
+                command=command,
+                return_code=None,
+                stdout=exc.stdout if isinstance(exc.stdout, str) else "",
+                stderr=exc.stderr if isinstance(exc.stderr, str) else "",
+                status=self.get_llama_cpp_status(),
+            )
+
+        ok = result.returncode == 0
+        return LlamaCppCommandResponse(
+            ok=ok,
+            message=(
+                "llama.cpp installed."
+                if ok
+                else "Failed to install llama.cpp. Run the manual command in a terminal."
+            ),
+            command=command,
+            return_code=result.returncode,
+            stdout=result.stdout,
+            stderr=result.stderr,
+            status=self.get_llama_cpp_status(),
+        )
+
+    async def install_llama_cpp_rpc(self) -> LlamaCppCommandResponse:
+        required = ("git", "cmake", "apt-get", "sudo")
+        missing = [name for name in required if shutil.which(name) is None]
+        if missing:
+            return LlamaCppCommandResponse(
+                ok=False,
+                message=(
+                    "Missing required install tools: "
+                    + ", ".join(missing)
+                    + ". Run the manual command in a terminal."
+                ),
+                manual_command=LLAMA_CPP_RPC_INSTALL_COMMAND,
+                status=self.get_llama_cpp_status(),
+            )
+
+        source_dir = NEXUS_CACHE_HOME / "llama_cpp" / "source"
+        build_dir = NEXUS_CACHE_HOME / "llama_cpp" / "build"
+        binary_candidates = (
+            build_dir / "bin" / "rpc-server",
+            build_dir / "tools" / "rpc" / "rpc-server",
+        )
+        commands = [
+            ["sudo", "-n", "apt-get", "install", "-y", "git", "cmake", "build-essential", "libcurl4-openssl-dev"],
+            (
+                ["git", "-C", str(source_dir), "pull", "--ff-only"]
+                if source_dir.exists()
+                else [
+                    "git",
+                    "clone",
+                    "--depth",
+                    "1",
+                    "https://github.com/ggml-org/llama.cpp.git",
+                    str(source_dir),
+                ]
+            ),
+            [
+                "cmake",
+                "-S",
+                str(source_dir),
+                "-B",
+                str(build_dir),
+                "-DGGML_RPC=ON",
+                "-DCMAKE_BUILD_TYPE=Release",
+            ],
+            [
+                "cmake",
+                "--build",
+                str(build_dir),
+                "--target",
+                "rpc-server",
+                f"-j{os.cpu_count() or 1}",
+            ],
+        ]
+
+        def _run_install() -> tuple[bool, list[str], int, str, str]:
+            stdout_parts: list[str] = []
+            stderr_parts: list[str] = []
+            for command in commands:
+                result = subprocess.run(
+                    command,
+                    capture_output=True,
+                    text=True,
+                    timeout=900,
+                    check=False,
+                )
+                stdout_parts.append(result.stdout)
+                stderr_parts.append(result.stderr)
+                if result.returncode != 0:
+                    return (
+                        False,
+                        command,
+                        result.returncode,
+                        "".join(stdout_parts),
+                        "".join(stderr_parts),
+                    )
+            built_binary = next((path for path in binary_candidates if path.exists()), None)
+            if built_binary is None:
+                return (
+                    False,
+                    commands[-1],
+                    1,
+                    "".join(stdout_parts),
+                    "".join(stderr_parts)
+                    + "Built rpc-server binary was not found in expected locations.",
+                )
+            NEXUS_LLAMA_CPP_BIN_DIR.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(built_binary, NEXUS_LLAMA_CPP_RPC_SERVER)
+            NEXUS_LLAMA_CPP_RPC_SERVER.chmod(0o755)
+            return (True, commands[-1], 0, "".join(stdout_parts), "".join(stderr_parts))
+
+        try:
+            ok, command, return_code, stdout, stderr = await to_thread.run_sync(
+                _run_install
+            )
+        except subprocess.TimeoutExpired as exc:
+            return LlamaCppCommandResponse(
+                ok=False,
+                message="Timed out building llama.cpp rpc-server.",
+                manual_command=LLAMA_CPP_RPC_INSTALL_COMMAND,
+                return_code=None,
+                stdout=exc.stdout if isinstance(exc.stdout, str) else "",
+                stderr=exc.stderr if isinstance(exc.stderr, str) else "",
+                status=self.get_llama_cpp_status(),
+            )
+
+        return LlamaCppCommandResponse(
+            ok=ok,
+            message=(
+                f"rpc-server installed at {NEXUS_LLAMA_CPP_RPC_SERVER}."
+                if ok
+                else "Failed to build rpc-server. Run the manual command in a terminal."
+            ),
+            command=command,
+            manual_command=LLAMA_CPP_RPC_INSTALL_COMMAND,
+            return_code=return_code,
+            stdout=stdout,
+            stderr=stderr,
+            status=self.get_llama_cpp_status(),
+        )
+
+    async def start_llama_cpp_rpc(self) -> LlamaCppCommandResponse:
+        endpoint = await to_thread.run_sync(self._llama_rpc.ensure_running)
+        status = self.get_llama_cpp_status()
+        if endpoint is None:
+            return LlamaCppCommandResponse(
+                ok=False,
+                message=self._llama_rpc.error or "Failed to start llama.cpp rpc-server.",
+                status=status,
+            )
+        return LlamaCppCommandResponse(
+            ok=True,
+            message=f"llama.cpp rpc-server running at {endpoint.ip}:{endpoint.port}.",
+            status=status,
+        )
+
+    async def stop_llama_cpp_rpc(self) -> LlamaCppCommandResponse:
+        await to_thread.run_sync(self._llama_rpc.stop)
+        return LlamaCppCommandResponse(
+            ok=True,
+            message="llama.cpp rpc-server stopped.",
+            status=self.get_llama_cpp_status(),
+        )
+
     async def _run_gguf_download_job(
         self, job_id: str, payload: DownloadGgufModelParams
     ) -> None:
-        import httpx
         from huggingface_hub import hf_hub_url, model_info
 
-        def update(**values: Any) -> None:
+        def update(**values: object) -> None:
             self._gguf_download_jobs[job_id] = self._gguf_download_jobs[
                 job_id
             ].model_copy(update=values)
@@ -2010,17 +2598,19 @@ class API:
             filename = payload.filename
             total_bytes: int | None = None
             if filename is None or total_bytes is None:
-                info = await anyio.to_thread.run_sync(
+                info: object = await to_thread.run_sync(
                     lambda: model_info(repo_id, files_metadata=True)
                 )
-                gguf_siblings = sorted(
-                    [
-                        sibling
-                        for sibling in info.siblings
-                        if sibling.rfilename.lower().endswith(".gguf")
-                    ],
-                    key=lambda sibling: sibling.rfilename.lower(),
-                )
+                gguf_siblings: list[tuple[str, int | None]] = []
+                for sibling in _hf_model_siblings(info):
+                    sibling_filename = _hf_sibling_filename(sibling)
+                    if sibling_filename is None:
+                        continue
+                    if sibling_filename.lower().endswith(".gguf"):
+                        gguf_siblings.append(
+                            (sibling_filename, _hf_sibling_size(sibling))
+                        )
+                gguf_siblings.sort(key=lambda item: item[0].lower())
                 if not gguf_siblings:
                     raise ValueError(f"No .gguf files found in {repo_id}")
                 if filename is None:
@@ -2028,14 +2618,12 @@ class API:
                         raise ValueError(
                             "This repo has multiple .gguf files. Pick one from the list."
                         )
-                    filename = gguf_siblings[0].rfilename
-                for sibling in gguf_siblings:
-                    if sibling.rfilename == filename:
-                        total_bytes = getattr(sibling, "size", None)
+                    filename = gguf_siblings[0][0]
+                for sibling_filename, sibling_size in gguf_siblings:
+                    if sibling_filename == filename:
+                        total_bytes = sibling_size
                         break
 
-            if filename is None:
-                raise ValueError("No .gguf file selected")
             if not filename.lower().endswith(".gguf"):
                 raise ValueError("Selected file must be .gguf")
 
@@ -2061,7 +2649,14 @@ class API:
             ) as client, client.stream("GET", url) as response:
                 response.raise_for_status()
                 if total_bytes is None:
-                    content_length = response.headers.get("content-length")
+                    content_length_obj: object = response.headers.get(  # pyright: ignore[reportAny]
+                        "content-length"
+                    )
+                    content_length = (
+                        content_length_obj
+                        if isinstance(content_length_obj, str)
+                        else None
+                    )
                     total_bytes = int(content_length) if content_length else None
                     update(total_bytes=total_bytes)
                 with partial_path.open("wb") as file:
@@ -2076,7 +2671,7 @@ class API:
 
             shutil.move(str(partial_path), str(final_path))
             size_bytes = final_path.stat().st_size
-            card = model_cards._local_gguf_model_card(
+            card = model_cards._local_gguf_model_card(  # pyright: ignore[reportPrivateUsage]
                 model_id=model_id,
                 gguf_path=final_path,
                 size_bytes=size_bytes,

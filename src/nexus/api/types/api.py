@@ -50,6 +50,10 @@ class ModelListModel(BaseModel):
     capabilities: list[str] = Field(default_factory=list)
     reasoning_dialect: ReasoningDialect = "none"
     path: str | None = None
+    backend: str = Field(default="")
+    backend_available: bool = Field(default=False)
+    status: str = Field(default="")
+    status_detail: str = Field(default="")
 
 
 class ModelList(BaseModel):
@@ -258,6 +262,29 @@ class DownloadGgufModelParams(BaseModel):
     model_id: ModelId | None = None
 
 
+class RegisterGgufModelParams(BaseModel):
+    path: str
+    model_id: ModelId | None = None
+
+
+class RunGgufModelParams(BaseModel):
+    preset: Literal["safe_cpu", "fast_cpu", "large_context", "low_memory", "custom"] = (
+        "safe_cpu"
+    )
+    custom_args: str = ""
+
+
+class LegacyGgufFileInfo(BaseModel):
+    path: str
+    size_bytes: int
+    suggested_model_id: ModelId
+
+
+class LegacyGgufFilesResponse(BaseModel):
+    root: str
+    files: list[LegacyGgufFileInfo]
+
+
 class DownloadGgufModelResponse(BaseModel):
     job_id: str
     repo_id: str
@@ -281,6 +308,54 @@ class GgufDownloadJobResponse(BaseModel):
 class NetworkAddressesResponse(BaseModel):
     port: int
     origins: list[str]
+
+
+class LlamaCppStatusResponse(BaseModel):
+    llama_server_path: str | None = None
+    llama_cli_path: str | None = None
+    rpc_server_path: str | None = None
+    rpc_running: bool = False
+    rpc_endpoint: str | None = None
+    rpc_cache_enabled: bool = False
+    error: str | None = None
+    apt_available: bool = False
+    install_command: str = "sudo apt-get install -y llama.cpp"
+    rpc_install_command: str = "Build rpc-server from https://github.com/ggml-org/llama.cpp"
+
+
+class LlamaCppCommandResponse(BaseModel):
+    ok: bool
+    message: str
+    command: list[str] = Field(default_factory=list)
+    manual_command: str = "sudo apt-get install -y llama.cpp"
+    return_code: int | None = None
+    stdout: str = ""
+    stderr: str = ""
+    status: LlamaCppStatusResponse | None = None
+
+
+class GgufRuntimeResponse(BaseModel):
+    model: ModelListModel
+    instance_id: str | None = None
+    running: bool = False
+    runnable: bool = False
+    readiness: str
+    readiness_detail: str
+    llama_server_path: str | None = None
+    rpc_server_path: str | None = None
+    command: list[str] = Field(default_factory=list)
+    preset: str = "safe_cpu"
+    preset_args: list[str] = Field(default_factory=list)
+    custom_args: str = ""
+    last_launch_error: str = ""
+    last_tokens_per_second: float | None = None
+
+
+class RunGgufModelResponse(BaseModel):
+    ok: bool
+    message: str
+    command_id: CommandId | None = None
+    runtime: GgufRuntimeResponse
 
 
 class HuggingFaceSearchResult(BaseModel):

@@ -1,3 +1,4 @@
+# pyright: reportPrivateUsage=false, reportMissingParameterType=false, reportUnknownParameterType=false, reportUnknownMemberType=false
 from pathlib import Path
 
 from nexus.shared.types.chunks import TokenChunk
@@ -48,6 +49,7 @@ def test_llama_rpc_runtime_builds_server_command(monkeypatch, tmp_path: Path) ->
         model_id=ModelId("local/model"),
         server_port=61234,
         rpc_addresses=["10.0.0.2:50052", "10.0.0.3:50052"],
+        extra_args=["--ctx-size", "4096"],
     )
     runtime.prepare()
 
@@ -61,6 +63,8 @@ def test_llama_rpc_runtime_builds_server_command(monkeypatch, tmp_path: Path) ->
         "61234",
         "--rpc",
         "10.0.0.2:50052,10.0.0.3:50052",
+        "--ctx-size",
+        "4096",
     ]
 
 

@@ -9,8 +9,12 @@ from collections.abc import Callable
 from unittest.mock import MagicMock
 
 import mlx.core as mx
+import pytest
 
 from nexus.shared.types.tasks import CANCEL_ALL_TASKS, TaskId
+
+pytest.importorskip("torch")
+
 from nexus.worker.engines.image.pipeline.runner import DiffusionRunner
 
 # ---------------------------------------------------------------------------

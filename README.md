@@ -154,6 +154,39 @@ Linux API adapters also default to non-thinking responses and a small token
 budget (`max_output_tokens=16`) when a client does not send `max_tokens`. For
 faster UI responsiveness on CPU, keep `max_tokens` low (for example `8-32`).
 
+## Local GGUF Workflow
+
+Nexus is optimized for local GGUF models through llama.cpp:
+
+1. Open **Models** in the dashboard.
+2. Register an existing `.gguf` file or download one from a Hugging Face GGUF repo.
+3. Use **Install llama.cpp** if `llama-server` is missing.
+4. Pick a runtime preset, then start the model from the model row.
+5. Open **Studio** to send a test prompt, compare models, and inspect latency/tokens per second.
+
+Ubuntu's `llama.cpp` package may install `llama-server` without `rpc-server`.
+Single-node GGUF inference only needs `llama-server`. Multi-node llama.cpp RPC
+workers need `rpc-server`, which can be built from the Integrations page.
+
+Runtime presets append llama-server arguments when Nexus launches the model:
+
+| Preset | Purpose |
+| --- | --- |
+| Safe CPU | Conservative thread and context settings |
+| Fast CPU | More CPU threads with moderate context |
+| Large Context | Larger context window for longer prompts |
+| Low Memory | Smaller batch and conservative CPU settings |
+| Custom | Use only the custom args field |
+
+First-run checklist:
+
+- Python environment synced with `uv sync --extra mlx-cpu --dev`
+- Dashboard built with `npm install && npm run build`
+- `llama-server` installed and detected
+- At least one GGUF model registered
+- Model starts from the Models page
+- A Studio prompt returns a response
+
 If placement asks for RDMA/JACCL on Linux, use socket/ring placement instead.
 RDMA/JACCL is disabled by default in the Linux CPU milestone.
 

@@ -3,9 +3,9 @@ import os
 import subprocess
 import time
 from collections import deque
-from collections.abc import Generator, Iterable
+from collections.abc import Generator, Iterable, Mapping
 from dataclasses import dataclass, field
-from typing import Any, BinaryIO
+from typing import Any, BinaryIO, Literal, cast
 
 import httpx
 
@@ -59,7 +59,7 @@ def _request_from_task(task: TextGeneration) -> dict[str, Any]:
     return body
 
 
-def _finish_reason(reason: str | None) -> str:
+def _finish_reason(reason: str | None) -> Literal["stop", "length", "content_filter"]:
     return "length" if reason == "length" else "stop"
 
 
@@ -68,6 +68,7 @@ class LlamaCppRpcRuntime:
     model_id: ModelId
     server_port: int
     rpc_addresses: list[str]
+    extra_args: list[str] = field(default_factory=list)
     server_binary: str | None = None
     model_path: str | None = None
     process: subprocess.Popen[str] | None = None
@@ -103,6 +104,7 @@ class LlamaCppRpcRuntime:
         ]
         if self.rpc_addresses:
             cmd.extend(["--rpc", ",".join(self.rpc_addresses)])
+        cmd.extend(self.extra_args)
         cmd.extend(split_extra_args("NEXUS_LLAMA_CPP_SERVER_EXTRA_ARGS"))
         return cmd
 
@@ -184,6 +186,7 @@ class LlamaCppBuilder(Builder):
             model_id=self.model_id,
             server_port=instance.llama_server_port,
             rpc_addresses=rpc_addresses,
+            extra_args=instance.llama_server_extra_args,
         )
         self.runtime.start()
         yield ModelLoadingResponse(layers_loaded=1, total=1)
@@ -250,11 +253,26 @@ class LlamaCppEngine(Engine):
                     data = line.removeprefix("data: ").strip()
                     if data == "[DONE]":
                         break
-                    payload = json.loads(data)
-                    choice = payload.get("choices", [{}])[0]
-                    delta = choice.get("delta", {})
-                    text = delta.get("content") or ""
-                    finish_reason = choice.get("finish_reason")
+                    payload_obj: object = json.loads(data)  # pyright: ignore[reportAny]
+                    payload = (
+                        cast(Mapping[str, object], payload_obj)
+                        if isinstance(payload_obj, dict)
+                        else cast(Mapping[str, object], {})
+                    )
+                    choices: object = payload.get("choices", ())
+                    choice = cast(
+                        Mapping[str, object],
+                        choices[0] if isinstance(choices, list) and choices else {},
+                    )
+                    delta = cast(Mapping[str, object], choice.get("delta", {}))
+                    content = delta.get("content")
+                    text = content if isinstance(content, str) else ""
+                    raw_finish_reason = choice.get("finish_reason")
+                    finish_reason = (
+                        raw_finish_reason
+                        if isinstance(raw_finish_reason, str)
+                        else None
+                    )
                     if text:
                         yield (
                             task.task_id,

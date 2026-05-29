@@ -30,6 +30,7 @@ from .api import GenerationStats as GenerationStats
 from .api import GgufDownloadJobResponse as GgufDownloadJobResponse
 from .api import GgufFileInfo as GgufFileInfo
 from .api import GgufFilesResponse as GgufFilesResponse
+from .api import GgufRuntimeResponse as GgufRuntimeResponse
 from .api import HuggingFaceSearchResult as HuggingFaceSearchResult
 from .api import ImageData as ImageData
 from .api import ImageEditsTaskParams as ImageEditsTaskParams
@@ -41,6 +42,10 @@ from .api import ImageListResponse as ImageListResponse
 from .api import ImageSize as ImageSize
 from .api import InstanceLinkBody as InstanceLinkBody
 from .api import InstanceLinkResponse as InstanceLinkResponse
+from .api import LegacyGgufFileInfo as LegacyGgufFileInfo
+from .api import LegacyGgufFilesResponse as LegacyGgufFilesResponse
+from .api import LlamaCppCommandResponse as LlamaCppCommandResponse
+from .api import LlamaCppStatusResponse as LlamaCppStatusResponse
 from .api import Logprobs as Logprobs
 from .api import LogprobsContentItem as LogprobsContentItem
 from .api import ModelList as ModelList
@@ -52,6 +57,9 @@ from .api import PlacementPreview as PlacementPreview
 from .api import PlacementPreviewResponse as PlacementPreviewResponse
 from .api import PowerUsage as PowerUsage
 from .api import PromptTokensDetails as PromptTokensDetails
+from .api import RegisterGgufModelParams as RegisterGgufModelParams
+from .api import RunGgufModelParams as RunGgufModelParams
+from .api import RunGgufModelResponse as RunGgufModelResponse
 from .api import StartDownloadParams as StartDownloadParams
 from .api import StartDownloadResponse as StartDownloadResponse
 from .api import StreamingChoiceResponse as StreamingChoiceResponse

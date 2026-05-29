@@ -1,3 +1,4 @@
+# pyright: reportUnknownArgumentType=false, reportUnknownLambdaType=false
 from pathlib import Path
 
 from pytest import MonkeyPatch

@@ -9,8 +9,16 @@ from pathlib import Path
 import psutil
 from loguru import logger
 
-from nexus.shared.constants import NEXUS_MODELS_DIRS, NEXUS_MODELS_READ_ONLY_DIRS
+from nexus.shared.constants import (
+    NEXUS_CACHE_HOME,
+    NEXUS_MODELS_DIRS,
+    NEXUS_MODELS_READ_ONLY_DIRS,
+)
 from nexus.shared.types.common import Host, ModelId
+
+NEXUS_LLAMA_CPP_BIN_DIR = NEXUS_CACHE_HOME / "llama_cpp" / "bin"
+NEXUS_LLAMA_CPP_RPC_SERVER = NEXUS_LLAMA_CPP_BIN_DIR / "rpc-server"
+NEXUS_LLAMA_CPP_BUILD_RPC_SERVER = NEXUS_CACHE_HOME / "llama_cpp" / "build" / "bin" / "rpc-server"
 
 
 def llama_server_binary() -> str | None:
@@ -22,7 +30,17 @@ def llama_cli_binary() -> str | None:
 
 
 def llama_rpc_server_binary() -> str | None:
-    return shutil.which("rpc-server")
+    if override := os.getenv("NEXUS_LLAMA_CPP_RPC_SERVER"):
+        path = Path(override).expanduser()
+        if path.exists():
+            return str(path)
+    if path := shutil.which("rpc-server"):
+        return path
+    if NEXUS_LLAMA_CPP_RPC_SERVER.exists():
+        return str(NEXUS_LLAMA_CPP_RPC_SERVER)
+    if NEXUS_LLAMA_CPP_BUILD_RPC_SERVER.exists():
+        return str(NEXUS_LLAMA_CPP_BUILD_RPC_SERVER)
+    return None
 
 
 def llama_cpp_available() -> bool:
@@ -129,7 +147,7 @@ class LlamaCppRpcServerManager:
 
         time.sleep(0.2)
         if not self.running:
-            rc = None if self._process is None else self._process.poll()
+            rc = self._process.poll()
             self.error = f"rpc-server exited during startup with code {rc}"
             logger.warning(self.error)
             return None

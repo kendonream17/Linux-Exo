@@ -1,5 +1,6 @@
 import json
 from enum import Enum
+from pathlib import Path as FilePath
 from typing import Annotated, Any
 
 import aiofiles
@@ -107,7 +108,7 @@ class _CardCache:
                 stat = await gguf.stat()
                 self.cc[model_id] = _local_gguf_model_card(
                     model_id=model_id,
-                    gguf_path=gguf,
+                    gguf_path=FilePath(str(gguf)),
                     size_bytes=stat.st_size,
                 )
 
@@ -138,7 +139,7 @@ def detect_vision_from_config(model_id: ModelId) -> "VisionCardConfig | None":
     return None
 
 
-def _find_local_gguf(model_id: ModelId) -> Path | None:
+def _find_local_gguf(model_id: ModelId) -> FilePath | None:
     normalized = model_id.normalize()
     for model_dir in [d / normalized for d in NEXUS_MODELS_DIRS]:
         if not model_dir.exists():
@@ -149,7 +150,7 @@ def _find_local_gguf(model_id: ModelId) -> Path | None:
 
 
 def _local_gguf_model_card(
-    *, model_id: ModelId, gguf_path: Path, size_bytes: int
+    *, model_id: ModelId, gguf_path: FilePath, size_bytes: int
 ) -> "ModelCard":
     return ModelCard(
         model_id=ModelId(model_id),
@@ -161,6 +162,8 @@ def _local_gguf_model_card(
         family="gguf",
         quantization=gguf_path.stem,
         base_model=ModelId(model_id).short(),
+        gguf_path=str(gguf_path),
+        backend="llama_cpp",
         trust_remote_code=False,
         is_custom=True,
     )
@@ -223,6 +226,8 @@ class ModelCard(FrozenModel):
     capabilities: list[str] = []
     reasoning_dialect: ReasoningDialect = "none"
     context_length: int = 0
+    gguf_path: str = ""
+    backend: str = ""
     uses_cfg: bool = False
     trust_remote_code: bool = True
     is_custom: bool = False

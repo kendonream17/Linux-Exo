@@ -16,9 +16,36 @@
   const instancesData = $derived(instances());
   const runnersData = $derived(runners());
 
+  type LlamaCppStatus = {
+    llama_server_path?: string | null;
+    llama_cli_path?: string | null;
+    rpc_server_path?: string | null;
+    rpc_running: boolean;
+    rpc_endpoint?: string | null;
+    rpc_cache_enabled: boolean;
+    error?: string | null;
+    apt_available: boolean;
+    install_command: string;
+    rpc_install_command: string;
+  };
+
+  type LlamaCppCommandResponse = {
+    ok: boolean;
+    message: string;
+    command?: string[];
+    manual_command: string;
+    return_code?: number | null;
+    stdout: string;
+    stderr: string;
+    status?: LlamaCppStatus | null;
+  };
+
   let modelCapabilities = $state<Record<string, string[]>>({});
   let modelContextLengths = $state<Record<string, number>>({});
   let modelReasoningDialects = $state<Record<string, string>>({});
+  let llamaStatus = $state<LlamaCppStatus | null>(null);
+  let llamaAction = $state<LlamaCppCommandResponse | null>(null);
+  let llamaBusy = $state(false);
 
   const runningModels = $derived.by(() => {
     const models: string[] = [];
@@ -100,6 +127,42 @@
   async function copyValue(value: string, label: string) {
     await navigator.clipboard.writeText(value);
     addToast({ type: "success", message: `Copied ${label}` });
+  }
+
+  async function refreshLlamaStatus() {
+    try {
+      const response = await fetch("/llama-cpp/status");
+      if (!response.ok) throw new Error(`status ${response.status}`);
+      llamaStatus = (await response.json()) as LlamaCppStatus;
+    } catch (error) {
+      addToast({
+        type: "error",
+        message:
+          error instanceof Error
+            ? `Failed to load llama.cpp status: ${error.message}`
+            : "Failed to load llama.cpp status",
+      });
+    }
+  }
+
+  async function runLlamaAction(path: string, label: string) {
+    llamaBusy = true;
+    try {
+      const response = await fetch(path, { method: "POST" });
+      const data = (await response.json()) as LlamaCppCommandResponse;
+      llamaAction = data;
+      if (data.status) llamaStatus = data.status;
+      addToast({ type: data.ok ? "success" : "error", message: data.message });
+      await refreshLlamaStatus();
+    } catch (error) {
+      addToast({
+        type: "error",
+        message:
+          error instanceof Error ? `${label} failed: ${error.message}` : `${label} failed`,
+      });
+    } finally {
+      llamaBusy = false;
+    }
   }
 
   function estimateParamSize(modelId: string): number {
@@ -434,6 +497,7 @@
 
   onMount(async () => {
     refreshState();
+    refreshLlamaStatus();
     try {
       const net = await fetch("/network/addresses");
       if (net.ok) {
@@ -531,6 +595,163 @@
               </div>
             </div>
           {/each}
+        </div>
+      {/if}
+    </div>
+
+    <!-- llama.cpp Controls -->
+    <div class="mb-8 border border-nexus-light-gray/10 bg-black/20 rounded px-4 py-4">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-3">
+        <div>
+          <h2 class="text-white text-sm font-semibold tracking-wide mb-1">
+            llama.cpp
+          </h2>
+          <p class="text-nexus-light-gray/50 text-xs">
+            Manage llama.cpp support for GGUF models. Single-node runs use
+            llama-server; rpc-server is only needed for multi-node RPC workers.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick={refreshLlamaStatus}
+          class="self-start px-2 py-1 rounded border border-white/10 text-white/50 hover:text-nexus-yellow hover:border-nexus-yellow/30 text-xs font-mono"
+        >
+          Refresh
+        </button>
+      </div>
+
+      {#if llamaStatus}
+        <div class="grid gap-2 text-xs font-mono text-nexus-light-gray/70 mb-3">
+          <div class="flex items-center gap-3">
+            <span class="text-nexus-light-gray/40 uppercase w-32">llama-server</span>
+            <span
+              class={llamaStatus.llama_server_path
+                ? "text-green-400"
+                : "text-red-300"}
+            >
+              {llamaStatus.llama_server_path || "missing"}
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-nexus-light-gray/40 uppercase w-32">rpc-server</span>
+            <span
+              class={llamaStatus.rpc_server_path ? "text-green-400" : "text-yellow-300"}
+            >
+              {llamaStatus.rpc_server_path || "missing for multi-node"}
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-nexus-light-gray/40 uppercase w-32">RPC status</span>
+            <span class={llamaStatus.rpc_running ? "text-green-400" : "text-white/45"}>
+              {llamaStatus.rpc_running
+                ? `running${llamaStatus.rpc_endpoint ? ` at ${llamaStatus.rpc_endpoint}` : ""}`
+                : "stopped"}
+            </span>
+          </div>
+          {#if llamaStatus.error}
+            <div class="text-red-300 break-words">{llamaStatus.error}</div>
+          {/if}
+          {#if llamaStatus.llama_server_path && !llamaStatus.rpc_server_path}
+            <div class="text-yellow-200/80 break-words">
+              Ubuntu's llama.cpp package provides llama-server but not rpc-server.
+              Single-node GGUF launch can still work; multi-node llama.cpp RPC
+              requires building rpc-server from llama.cpp source on worker nodes.
+            </div>
+          {/if}
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          {#if !llamaStatus.llama_server_path && !llamaStatus.llama_cli_path}
+            <button
+              type="button"
+              onclick={() => runLlamaAction("/llama-cpp/install", "Install llama.cpp")}
+              disabled={llamaBusy || !llamaStatus.apt_available}
+              class="px-3 py-1.5 text-xs font-mono uppercase tracking-wider bg-nexus-yellow/10 text-nexus-yellow border border-nexus-yellow/30 rounded hover:bg-nexus-yellow/20 disabled:opacity-50"
+            >
+              {llamaBusy ? "Working..." : "Install llama.cpp"}
+            </button>
+          {/if}
+          {#if !llamaStatus.rpc_server_path}
+            <button
+              type="button"
+              onclick={() =>
+                runLlamaAction("/llama-cpp/install-rpc", "Install RPC server")}
+              disabled={llamaBusy}
+              class="px-3 py-1.5 text-xs font-mono uppercase tracking-wider bg-yellow-500/10 text-yellow-200 border border-yellow-300/30 rounded hover:bg-yellow-500/20 disabled:opacity-50"
+            >
+              {llamaBusy ? "Working..." : "Install RPC server"}
+            </button>
+          {/if}
+          {#if llamaStatus.rpc_server_path && llamaStatus.rpc_running}
+            <button
+              type="button"
+              onclick={() => runLlamaAction("/llama-cpp/stop-rpc", "Stop RPC")}
+              disabled={llamaBusy}
+              class="px-3 py-1.5 text-xs font-mono uppercase tracking-wider border border-white/10 text-white/60 rounded hover:text-red-300 hover:border-red-300/30 disabled:opacity-50"
+            >
+              Stop RPC
+            </button>
+          {:else if llamaStatus.rpc_server_path}
+            <button
+              type="button"
+              onclick={() => runLlamaAction("/llama-cpp/start-rpc", "Start RPC")}
+              disabled={llamaBusy || !llamaStatus.rpc_server_path}
+              class="px-3 py-1.5 text-xs font-mono uppercase tracking-wider bg-green-500/10 text-green-300 border border-green-400/30 rounded hover:bg-green-500/20 disabled:opacity-50"
+            >
+              Start RPC
+            </button>
+          {:else}
+            <button
+              type="button"
+              disabled
+              class="px-3 py-1.5 text-xs font-mono uppercase tracking-wider bg-white/5 text-white/30 border border-white/10 rounded opacity-70"
+            >
+              RPC unavailable
+            </button>
+          {/if}
+          <button
+            type="button"
+            onclick={() => {
+              if (llamaStatus) copyValue(llamaStatus.install_command, "install command");
+            }}
+            class="px-3 py-1.5 text-xs font-mono uppercase tracking-wider border border-white/10 text-white/50 rounded hover:text-nexus-yellow hover:border-nexus-yellow/30"
+          >
+            Copy Install Command
+          </button>
+          <button
+            type="button"
+            onclick={() => {
+              if (llamaStatus)
+                copyValue(llamaStatus.rpc_install_command, "RPC install command");
+            }}
+            class="px-3 py-1.5 text-xs font-mono uppercase tracking-wider border border-white/10 text-white/50 rounded hover:text-nexus-yellow hover:border-nexus-yellow/30"
+          >
+            Copy RPC Build Command
+          </button>
+        </div>
+
+        {#if !llamaStatus.apt_available}
+          <div class="text-xs text-yellow-200/80 font-mono mt-3">
+            apt-get was not found. Install llama.cpp manually for this host.
+          </div>
+        {/if}
+      {:else}
+        <div class="text-white/40 text-xs font-mono">Loading llama.cpp status...</div>
+      {/if}
+
+      {#if llamaAction && !llamaAction.ok}
+        <div class="mt-3 border border-red-400/20 bg-red-500/5 rounded p-3 text-xs font-mono">
+          <div class="text-red-300 mb-2">{llamaAction.message}</div>
+          <div class="text-white/45 mb-1">Manual command:</div>
+          <pre class="text-white/75 whitespace-pre-wrap break-words">{llamaAction.manual_command}</pre>
+          {#if llamaAction.stderr}
+            <div class="text-white/45 mt-2 mb-1">stderr:</div>
+            <pre class="text-red-200/80 whitespace-pre-wrap break-words">{llamaAction.stderr}</pre>
+          {/if}
+          {#if llamaAction.stdout}
+            <div class="text-white/45 mt-2 mb-1">stdout:</div>
+            <pre class="text-white/65 whitespace-pre-wrap break-words">{llamaAction.stdout}</pre>
+          {/if}
         </div>
       {/if}
     </div>

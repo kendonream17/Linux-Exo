@@ -1,3 +1,4 @@
+# pyright: reportArgumentType=false
 from nexus.api.types.api import PlaceInstanceParams
 from nexus.shared.types.common import BackendName, PlacementPolicy
 

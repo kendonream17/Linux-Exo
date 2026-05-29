@@ -1,6 +1,6 @@
 from enum import Enum
 
-from pydantic import field_validator, model_validator
+from pydantic import Field, field_validator, model_validator
 
 from nexus.shared.models.model_cards import ModelTask
 from nexus.shared.types.common import BackendName, Host, Id, NodeId, PlacementPolicy
@@ -53,6 +53,7 @@ class LlamaCppRpcInstance(BaseInstance):
     coordinator_node_id: NodeId
     rpc_endpoints: dict[NodeId, Host]
     llama_server_port: int
+    llama_server_extra_args: list[str] = Field(default_factory=list)
 
 
 # TODO: Single node instance

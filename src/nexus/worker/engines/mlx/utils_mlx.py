@@ -176,6 +176,10 @@ def mlx_distributed_init(
                 os.environ["MLX_RANK"] = str(rank)
                 os.environ["MLX_JACCL_COORDINATOR"] = jaccl_coordinator
                 group = mx.distributed.init(backend="jaccl", strict=True)
+            case _:
+                raise TypeError(
+                    f"MLX distributed init does not support {type(bound_instance.instance).__name__}"
+                )
 
         logger.info(f"Rank {rank} mlx distributed initialization complete")
 

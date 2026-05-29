@@ -10,7 +10,7 @@ from loguru import logger
 from pydantic import ValidationError
 
 from nexus.shared.constants import NEXUS_CONFIG_FILE, NEXUS_DEFAULT_MODELS_DIR
-from nexus.shared.types.common import BackendName
+from nexus.shared.types.common import BackendName, Host
 from nexus.shared.types.memory import Memory
 from nexus.shared.types.profiling import (
     DiskUsage,
@@ -110,7 +110,7 @@ class PlatformCapabilities(TaggedModel):
     async def gather(
         cls,
         *,
-        llama_rpc_endpoint=None,
+        llama_rpc_endpoint: Host | None = None,
         llama_rpc_cache_enabled: bool = False,
     ) -> Self:
         nvidia_gpu = await to_thread.run_sync(linux_nvidia_gpu_available)
